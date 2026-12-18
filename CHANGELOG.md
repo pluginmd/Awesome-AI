@@ -7,9 +7,13 @@ The validator requires a `## YYYY-MM-DD` heading for every catalog date.
 
 ### Added
 
-- Initial index scaffold: `data/catalog.json` as the source of truth, `data/catalog.schema.json`, a standard-library generator and validator, per-ecosystem pages under `docs/`, and a GitHub Actions workflow that runs validation on pull requests and pushes.
+- Initial index scaffold: `data/catalog.json` as the source of truth, `data/catalog.schema.json`, a standard-library generator and validator, and a GitHub Actions workflow that runs validation on pull requests and pushes.
 - Live catalog of 55 entries from a December 18, 2026 discovery sweep across Claude / Anthropic (17), Grok Build (14), OpenAI (14), and cross-ecosystem projects (10). Each URL returned HTTP 200. Six entries are marked beta.
+- Functional-area directory of 100 live-verified projects. Sections: Local Models & Inference (12), MCPs & Protocol Tools (17), Coding Agents & AI IDEs (13), Skills, Plugins & Rules (15), SDKs, APIs & Routers (16), Agent Frameworks & Orchestration (14), and Evals, Observability & Memory (13). Ecosystems: open source (56), OpenAI (14), cross-ecosystem (11), Claude (11), Grok Build (8). Four entries are marked beta.
+- `CONTRIBUTING.md` with the steps for editing the catalog. The directory page itself stays free of those notes.
 
 ### Changed
 
-- Replaced the earlier 75-entry starter seed with that live set. Overlapping projects were kept once, under the live entry. Starter entries that were not in the live sweep were removed. `repo_url` is stored only when it points somewhere other than `url`.
+- Replaced the earlier 75-entry starter seed with the 55-entry live set. Overlapping projects were kept once, under the live entry. Starter entries that were not in the live sweep were removed. `repo_url` is stored only when it points somewhere other than `url`.
+- Restructured the catalog by functional area. Catalog `version` is 2. Each entry requires `section` (`local-models`, `mcps`, `coding-agents`, `skills-and-plugins`, `sdks-and-apis`, `agent-frameworks`, `evals-and-observability`). `ecosystem` now includes `open-source`. `category` is `repo`, `skill`, `plugin`, `mcp`, `sdk`, `api`, `feature`, `cli`, `framework`, or `engine`.
+- Replaced the 55-entry ecosystem index with those 100 projects. Meta `awesome-*` lists are gone, and validation rejects a URL whose path has an `awesome-*` segment so list-of-lists cannot land again. `README.md` is the directory, with a table of contents for the seven sections. The per-ecosystem pages under `docs/` were removed.

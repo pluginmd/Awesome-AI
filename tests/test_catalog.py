@@ -18,8 +18,9 @@ def sample_entry(**overrides: object) -> dict:
     entry = {
         "id": "example-project",
         "name": "Example Project",
+        "section": "sdks-and-apis",
         "ecosystem": "claude",
-        "category": "library",
+        "category": "sdk",
         "url": "https://github.com/example/project",
         "description": "A sufficiently long description of an example catalog entry for tests.",
         "tags": ["example", "tests"],
@@ -32,7 +33,7 @@ def sample_entry(**overrides: object) -> dict:
 
 
 def sample_catalog(*entries: dict) -> dict:
-    return {"version": 1, "entries": list(entries) or [sample_entry()]}
+    return {"version": 2, "entries": list(entries) or [sample_entry()]}
 
 
 class SchemaTests(unittest.TestCase):
@@ -49,14 +50,36 @@ class SchemaTests(unittest.TestCase):
     def test_sample_entry_passes(self) -> None:
         self.assertEqual(self.errors_for(sample_catalog()), [])
 
+    def test_accepts_v2_section_ecosystem_and_category(self) -> None:
+        entry = sample_entry(
+            section="local-models",
+            ecosystem="open-source",
+            category="engine",
+        )
+        self.assertEqual(self.errors_for(sample_catalog(entry)), [])
+
     def test_rejects_unknown_property(self) -> None:
         entry = sample_entry(stars=10)
         errors = self.errors_for(sample_catalog(entry))
         self.assertTrue(any("unexpected property" in error for error in errors), errors)
 
+    def test_rejects_missing_section(self) -> None:
+        entry = sample_entry()
+        del entry["section"]
+        errors = self.errors_for(sample_catalog(entry))
+        self.assertTrue(any("section" in error for error in errors), errors)
+
+    def test_rejects_bad_section(self) -> None:
+        errors = self.errors_for(sample_catalog(sample_entry(section="claude")))
+        self.assertTrue(any("section" in error for error in errors), errors)
+
     def test_rejects_bad_category(self) -> None:
-        errors = self.errors_for(sample_catalog(sample_entry(category="plugin")))
+        errors = self.errors_for(sample_catalog(sample_entry(category="library")))
         self.assertTrue(any("category" in error for error in errors), errors)
+
+    def test_rejects_old_catalog_version(self) -> None:
+        errors = self.errors_for({"version": 1, "entries": [sample_entry()]})
+        self.assertTrue(any("version" in error for error in errors), errors)
 
     def test_rejects_non_https_url(self) -> None:
         errors = self.errors_for(sample_catalog(sample_entry(url="http://example.com/item")))
@@ -89,6 +112,25 @@ class SemanticTests(unittest.TestCase):
         errors = catalog.semantic_errors(sample_catalog(entry))
         self.assertTrue(any("repo_url" in error for error in errors), errors)
 
+    def test_rejects_awesome_list_url(self) -> None:
+        entry = sample_entry(url="https://github.com/punkpeye/awesome-mcp-servers")
+        errors = catalog.semantic_errors(sample_catalog(entry))
+        self.assertTrue(any("awesome-* list" in error for error in errors), errors)
+
+    def test_rejects_awesome_list_repo_url(self) -> None:
+        entry = sample_entry(repo_url="https://github.com/hesreallyhim/awesome-claude-code")
+        errors = catalog.semantic_errors(sample_catalog(entry))
+        self.assertTrue(any("repo_url: meta awesome-* list" in error for error in errors), errors)
+
+    def test_rejects_awesome_list_org_segment(self) -> None:
+        entry = sample_entry(url="https://github.com/Awesome-Lists/some-project")
+        errors = catalog.semantic_errors(sample_catalog(entry))
+        self.assertTrue(any("awesome-* list" in error for error in errors), errors)
+
+    def test_allows_name_that_contains_awesome(self) -> None:
+        entry = sample_entry(url="https://github.com/example/my-awesome-tool")
+        self.assertEqual(catalog.semantic_errors(sample_catalog(entry)), [])
+
     def test_changelog_must_cover_entry_dates(self) -> None:
         data = sample_catalog(sample_entry(updated_date="2026-12-19"))
         errors = catalog.changelog_errors(data, "# Changelog\n\n## 2026-12-18\n\n- Seed\n")
@@ -96,16 +138,43 @@ class SemanticTests(unittest.TestCase):
 
 
 class RenderTests(unittest.TestCase):
-    def test_render_is_stable_and_groups_entries(self) -> None:
+    def test_render_orders_sections_and_keeps_catalog_order(self) -> None:
         data = sample_catalog(
-            sample_entry(id="zeta", name="Zeta", category="sdk", url="https://example.com/zeta"),
-            sample_entry(id="alpha", name="Alpha", category="sdk", url="https://example.com/alpha"),
+            sample_entry(
+                id="mcp-one",
+                name="MCP One",
+                section="mcps",
+                category="mcp",
+                url="https://example.com/mcp",
+            ),
+            sample_entry(
+                id="zeta",
+                name="Zeta",
+                section="local-models",
+                category="engine",
+                ecosystem="open-source",
+                url="https://example.com/zeta",
+            ),
+            sample_entry(
+                id="alpha",
+                name="Alpha",
+                section="local-models",
+                category="cli",
+                ecosystem="open-source",
+                url="https://example.com/alpha",
+            ),
         )
         first = catalog.render_readme(data)
         second = catalog.render_readme(data)
         self.assertEqual(first, second)
-        self.assertLess(first.index("Alpha"), first.index("Zeta"))
-        self.assertIn(catalog.GENERATED_BANNER, first)
+        self.assertLess(first.index("## Local Models & Inference"), first.index("## MCPs & Protocol Tools"))
+        self.assertLess(first.index("Zeta"), first.index("Alpha"))
+        self.assertLess(first.index("(#local-models)"), first.index("## Local Models & Inference"))
+        self.assertIn('<a id="local-models"></a>\n\n## Local Models & Inference', first)
+        self.assertIn("[Zeta](https://example.com/zeta)", first)
+        self.assertNotIn("scripts/generate.py", first)
+        self.assertNotIn("scripts/validate.py", first)
+        self.assertNotIn("Maintain the index", first)
         self.assertTrue(first.endswith("\n"))
 
     def test_repository_catalog_passes(self) -> None:
@@ -120,6 +189,18 @@ class RenderTests(unittest.TestCase):
             self.assertTrue(any("README.md" in problem for problem in problems), problems)
         finally:
             catalog.README_PATH.write_text(original, encoding="utf-8")
+
+    def test_sync_rejects_stale_docs(self) -> None:
+        catalog.DOCS_DIR.mkdir(exist_ok=True)
+        stray = catalog.DOCS_DIR / "claude.md"
+        stray.write_text("# stale\n", encoding="utf-8")
+        try:
+            problems = catalog.sync_errors(catalog.load_json(catalog.CATALOG_PATH))
+            self.assertTrue(any("docs/claude.md" in problem for problem in problems), problems)
+        finally:
+            stray.unlink()
+            if not any(catalog.DOCS_DIR.iterdir()):
+                catalog.DOCS_DIR.rmdir()
 
 
 class CopySafetyTests(unittest.TestCase):

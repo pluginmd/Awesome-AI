@@ -1,10 +1,9 @@
 """Load, validate, and render the awesome-ai catalog.
 
-The catalog file is the source of truth. Markdown under README.md and docs/
-is generated from it. Validation uses a JSON Schema subset implemented in the
-standard library: type, enum, const, required, properties, additionalProperties,
-items, min/max length, min/max items, uniqueItems, pattern, format (date, uri),
-and local $ref.
+The catalog file is the source of truth. README.md is generated from it.
+Validation uses a JSON Schema subset implemented in the standard library:
+type, enum, const, required, properties, additionalProperties, items, min/max
+length, min/max items, uniqueItems, pattern, format (date, uri), and local $ref.
 """
 
 from __future__ import annotations
@@ -14,7 +13,7 @@ import re
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "data" / "catalog.json"
@@ -23,51 +22,45 @@ README_PATH = ROOT / "README.md"
 CHANGELOG_PATH = ROOT / "CHANGELOG.md"
 DOCS_DIR = ROOT / "docs"
 
-GENERATED_BANNER = (
-    "<!-- Generated from data/catalog.json by scripts/generate.py. Do not edit by hand. -->"
-)
-
-ECOSYSTEMS: list[tuple[str, str, str]] = [
+# Section id, heading, and the one-line blurb shown under that heading.
+# Order here is the order of the directory.
+SECTIONS: list[tuple[str, str, str]] = [
     (
-        "claude",
-        "Claude / Anthropic",
-        "Claude Code, the Claude Agent SDK, Anthropic API clients, Agent Skills, plugins, and notable community indexes.",
+        "local-models",
+        "Local Models & Inference",
+        "Runtimes and engines for running, serving, and fine-tuning models on your own hardware.",
     ),
     (
-        "grok-build",
-        "Grok Build",
-        "Grok Build, formerly Cursor: the editor, the grok CLI, skills, plugins, rules, Cloud Agents, and community resources.",
+        "mcps",
+        "MCPs & Protocol Tools",
+        "The Model Context Protocol specification, official SDKs, and servers that expose tools to hosts.",
     ),
     (
-        "openai",
-        "OpenAI",
-        "OpenAI API clients, the Agents SDK, Codex, the Responses and Realtime APIs, skills, and notable official projects.",
+        "coding-agents",
+        "Coding Agents & AI IDEs",
+        "Terminal and editor products for writing, reviewing, and shipping code with a model.",
     ),
     (
-        "cross-ecosystem",
-        "Cross-ecosystem",
-        "Shared standards and bridges used across Claude, Grok Build, and OpenAI, including MCP and Agent Skills.",
+        "skills-and-plugins",
+        "Skills, Plugins & Rules",
+        "Portable skills, plugin marketplaces, and project instruction files.",
+    ),
+    (
+        "sdks-and-apis",
+        "SDKs, APIs & Routers",
+        "Client libraries, HTTP APIs, and gateways for calling models.",
+    ),
+    (
+        "agent-frameworks",
+        "Agent Frameworks & Orchestration",
+        "Libraries for tools, handoffs, workflows, and multi-step orchestration.",
+    ),
+    (
+        "evals-and-observability",
+        "Evals, Observability & Memory",
+        "Tracing, evaluation, scoring, and memory for systems running in production.",
     ),
 ]
-
-CATEGORIES: list[tuple[str, str]] = [
-    ("sdk", "SDKs"),
-    ("api", "APIs"),
-    ("cli", "CLIs"),
-    ("framework", "Frameworks"),
-    ("library", "Libraries"),
-    ("skill", "Skills"),
-    ("mcp", "MCP"),
-    ("feature", "Features"),
-    ("resource", "Resources"),
-]
-
-ECOSYSTEM_DOCS = {
-    "claude": DOCS_DIR / "claude.md",
-    "grok-build": DOCS_DIR / "grok-build.md",
-    "openai": DOCS_DIR / "openai.md",
-    "cross-ecosystem": DOCS_DIR / "cross-ecosystem.md",
-}
 
 ANNOTATIONS = {"$schema", "$id", "title", "description", "$comment"}
 SCHEMA_KEYWORDS = ANNOTATIONS | {
@@ -276,10 +269,16 @@ def semantic_errors(data: object) -> list[str]:
                 seen_urls[normalized] = str(entry_id)
             if any(char.isspace() for char in url) or ")" in url:
                 errors.append(f"{where}.url: URL cannot contain whitespace or ')'")
+            if _is_meta_awesome_list(url):
+                errors.append(f"{where}.url: meta awesome-* list URLs are not allowed ({url})")
 
         repo_url = entry.get("repo_url")
         if isinstance(repo_url, str) and isinstance(url, str) and repo_url.rstrip("/") == url.rstrip("/"):
             errors.append(f"{where}.repo_url: omit repo_url when it repeats url")
+        if isinstance(repo_url, str) and _is_meta_awesome_list(repo_url):
+            errors.append(
+                f"{where}.repo_url: meta awesome-* list URLs are not allowed ({repo_url})"
+            )
 
         name = entry.get("name")
         if isinstance(name, str) and ("[" in name or "]" in name or name != name.strip()):
@@ -322,6 +321,16 @@ def changelog_errors(data: object, changelog_text: str) -> list[str]:
     ]
 
 
+def _is_meta_awesome_list(url: str) -> bool:
+    """True when a URL path segment names an awesome-* list.
+
+    A segment such as ``awesome-mcp-servers`` is a list-of-lists. A name that
+    merely contains the word, such as ``my-awesome-tool``, is left alone.
+    """
+    path = unquote(urlparse(url).path)
+    return any(segment.lower().startswith("awesome-") for segment in path.split("/") if segment)
+
+
 def _status_badge(status: str) -> str:
     if status == "active":
         return ""
@@ -337,133 +346,51 @@ def format_entry(entry: dict) -> str:
     return f"- [{entry['name']}]({entry['url']}){repo}{badge} - {entry['description']} ({tags})"
 
 
-def _grouped(entries: list[dict]) -> dict[str, list[dict]]:
+def _by_section(entries: list[dict]) -> dict[str, list[dict]]:
+    """Group entries by section, preserving catalog order within each section."""
     grouped: dict[str, list[dict]] = defaultdict(list)
     for entry in entries:
-        grouped[entry["category"]].append(entry)
-    for category_entries in grouped.values():
-        category_entries.sort(key=lambda item: (item["name"].casefold(), item["id"]))
+        grouped[entry["section"]].append(entry)
     return grouped
-
-
-def _render_groups(entries: list[dict]) -> list[str]:
-    grouped = _grouped(entries)
-    lines: list[str] = []
-    for category, heading in CATEGORIES:
-        section = grouped.get(category)
-        if not section:
-            continue
-        lines.append(f"### {heading}")
-        lines.append("")
-        lines.extend(format_entry(entry) for entry in section)
-        lines.append("")
-    return lines
-
-
-def _count_table(entries: list[dict]) -> list[str]:
-    lines = [
-        "| Ecosystem | Entries | Active | Beta | Deprecated |",
-        "| --- | ---: | ---: | ---: | ---: |",
-    ]
-    by_eco: dict[str, list[dict]] = defaultdict(list)
-    for entry in entries:
-        by_eco[entry["ecosystem"]].append(entry)
-    for key, title, _blurb in ECOSYSTEMS:
-        group = by_eco.get(key, [])
-        active = sum(1 for entry in group if entry["status"] == "active")
-        beta = sum(1 for entry in group if entry["status"] == "beta")
-        deprecated = sum(1 for entry in group if entry["status"] == "deprecated")
-        lines.append(f"| {title} | {len(group)} | {active} | {beta} | {deprecated} |")
-    total_active = sum(1 for entry in entries if entry["status"] == "active")
-    total_beta = sum(1 for entry in entries if entry["status"] == "beta")
-    total_deprecated = sum(1 for entry in entries if entry["status"] == "deprecated")
-    lines.append(
-        f"| **Total** | **{len(entries)}** | **{total_active}** | **{total_beta}** | **{total_deprecated}** |"
-    )
-    return lines
 
 
 def render_readme(data: dict) -> str:
     entries: list[dict] = data["entries"]
+    grouped = _by_section(entries)
+    known = {key for key, _title, _blurb in SECTIONS}
+    present = [(key, title, blurb) for key, title, blurb in SECTIONS if grouped.get(key)]
+    # A section value outside the known set still renders, after the known ones,
+    # so a catalog edit cannot disappear from the page.
+    for key in grouped:
+        if key not in known:
+            present.append((key, key, ""))
+
     lines = [
-        GENERATED_BANNER,
-        "",
         "# awesome-ai",
         "",
-        "A curated index of repos, skills, libraries, SDKs, MCP tools, APIs, and features across three AI ecosystems:",
+        "A curated directory of AI engineering tools, organized by what they are for. Each link goes to the project itself.",
         "",
-        "- **Claude / Anthropic:** Claude Code, the Claude Agent SDK, Anthropic SDKs, Skills, plugins, and APIs",
-        "- **Grok Build** (formerly Cursor): skills, plugins, rules, Cloud Agents, the CLI, and MCP integrations",
-        "- **OpenAI:** SDKs, the Agents SDK, Codex, the Responses and Realtime APIs, and skills",
-        "",
-        "`data/catalog.json` is the source of truth. This page and the ecosystem pages under `docs/` are generated from it. Upstream projects stay in their own repositories; this index stores links only.",
-        "",
-        "Community lists are included when they are widely used indexes maintained by independent authors.",
-        "",
-        "## Catalog",
-        "",
-        *_count_table(entries),
-        "",
-        "## Ecosystem pages",
+        "## Contents",
         "",
     ]
-    for key, title, _blurb in ECOSYSTEMS:
-        filename = ECOSYSTEM_DOCS[key].name
-        count = sum(1 for entry in entries if entry["ecosystem"] == key)
-        lines.append(f"- [{title}](docs/{filename}) ({count})")
-    lines.extend(
-        [
-            "",
-            "## Maintain the index",
-            "",
-            "1. Add or update an entry in [`data/catalog.json`](data/catalog.json). The shape is defined by [`data/catalog.schema.json`](data/catalog.schema.json).",
-            "2. Record the date in [`CHANGELOG.md`](CHANGELOG.md) under a `## YYYY-MM-DD` heading. Every `added_date` and `updated_date` needs a matching heading.",
-            "3. Regenerate the Markdown with `python scripts/generate.py`.",
-            "4. Check the catalog with `python scripts/validate.py`.",
-            "",
-            "Validation checks the JSON Schema, duplicate ids and URLs, date order, changelog coverage, and that the generated Markdown matches the catalog.",
-            "",
-            "Both scripts use the Python standard library only.",
-            "",
-        ]
-    )
-    by_eco: dict[str, list[dict]] = defaultdict(list)
-    for entry in entries:
-        by_eco[entry["ecosystem"]].append(entry)
-    for key, title, blurb in ECOSYSTEMS:
+    for key, title, _blurb in present:
+        lines.append(f"- [{title}](#{key}) ({len(grouped[key])})")
+    lines.append("")
+    for key, title, blurb in present:
+        lines.append(f'<a id="{key}"></a>')
+        lines.append("")
         lines.append(f"## {title}")
         lines.append("")
-        lines.append(blurb)
+        if blurb:
+            lines.append(blurb)
+            lines.append("")
+        lines.extend(format_entry(entry) for entry in grouped[key])
         lines.append("")
-        lines.append(f"Full page: [`docs/{ECOSYSTEM_DOCS[key].name}`](docs/{ECOSYSTEM_DOCS[key].name}).")
-        lines.append("")
-        lines.extend(_render_groups(by_eco.get(key, [])))
-    return "\n".join(lines).rstrip() + "\n"
-
-
-def render_ecosystem(data: dict, ecosystem: str) -> str:
-    title = next(label for key, label, _blurb in ECOSYSTEMS if key == ecosystem)
-    blurb = next(text for key, _label, text in ECOSYSTEMS if key == ecosystem)
-    entries = [entry for entry in data["entries"] if entry["ecosystem"] == ecosystem]
-    lines = [
-        GENERATED_BANNER,
-        "",
-        f"# {title}",
-        "",
-        blurb,
-        "",
-        f"{len(entries)} entries. [Back to the catalog index](../README.md).",
-        "",
-        *_render_groups(entries),
-    ]
     return "\n".join(lines).rstrip() + "\n"
 
 
 def generated_documents(data: dict) -> dict[Path, str]:
-    documents = {README_PATH: render_readme(data)}
-    for ecosystem, path in ECOSYSTEM_DOCS.items():
-        documents[path] = render_ecosystem(data, ecosystem)
-    return documents
+    return {README_PATH: render_readme(data)}
 
 
 def file_text_errors(path: Path, expected: str) -> list[str]:
@@ -483,13 +410,12 @@ def sync_errors(data: dict) -> list[str]:
     if not isinstance(data, dict) or not isinstance(data.get("entries"), list):
         return []
     errors: list[str] = []
-    documents = generated_documents(data)
-    expected_docs = {path.name for path in ECOSYSTEM_DOCS.values()}
     if DOCS_DIR.exists():
         for path in sorted(DOCS_DIR.glob("*.md")):
-            if path.name not in expected_docs:
-                errors.append(f"docs/{path.name}: unexpected Markdown file; generator does not emit it")
-    for path, expected in documents.items():
+            errors.append(
+                f"docs/{path.name}: unexpected Markdown file; the directory lives in README.md"
+            )
+    for path, expected in generated_documents(data).items():
         errors.extend(file_text_errors(path, expected))
     return errors
 
