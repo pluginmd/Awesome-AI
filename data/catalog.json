@@ -1,0 +1,933 @@
+{
+  "$schema": "./catalog.schema.json",
+  "version": 1,
+  "entries": [
+    {
+      "id": "anthropic-sdk-python",
+      "name": "Anthropic Python SDK",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/anthropic-sdk-python",
+      "description": "Official Python client library for the Claude API (pip install anthropic).",
+      "tags": [
+        "anthropic",
+        "sdk",
+        "python",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "anthropic-sdk-rust",
+      "name": "Anthropic Rust SDK",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/anthropic-sdk-rust",
+      "description": "Official Rust client for the Claude API (cargo add anthropic), launched in public beta on December 16, 2026 with streaming, structured outputs, and OpenTelemetry tracing.",
+      "tags": [
+        "anthropic",
+        "sdk",
+        "rust",
+        "beta"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "beta"
+    },
+    {
+      "id": "anthropic-sdk-typescript",
+      "name": "Anthropic TypeScript SDK",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript",
+      "description": "Official TypeScript/JavaScript client library for the Claude API (@anthropic-ai/sdk).",
+      "tags": [
+        "anthropic",
+        "sdk",
+        "typescript",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "anthropic-skills",
+      "name": "Anthropic Agent Skills",
+      "ecosystem": "claude",
+      "category": "skill",
+      "url": "https://github.com/anthropics/skills",
+      "description": "Anthropic's public repository of Agent Skills, including document skills (docx, pdf, pptx, xlsx), each a folder with a SKILL.md plus instructions and resources.",
+      "tags": [
+        "anthropic",
+        "skills",
+        "claude-code",
+        "agent-skills"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "awesome-claude-code",
+      "name": "Awesome Claude Code",
+      "ecosystem": "claude",
+      "category": "resource",
+      "url": "https://github.com/hesreallyhim/awesome-claude-code",
+      "description": "Community-maintained curated list of Claude Code skills, hooks, plugins, orchestrators, and tooling.",
+      "tags": [
+        "anthropic",
+        "claude-code",
+        "awesome-list",
+        "community"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-agent-sdk-python",
+      "name": "Claude Agent SDK (Python)",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python",
+      "description": "Python SDK for building agents on the Claude Code agent loop, with custom tools, hooks, MCP, and sessions.",
+      "tags": [
+        "anthropic",
+        "agent-sdk",
+        "python"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-agent-sdk-typescript",
+      "name": "Claude Agent SDK (TypeScript)",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/claude-agent-sdk-typescript",
+      "description": "TypeScript SDK (@anthropic-ai/claude-agent-sdk) for building agents with the Claude Code harness.",
+      "tags": [
+        "anthropic",
+        "agent-sdk",
+        "typescript"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-api-version-2026-10-21",
+      "name": "Claude API version 2026-10-21",
+      "ecosystem": "claude",
+      "category": "api",
+      "url": "https://claude.com/changelog/api-version-2026-10-21",
+      "description": "New dated Claude API version shipped with new major SDK versions across languages.",
+      "tags": [
+        "anthropic",
+        "api",
+        "versioning",
+        "changelog"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-async-tools",
+      "name": "Claude Async Tools",
+      "ecosystem": "claude",
+      "category": "feature",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools",
+      "description": "Messages API support for long-running custom tools, letting Claude keep working while slow tool calls finish and return results later.",
+      "tags": [
+        "anthropic",
+        "tool-use",
+        "async",
+        "agents"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "ecosystem": "claude",
+      "category": "cli",
+      "url": "https://github.com/anthropics/claude-code",
+      "description": "Anthropic's agentic coding tool for the terminal, IDE, and web, with skills, plugins, hooks, MCP, and subagents.",
+      "tags": [
+        "anthropic",
+        "claude-code",
+        "coding-agent",
+        "cli"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-code-action",
+      "name": "Claude Code GitHub Action",
+      "ecosystem": "claude",
+      "category": "library",
+      "url": "https://github.com/anthropics/claude-code-action",
+      "description": "GitHub Action that runs Claude Code in CI to respond to @claude mentions, review PRs, and implement changes.",
+      "tags": [
+        "anthropic",
+        "claude-code",
+        "github-actions",
+        "ci"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-compaction",
+      "name": "Claude Compaction",
+      "ecosystem": "claude",
+      "category": "feature",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+      "description": "Server-side summarization of older conversation turns, on demand or at a token threshold, so long agent conversations stay within the context window.",
+      "tags": [
+        "anthropic",
+        "context",
+        "compaction",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-fast-mode",
+      "name": "Claude Fast Mode",
+      "ecosystem": "claude",
+      "category": "feature",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+      "description": "Generally available speed tier for Claude Opus 5.5 that delivers up to 2.5x higher output tokens per second at premium pricing.",
+      "tags": [
+        "anthropic",
+        "performance",
+        "fast-mode",
+        "opus"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-managed-agents",
+      "name": "Claude Managed Agents",
+      "ecosystem": "claude",
+      "category": "api",
+      "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+      "description": "Anthropic-hosted agent harness (beta) with managed sandboxes, sessions, built-in tools, and MCP support for running long-running agents via the API.",
+      "tags": [
+        "anthropic",
+        "managed-agents",
+        "agents",
+        "beta"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "beta"
+    },
+    {
+      "id": "claude-mcp-connector",
+      "name": "Claude MCP Connector",
+      "ecosystem": "claude",
+      "category": "mcp",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+      "description": "Lets the Claude Messages API call tools on remote MCP servers directly, without building an MCP client.",
+      "tags": [
+        "anthropic",
+        "mcp",
+        "api",
+        "remote-mcp"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-message-threads",
+      "name": "Claude Message Threads",
+      "ecosystem": "claude",
+      "category": "api",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/message-threads",
+      "description": "Public-beta API feature that keeps conversation state server-side so each request sends only new messages.",
+      "tags": [
+        "anthropic",
+        "api",
+        "threads",
+        "beta"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "beta"
+    },
+    {
+      "id": "claude-plugins-official",
+      "name": "Claude Code Official Plugins Marketplace",
+      "ecosystem": "claude",
+      "category": "resource",
+      "url": "https://github.com/anthropics/claude-plugins-official",
+      "description": "Anthropic-maintained curated marketplace of Claude Code plugins, installed with /plugin install <name>@claude-plugins-official.",
+      "tags": [
+        "anthropic",
+        "claude-code",
+        "plugins",
+        "marketplace"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "awesome-cursor-skills",
+      "name": "Awesome Cursor Skills",
+      "ecosystem": "grok-build",
+      "category": "skill",
+      "url": "https://github.com/spencerpauly/awesome-cursor-skills",
+      "description": "Curated community list of skills and marketplace plugins for Cursor / Grok Build.",
+      "tags": [
+        "grok-build",
+        "cursor",
+        "skills",
+        "community"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "awesome-cursorrules",
+      "name": "Awesome Cursor Rules",
+      "ecosystem": "grok-build",
+      "category": "resource",
+      "url": "https://github.com/PatrickJS/awesome-cursorrules",
+      "description": "Community collection of .cursor/rules .mdc rule files for Cursor / Grok Build, organized by language and framework.",
+      "tags": [
+        "grok-build",
+        "cursor",
+        "rules",
+        "community"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "cursor-is-now-grok-build",
+      "name": "Cursor is now Grok Build",
+      "ecosystem": "grok-build",
+      "category": "resource",
+      "url": "https://grok.com/news/cursor-is-now-grok-build",
+      "description": "Announcement (November 30, 2026) that Cursor was renamed Grok Build, with the Cursor app becoming the Grok Build desktop app.",
+      "tags": [
+        "grok-build",
+        "cursor",
+        "rebrand",
+        "announcement"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-automations",
+      "name": "Grok Build Automations",
+      "ecosystem": "grok-build",
+      "category": "feature",
+      "url": "https://docs.grok.com/build/agents-window/cloud-agent/automations",
+      "description": "Scheduled or event-triggered (GitHub, GitLab, Slack, Linear, webhooks) Cloud Agent runs in Grok Build.",
+      "tags": [
+        "grok-build",
+        "automations",
+        "cloud-agents"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-cloud-agents-api",
+      "name": "Grok Build Cloud Agents API",
+      "ecosystem": "grok-build",
+      "category": "api",
+      "url": "https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints",
+      "description": "REST API (public beta) to create cloud agents, enqueue runs, and manage automations.",
+      "tags": [
+        "grok-build",
+        "api",
+        "cloud-agents",
+        "beta"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "beta"
+    },
+    {
+      "id": "grok-build-cloud-agents-mac-vms",
+      "name": "Cloud Agents: Mac VMs and Android Emulators",
+      "ecosystem": "grok-build",
+      "category": "feature",
+      "url": "https://grok.com/news/grok-build-adds-mac-vms",
+      "description": "December 17, 2026 update giving Cloud Agents macOS VMs (beta) with Xcode and iOS Simulator, plus Android emulator support via nested virtualization.",
+      "tags": [
+        "grok-build",
+        "cloud-agents",
+        "macos",
+        "ios",
+        "android"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "beta"
+    },
+    {
+      "id": "grok-build-community-plugins",
+      "name": "Grok Build Directory source (cursor/community-plugins)",
+      "ecosystem": "grok-build",
+      "category": "resource",
+      "url": "https://github.com/cursor/community-plugins",
+      "description": "Source for the Grok Build Directory (grok-build.directory), the directory of plugins submitted by the Grok Build (formerly Cursor) community.",
+      "tags": [
+        "grok-build",
+        "cursor",
+        "plugins",
+        "community"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-enterprise-updates",
+      "name": "Grok Build Enterprise Updates (Dec 2026)",
+      "ecosystem": "grok-build",
+      "category": "feature",
+      "url": "https://grok.com/news/grok-build-enterprise-updates",
+      "description": "December 16, 2026 release adding Windows cloud agent VMs (beta), environments-as-code, HTTP secrets, custom RBAC, and a Project API.",
+      "tags": [
+        "grok-build",
+        "enterprise",
+        "cloud-agents",
+        "changelog"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-mcp",
+      "name": "MCP in Grok Build",
+      "ecosystem": "grok-build",
+      "category": "mcp",
+      "url": "https://docs.grok.com/build/agents-window/mcp",
+      "description": "Docs for connecting Grok Build to MCP servers over stdio, SSE, and Streamable HTTP, with OAuth and one-click installs.",
+      "tags": [
+        "grok-build",
+        "mcp",
+        "integrations"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-plugin-marketplace",
+      "name": "Grok Build Plugin Marketplace (repo)",
+      "ecosystem": "grok-build",
+      "category": "resource",
+      "url": "https://github.com/xai-org/plugin-marketplace",
+      "description": "Official marketplace repository cataloging Grok Build plugins that bundle skills, commands, agents, hooks, MCP servers, and LSP configs.",
+      "tags": [
+        "grok-build",
+        "plugins",
+        "marketplace"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-project-rules",
+      "name": "AGENTS.md & Project Rules (Grok Build)",
+      "ecosystem": "grok-build",
+      "category": "resource",
+      "url": "https://docs.grok.com/build/features/project-rules",
+      "description": "Docs on configuring Grok Build with AGENTS.md, .grok/rules/, and .cursor/rules/*.mdc rule files.",
+      "tags": [
+        "grok-build",
+        "rules",
+        "agents-md"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-repo",
+      "name": "Grok Build (open-source harness and TUI)",
+      "ecosystem": "grok-build",
+      "category": "cli",
+      "url": "https://github.com/xai-org/grok-build",
+      "description": "SpaceXAI's open-source Rust coding agent harness and terminal UI for Grok Build, with interactive, headless, and ACP editor modes.",
+      "tags": [
+        "grok-build",
+        "cli",
+        "tui",
+        "rust",
+        "open-source"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-skills-plugins",
+      "name": "Skills, Plugins & Marketplaces (Grok Build docs)",
+      "ecosystem": "grok-build",
+      "category": "skill",
+      "url": "https://docs.grok.com/build/features/skills-plugins-marketplaces",
+      "description": "Official docs on Grok Build skills, plugin formats, and git-hosted marketplaces added with grok plugin marketplace add.",
+      "tags": [
+        "grok-build",
+        "skills",
+        "plugins",
+        "marketplaces"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-typescript-sdk",
+      "name": "Grok Build TypeScript SDK",
+      "ecosystem": "grok-build",
+      "category": "sdk",
+      "url": "https://docs.grok.com/build/agents-window/sdk/typescript",
+      "description": "TypeScript SDK for creating and managing local and cloud Grok Build agents programmatically (Agent.create).",
+      "tags": [
+        "grok-build",
+        "sdk",
+        "typescript",
+        "cloud-agents"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "awesome-codex-skills",
+      "name": "Awesome Codex Skills",
+      "ecosystem": "openai",
+      "category": "skill",
+      "url": "https://github.com/composio-community/awesome-codex-skills",
+      "description": "Community-curated list of practical Codex skills for automating workflows across the Codex CLI and API.",
+      "tags": [
+        "openai",
+        "codex",
+        "skills",
+        "community"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-agents-api",
+      "name": "OpenAI Agents API",
+      "ecosystem": "openai",
+      "category": "api",
+      "url": "https://developers.openai.com/api/docs/guides/agents-api/overview",
+      "description": "Public-beta managed Codex harness API for durable cloud agent sessions with sandboxed execution, MCP tools, and streamed events.",
+      "tags": [
+        "openai",
+        "agents-api",
+        "agents",
+        "beta"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "beta"
+    },
+    {
+      "id": "openai-agents-sdk-js",
+      "name": "OpenAI Agents SDK (TypeScript)",
+      "ecosystem": "openai",
+      "category": "sdk",
+      "url": "https://github.com/openai/openai-agents-js",
+      "description": "TypeScript Agents SDK for multi-agent, sandbox, and realtime voice agents.",
+      "tags": [
+        "openai",
+        "agents-sdk",
+        "typescript",
+        "voice"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-agents-sdk-python",
+      "name": "OpenAI Agents SDK (Python)",
+      "ecosystem": "openai",
+      "category": "sdk",
+      "url": "https://github.com/openai/openai-agents-python",
+      "description": "Lightweight framework for multi-agent workflows with agents, handoffs, guardrails, sessions, and tracing.",
+      "tags": [
+        "openai",
+        "agents-sdk",
+        "python",
+        "multi-agent"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-apps-sdk-examples",
+      "name": "OpenAI Apps SDK Examples",
+      "ecosystem": "openai",
+      "category": "mcp",
+      "url": "https://github.com/openai/openai-apps-sdk-examples",
+      "description": "Example MCP servers and widget UIs for building ChatGPT apps with the Apps SDK.",
+      "tags": [
+        "openai",
+        "apps-sdk",
+        "chatgpt",
+        "mcp"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-codex",
+      "name": "OpenAI Codex CLI",
+      "ecosystem": "openai",
+      "category": "cli",
+      "url": "https://github.com/openai/codex",
+      "description": "OpenAI's open-source coding agent that runs in the terminal, with skills, plugins, and MCP support.",
+      "tags": [
+        "openai",
+        "codex",
+        "cli",
+        "coding-agent"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-codex-action",
+      "name": "OpenAI Codex GitHub Action",
+      "ecosystem": "openai",
+      "category": "library",
+      "url": "https://github.com/openai/codex-action",
+      "description": "GitHub Action for running Codex in CI workflows.",
+      "tags": [
+        "openai",
+        "codex",
+        "github-actions",
+        "ci"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-community-plugins",
+      "name": "OpenAI Community Plugins",
+      "ecosystem": "openai",
+      "category": "resource",
+      "url": "https://github.com/openai/community-plugins",
+      "description": "Public, Git-backed marketplace of Codex plugins packaged with manifests, setup guides, tests, and licenses.",
+      "tags": [
+        "openai",
+        "codex",
+        "plugins",
+        "community"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-decisions-api",
+      "name": "OpenAI Decisions API",
+      "ecosystem": "openai",
+      "category": "api",
+      "url": "https://developers.openai.com/api/docs/guides/decisions",
+      "description": "Generally available API that answers typed predicate, choice, and score questions over text, image, or JSON input, faster than the Responses API.",
+      "tags": [
+        "openai",
+        "decisions-api",
+        "classification",
+        "evaluation"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-gpt-live",
+      "name": "GPT-Live Realtime API",
+      "ecosystem": "openai",
+      "category": "api",
+      "url": "https://developers.openai.com/api/docs/guides/live",
+      "description": "Guide to GPT-Live full-duplex realtime sessions; GPT-Live-1.2 (December 18, 2026) adds live video input over WebRTC.",
+      "tags": [
+        "openai",
+        "realtime",
+        "voice",
+        "video"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-node-sdk",
+      "name": "OpenAI Node SDK",
+      "ecosystem": "openai",
+      "category": "sdk",
+      "url": "https://github.com/openai/openai-node",
+      "description": "Official JavaScript/TypeScript library for the OpenAI API.",
+      "tags": [
+        "openai",
+        "sdk",
+        "typescript",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-plugins",
+      "name": "OpenAI Plugins",
+      "ecosystem": "openai",
+      "category": "resource",
+      "url": "https://github.com/openai/plugins",
+      "description": "OpenAI's official plugin repository and default Codex plugin marketplace, bundling skills, app integrations, and MCP configs.",
+      "tags": [
+        "openai",
+        "codex",
+        "plugins",
+        "skills",
+        "marketplace"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-python-sdk",
+      "name": "OpenAI Python SDK",
+      "ecosystem": "openai",
+      "category": "sdk",
+      "url": "https://github.com/openai/openai-python",
+      "description": "Official Python library for the OpenAI API with sync and async clients.",
+      "tags": [
+        "openai",
+        "sdk",
+        "python",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-responses-api",
+      "name": "OpenAI Responses API",
+      "ecosystem": "openai",
+      "category": "api",
+      "url": "https://developers.openai.com/api/reference/responses/overview/",
+      "description": "OpenAI's primary API for generating model responses with built-in tools, state, and streaming.",
+      "tags": [
+        "openai",
+        "responses-api",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "agent-skills-spec",
+      "name": "Agent Skills Open Standard",
+      "ecosystem": "cross-ecosystem",
+      "category": "skill",
+      "url": "https://agentskills.io/home",
+      "repo_url": "https://github.com/agentskills/agentskills",
+      "description": "Open standard for portable agent skills (a folder with SKILL.md), originally from Anthropic and adopted by Claude, Codex, and Grok Build/Cursor.",
+      "tags": [
+        "agent-skills",
+        "standard",
+        "skills"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "agents-md",
+      "name": "AGENTS.md",
+      "ecosystem": "cross-ecosystem",
+      "category": "resource",
+      "url": "https://agents.md/",
+      "repo_url": "https://github.com/agentsmd/agents.md",
+      "description": "Open Markdown format for giving coding agents project instructions, supported by Codex, Cursor/Grok Build, Claude Code, and others.",
+      "tags": [
+        "agents-md",
+        "standard",
+        "rules"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "awesome-agent-skills",
+      "name": "Awesome Agent Skills",
+      "ecosystem": "cross-ecosystem",
+      "category": "skill",
+      "url": "https://github.com/VoltAgent/awesome-agent-skills",
+      "description": "Curated collection of 1,000+ official and community agent skills compatible with Claude Code, Codex, Cursor, and other agents.",
+      "tags": [
+        "agent-skills",
+        "awesome-list",
+        "community"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "awesome-mcp-servers",
+      "name": "Awesome MCP Servers",
+      "ecosystem": "cross-ecosystem",
+      "category": "mcp",
+      "url": "https://github.com/punkpeye/awesome-mcp-servers",
+      "description": "Large community-curated list of MCP server implementations across many categories.",
+      "tags": [
+        "mcp",
+        "servers",
+        "awesome-list",
+        "community"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "litellm",
+      "name": "LiteLLM",
+      "ecosystem": "cross-ecosystem",
+      "category": "library",
+      "url": "https://github.com/BerriAI/litellm",
+      "description": "Open-source SDK and proxy exposing 100+ LLM providers, including OpenAI and Anthropic, through one OpenAI-compatible interface.",
+      "tags": [
+        "litellm",
+        "gateway",
+        "proxy",
+        "multi-provider"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "mcp-apps",
+      "name": "MCP Apps Extension",
+      "ecosystem": "cross-ecosystem",
+      "category": "mcp",
+      "url": "https://github.com/modelcontextprotocol/ext-apps",
+      "description": "MCP extension specification letting servers deliver interactive HTML UI resources to hosts in sandboxed iframes.",
+      "tags": [
+        "mcp",
+        "apps",
+        "ui",
+        "extension"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "mcp-python-sdk",
+      "name": "MCP Python SDK",
+      "ecosystem": "cross-ecosystem",
+      "category": "sdk",
+      "url": "https://github.com/modelcontextprotocol/python-sdk",
+      "description": "Official Python SDK for building MCP servers and clients over stdio, Streamable HTTP, or SSE.",
+      "tags": [
+        "mcp",
+        "sdk",
+        "python"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "mcp-reference-servers",
+      "name": "MCP Reference Servers",
+      "ecosystem": "cross-ecosystem",
+      "category": "mcp",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "description": "Official reference implementations of Model Context Protocol servers such as Fetch, Filesystem, Git, Memory, and Time.",
+      "tags": [
+        "mcp",
+        "servers",
+        "reference"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "mcp-typescript-sdk",
+      "name": "MCP TypeScript SDK",
+      "ecosystem": "cross-ecosystem",
+      "category": "sdk",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "description": "Official TypeScript SDK for building MCP servers and clients.",
+      "tags": [
+        "mcp",
+        "sdk",
+        "typescript"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "vercel-ai-sdk",
+      "name": "Vercel AI SDK",
+      "ecosystem": "cross-ecosystem",
+      "category": "framework",
+      "url": "https://github.com/vercel/ai",
+      "description": "Provider-agnostic TypeScript toolkit for building AI apps and agents across OpenAI, Anthropic, and other providers.",
+      "tags": [
+        "ai-sdk",
+        "typescript",
+        "multi-provider",
+        "framework"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    }
+  ]
+}
