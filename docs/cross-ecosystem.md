@@ -8,25 +8,28 @@ Shared standards and bridges used across Claude, Grok Build, and OpenAI, includi
 
 ### SDKs
 
-- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) - Official Python SDK for implementing Model Context Protocol servers and clients. (`mcp`, `sdk`, `python`)
-- [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) - Official TypeScript SDK for implementing Model Context Protocol servers and clients. (`mcp`, `sdk`, `typescript`)
+- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) - Official Python SDK for building MCP servers and clients over stdio, Streamable HTTP, or SSE. (`mcp`, `sdk`, `python`)
+- [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) - Official TypeScript SDK for building MCP servers and clients. (`mcp`, `sdk`, `typescript`)
 
-### CLIs
+### Frameworks
 
-- [MCP Inspector](https://github.com/modelcontextprotocol/inspector) - Official tools for inspecting and testing Model Context Protocol servers during development. (`mcp`, `inspector`)
+- [Vercel AI SDK](https://github.com/vercel/ai) - Provider-agnostic TypeScript toolkit for building AI apps and agents across OpenAI, Anthropic, and other providers. (`ai-sdk`, `typescript`, `multi-provider`, `framework`)
+
+### Libraries
+
+- [LiteLLM](https://github.com/BerriAI/litellm) - Open-source SDK and proxy exposing 100+ LLM providers, including OpenAI and Anthropic, through one OpenAI-compatible interface. (`litellm`, `gateway`, `proxy`, `multi-provider`)
+
+### Skills
+
+- [Agent Skills Open Standard](https://agentskills.io/home) ([repo](https://github.com/agentskills/agentskills)) - Open standard for portable agent skills (a folder with SKILL.md), originally from Anthropic and adopted by Claude, Codex, and Grok Build/Cursor. (`agent-skills`, `standard`, `skills`)
+- [Awesome Agent Skills](https://github.com/VoltAgent/awesome-agent-skills) - Curated collection of 1,000+ official and community agent skills compatible with Claude Code, Codex, Cursor, and other agents. (`agent-skills`, `awesome-list`, `community`)
 
 ### MCP
 
-- [MCP Reference Servers](https://github.com/modelcontextprotocol/servers) - Reference MCP server implementations maintained by the Model Context Protocol organization. (`mcp`, `servers`)
-- [MCP Registry](https://github.com/modelcontextprotocol/registry) - Community registry service for publishing and discovering Model Context Protocol servers. (`mcp`, `registry`)
-- [Model Context Protocol](https://modelcontextprotocol.io) ([repo](https://github.com/modelcontextprotocol/modelcontextprotocol)) - Documentation and specification for the Model Context Protocol, the open standard for connecting agents to tools and data. (`mcp`, `spec`, `docs`)
-
-### Features
-
-- [Codex Plugin for Claude Code](https://github.com/openai/codex-plugin-cc) - Official OpenAI plugin that lets Claude Code send code review and delegated tasks to Codex. (`claude-code`, `codex`, `plugins`)
-- [Grok Build Plugin for Claude Code](https://github.com/xai-org/grok-build-plugin-cc) - Official xAI plugin that lets Claude Code delegate review, rescue, and session transfer to the Grok Build CLI. (`claude-code`, `grok-build`, `plugins`)
+- [Awesome MCP Servers](https://github.com/punkpeye/awesome-mcp-servers) - Large community-curated list of MCP server implementations across many categories. (`mcp`, `servers`, `awesome-list`, `community`)
+- [MCP Apps Extension](https://github.com/modelcontextprotocol/ext-apps) - MCP extension specification letting servers deliver interactive HTML UI resources to hosts in sandboxed iframes. (`mcp`, `apps`, `ui`, `extension`)
+- [MCP Reference Servers](https://github.com/modelcontextprotocol/servers) - Official reference implementations of Model Context Protocol servers such as Fetch, Filesystem, Git, Memory, and Time. (`mcp`, `servers`, `reference`)
 
 ### Resources
 
-- [Agent Skills Specification](https://agentskills.io) ([repo](https://github.com/agentskills/agentskills)) - Vendor-neutral specification for Agent Skills, the package format used by Claude, Codex, Grok Build, and other agents. (`skills`, `spec`)
-- [Awesome MCP Servers](https://github.com/punkpeye/awesome-mcp-servers) - Large community-curated directory of Model Context Protocol servers across many products and vendors. (`mcp`, `awesome-list`, `community`)
+- [AGENTS.md](https://agents.md/) ([repo](https://github.com/agentsmd/agents.md)) - Open Markdown format for giving coding agents project instructions, supported by Codex, Cursor/Grok Build, Claude Code, and others. (`agents-md`, `standard`, `rules`)

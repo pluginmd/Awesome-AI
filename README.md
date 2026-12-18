@@ -16,17 +16,17 @@ Community lists are included when they are widely used indexes maintained by ind
 
 | Ecosystem | Entries | Active | Beta | Deprecated |
 | --- | ---: | ---: | ---: | ---: |
-| Claude / Anthropic | 29 | 28 | 1 | 0 |
-| Grok Build | 14 | 14 | 0 | 0 |
-| OpenAI | 22 | 21 | 0 | 1 |
+| Claude / Anthropic | 17 | 14 | 3 | 0 |
+| Grok Build | 14 | 12 | 2 | 0 |
+| OpenAI | 14 | 13 | 1 | 0 |
 | Cross-ecosystem | 10 | 10 | 0 | 0 |
-| **Total** | **75** | **73** | **1** | **1** |
+| **Total** | **55** | **49** | **6** | **0** |
 
 ## Ecosystem pages
 
-- [Claude / Anthropic](docs/claude.md) (29)
+- [Claude / Anthropic](docs/claude.md) (17)
 - [Grok Build](docs/grok-build.md) (14)
-- [OpenAI](docs/openai.md) (22)
+- [OpenAI](docs/openai.md) (14)
 - [Cross-ecosystem](docs/cross-ecosystem.md) (10)
 
 ## Maintain the index
@@ -48,53 +48,44 @@ Full page: [`docs/claude.md`](docs/claude.md).
 
 ### SDKs
 
-- [Anthropic SDK for C#](https://github.com/anthropics/anthropic-sdk-csharp) - Official C# client for Anthropic's Claude platform APIs, including the Messages API. (`sdk`, `csharp`, `api`)
-- [Anthropic SDK for Go](https://github.com/anthropics/anthropic-sdk-go) - Official Go client for Anthropic's Claude platform APIs, including the Messages API. (`sdk`, `go`, `api`)
-- [Anthropic SDK for Java](https://github.com/anthropics/anthropic-sdk-java) - Official Java client for Anthropic's Claude platform APIs, including the Messages API. (`sdk`, `java`, `api`)
-- [Anthropic SDK for PHP](https://github.com/anthropics/anthropic-sdk-php) - Official PHP client for Anthropic's Claude platform APIs, including the Messages API. (`sdk`, `php`, `api`)
-- [Anthropic SDK for Python](https://github.com/anthropics/anthropic-sdk-python) - Official Python client for the Claude API, including the Messages API and the rest of the platform surface. (`sdk`, `python`, `api`)
-- [Anthropic SDK for Ruby](https://github.com/anthropics/anthropic-sdk-ruby) - Official Ruby client for Anthropic's Claude platform APIs, including the Messages API. (`sdk`, `ruby`, `api`)
-- [Anthropic SDK for Rust](https://github.com/anthropics/anthropic-sdk-rust) [beta] - Official Rust client for the Claude API. Anthropic publishes this library as a public beta. (`sdk`, `rust`, `api`)
-- [Anthropic SDK for TypeScript](https://github.com/anthropics/anthropic-sdk-typescript) - Official TypeScript client for Anthropic's Claude platform APIs, including the Messages API. (`sdk`, `typescript`, `api`)
-- [Claude Agent SDK for Python](https://github.com/anthropics/claude-agent-sdk-python) - Official Python SDK for the Claude Agent SDK, including tools, hooks, permissions, sessions, and in-process MCP servers. (`sdk`, `python`, `agents`)
-- [Claude Agent SDK for TypeScript](https://github.com/anthropics/claude-agent-sdk-typescript) - Official TypeScript SDK for building programmatic agents with the Claude Agent SDK and Claude Code's tool runtime. (`sdk`, `typescript`, `agents`)
+- [Anthropic Python SDK](https://github.com/anthropics/anthropic-sdk-python) - Official Python client library for the Claude API (pip install anthropic). (`anthropic`, `sdk`, `python`, `api`)
+- [Anthropic Rust SDK](https://github.com/anthropics/anthropic-sdk-rust) [beta] - Official Rust client for the Claude API (cargo add anthropic), launched in public beta on December 16, 2026 with streaming, structured outputs, and OpenTelemetry tracing. (`anthropic`, `sdk`, `rust`, `beta`)
+- [Anthropic TypeScript SDK](https://github.com/anthropics/anthropic-sdk-typescript) - Official TypeScript/JavaScript client library for the Claude API (@anthropic-ai/sdk). (`anthropic`, `sdk`, `typescript`, `api`)
+- [Claude Agent SDK (Python)](https://github.com/anthropics/claude-agent-sdk-python) - Python SDK for building agents on the Claude Code agent loop, with custom tools, hooks, MCP, and sessions. (`anthropic`, `agent-sdk`, `python`)
+- [Claude Agent SDK (TypeScript)](https://github.com/anthropics/claude-agent-sdk-typescript) - TypeScript SDK (@anthropic-ai/claude-agent-sdk) for building agents with the Claude Code harness. (`anthropic`, `agent-sdk`, `typescript`)
 
 ### APIs
 
-- [Claude Agent Skills API](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) - Claude Platform documentation for Agent Skills, including prebuilt skills and custom skills used through the API. (`skills`, `api`, `docs`)
-- [Claude API](https://platform.claude.com/docs/en/api/overview) - Overview of the Claude API, including Messages, batches, files, skills, and the beta agents and sessions APIs. (`api`, `docs`, `messages`)
-- [Claude Messages API](https://platform.claude.com/docs/en/api/messages/create) - API reference for POST /v1/messages, the endpoint that sends a conversation turn to Claude and returns the next message. (`api`, `messages`, `docs`)
+- [Claude API version 2026-10-21](https://claude.com/changelog/api-version-2026-10-21) - New dated Claude API version shipped with new major SDK versions across languages. (`anthropic`, `api`, `versioning`, `changelog`)
+- [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) [beta] - Anthropic-hosted agent harness (beta) with managed sandboxes, sessions, built-in tools, and MCP support for running long-running agents via the API. (`anthropic`, `managed-agents`, `agents`, `beta`)
+- [Claude Message Threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) [beta] - Public-beta API feature that keeps conversation state server-side so each request sends only new messages. (`anthropic`, `api`, `threads`, `beta`)
 
 ### CLIs
 
-- [Anthropic CLI](https://github.com/anthropics/anthropic-cli) - Official command-line client for calling the Claude API from scripts and terminals. (`cli`, `api`)
-- [Claude Code](https://github.com/anthropics/claude-code) - Anthropic's terminal coding agent. It reads a repository, edits files, runs commands, and works through git from natural-language instructions. (`claude-code`, `cli`, `agent`)
+- [Claude Code](https://github.com/anthropics/claude-code) - Anthropic's agentic coding tool for the terminal, IDE, and web, with skills, plugins, hooks, MCP, and subagents. (`anthropic`, `claude-code`, `coding-agent`, `cli`)
 
 ### Libraries
 
-- [Sandbox Runtime](https://github.com/anthropics/sandbox-runtime) - Lightweight sandbox from Anthropic that applies filesystem and network limits to a process without a container. (`sandbox`, `security`)
+- [Claude Code GitHub Action](https://github.com/anthropics/claude-code-action) - GitHub Action that runs Claude Code in CI to respond to @claude mentions, review PRs, and implement changes. (`anthropic`, `claude-code`, `github-actions`, `ci`)
 
 ### Skills
 
-- [Anthropic Agent Skills](https://github.com/anthropics/skills) - Anthropic's public Agent Skills repository, with example skills and the document skills Claude uses for office files. (`skills`, `agents`, `claude-code`)
+- [Anthropic Agent Skills](https://github.com/anthropics/skills) - Anthropic's public repository of Agent Skills, including document skills (docx, pdf, pptx, xlsx), each a folder with a SKILL.md plus instructions and resources. (`anthropic`, `skills`, `claude-code`, `agent-skills`)
+
+### MCP
+
+- [Claude MCP Connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) - Lets the Claude Messages API call tools on remote MCP servers directly, without building an MCP client. (`anthropic`, `mcp`, `api`, `remote-mcp`)
 
 ### Features
 
-- [Claude Code Action](https://github.com/anthropics/claude-code-action) - Official GitHub Action that runs Claude Code on pull requests and other repository workflows. (`github-actions`, `claude-code`)
-- [Claude Code Security Review](https://github.com/anthropics/claude-code-security-review) - Official GitHub Action that asks Claude to review pull request diffs for security vulnerabilities. (`security`, `github-actions`, `claude-code`)
+- [Claude Async Tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) - Messages API support for long-running custom tools, letting Claude keep working while slow tool calls finish and return results later. (`anthropic`, `tool-use`, `async`, `agents`)
+- [Claude Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) - Server-side summarization of older conversation turns, on demand or at a token threshold, so long agent conversations stay within the context window. (`anthropic`, `context`, `compaction`, `api`)
+- [Claude Fast Mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) - Generally available speed tier for Claude Opus 5.5 that delivers up to 2.5x higher output tokens per second at premium pricing. (`anthropic`, `performance`, `fast-mode`, `opus`)
 
 ### Resources
 
-- [Awesome Claude Code](https://github.com/hesreallyhim/awesome-claude-code) - Community-curated list of Claude Code skills, agents, status lines, and developer tools. Independent of Anthropic. (`awesome-list`, `community`, `claude-code`)
-- [Awesome Claude Skills](https://github.com/ComposioHQ/awesome-claude-skills) - Community-curated list of Claude skills and workflow resources for Claude and Claude Code. (`awesome-list`, `community`, `skills`)
-- [Claude Agent SDK Demos](https://github.com/anthropics/claude-agent-sdk-demos) - Official example applications that show how to build end-to-end agents with the Claude Agent SDK. (`agents`, `examples`)
-- [Claude Code Docs](https://code.claude.com/docs/en/overview) - Official Claude Code documentation for installation, daily workflows, MCP, skills, and the rest of the product surface. (`claude-code`, `docs`)
-- [Claude Cookbooks](https://github.com/anthropics/claude-cookbooks) - Official notebooks and recipes that demonstrate practical ways to build with the Claude API. (`examples`, `cookbooks`)
-- [Claude Plugins (Community)](https://github.com/anthropics/claude-plugins-community) - Read-only mirror of community plugins for Claude Cowork and Claude Code. (`plugins`, `community`, `claude-code`)
-- [Claude Plugins (Official)](https://github.com/anthropics/claude-plugins-official) - Anthropic-managed directory of plugins maintained for Claude Code and distributed through the official plugin marketplace. (`plugins`, `claude-code`)
-- [Claude Quickstarts](https://github.com/anthropics/claude-quickstarts) - Official starter projects that help developers build and deploy applications on the Claude API. (`examples`, `quickstart`)
-- [Knowledge Work Plugins](https://github.com/anthropics/knowledge-work-plugins) - Official open-source plugins intended for knowledge workers using Claude Cowork. (`plugins`, `cowork`)
-- [Prompt Engineering Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial) - Anthropic's interactive tutorial for learning prompt engineering patterns and exercises with Claude. (`prompting`, `tutorial`)
+- [Awesome Claude Code](https://github.com/hesreallyhim/awesome-claude-code) - Community-maintained curated list of Claude Code skills, hooks, plugins, orchestrators, and tooling. (`anthropic`, `claude-code`, `awesome-list`, `community`)
+- [Claude Code Official Plugins Marketplace](https://github.com/anthropics/claude-plugins-official) - Anthropic-maintained curated marketplace of Claude Code plugins, installed with /plugin install <name>@claude-plugins-official. (`anthropic`, `claude-code`, `plugins`, `marketplace`)
 
 ## Grok Build
 
@@ -104,29 +95,38 @@ Full page: [`docs/grok-build.md`](docs/grok-build.md).
 
 ### SDKs
 
-- [Cursor SDK Bridge](https://github.com/cursor/sdk-bridge) - Protobuf protocol and local bridge for driving Cursor agents from additional languages, alongside the official TypeScript and Python SDKs. (`sdk`, `protocol`)
-- [Grok Build Agent SDK CLI](https://docs.grok.com/build/agents-window/agent-sdk/reference/cli) - Command reference for the Grok Build Agent SDK CLI, including local runs, sessions, and hosted deployments. (`sdk`, `cli`, `docs`)
+- [Grok Build TypeScript SDK](https://docs.grok.com/build/agents-window/sdk/typescript) - TypeScript SDK for creating and managing local and cloud Grok Build agents programmatically (Agent.create). (`grok-build`, `sdk`, `typescript`, `cloud-agents`)
+
+### APIs
+
+- [Grok Build Cloud Agents API](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints) [beta] - REST API (public beta) to create cloud agents, enqueue runs, and manage automations. (`grok-build`, `api`, `cloud-agents`, `beta`)
 
 ### CLIs
 
-- [Grok Build](https://github.com/xai-org/grok-build) - Official source for the Grok Build terminal agent and grok CLI, including MCP, skills, plugins, hooks, and headless mode. (`cli`, `agent`, `mcp`)
+- [Grok Build (open-source harness and TUI)](https://github.com/xai-org/grok-build) - SpaceXAI's open-source Rust coding agent harness and terminal UI for Grok Build, with interactive, headless, and ACP editor modes. (`grok-build`, `cli`, `tui`, `rust`, `open-source`)
+
+### Skills
+
+- [Awesome Cursor Skills](https://github.com/spencerpauly/awesome-cursor-skills) - Curated community list of skills and marketplace plugins for Cursor / Grok Build. (`grok-build`, `cursor`, `skills`, `community`)
+- [Skills, Plugins & Marketplaces (Grok Build docs)](https://docs.grok.com/build/features/skills-plugins-marketplaces) - Official docs on Grok Build skills, plugin formats, and git-hosted marketplaces added with grok plugin marketplace add. (`grok-build`, `skills`, `plugins`, `marketplaces`)
+
+### MCP
+
+- [MCP in Grok Build](https://docs.grok.com/build/agents-window/mcp) - Docs for connecting Grok Build to MCP servers over stdio, SSE, and Streamable HTTP, with OAuth and one-click installs. (`grok-build`, `mcp`, `integrations`)
 
 ### Features
 
-- [Grok Build CLI](https://docs.grok.com/build/whats-new) - Guide to the unified Grok Build CLI, including install paths, agent messaging, and handing a session to a cloud agent. (`cli`, `docs`, `cloud-agents`)
-- [Grok Build Cloud Agents](https://docs.grok.com/build/agents-window/cloud-agent) - Documentation for Grok Build Cloud Agents, which run in isolated cloud VMs with repository, MCP, and team access. (`cloud-agents`, `docs`, `mcp`)
-- [Grok Build Skills and Plugins](https://docs.grok.com/build/features/skills-plugins-marketplaces) - Documentation for how Grok Build discovers skills and loads plugins from local paths and marketplaces. (`skills`, `plugins`, `docs`)
+- [Cloud Agents: Mac VMs and Android Emulators](https://grok.com/news/grok-build-adds-mac-vms) [beta] - December 17, 2026 update giving Cloud Agents macOS VMs (beta) with Xcode and iOS Simulator, plus Android emulator support via nested virtualization. (`grok-build`, `cloud-agents`, `macos`, `ios`, `android`)
+- [Grok Build Automations](https://docs.grok.com/build/agents-window/cloud-agent/automations) - Scheduled or event-triggered (GitHub, GitLab, Slack, Linear, webhooks) Cloud Agent runs in Grok Build. (`grok-build`, `automations`, `cloud-agents`)
+- [Grok Build Enterprise Updates (Dec 2026)](https://grok.com/news/grok-build-enterprise-updates) - December 16, 2026 release adding Windows cloud agent VMs (beta), environments-as-code, HTTP secrets, custom RBAC, and a Project API. (`grok-build`, `enterprise`, `cloud-agents`, `changelog`)
 
 ### Resources
 
-- [Awesome Cursor Rules](https://github.com/sanjeed5/awesome-cursor-rules-mdc) - Community-curated collection of Cursor rules files for the Grok Build editor, published as .mdc rules. (`rules`, `community`, `awesome-list`)
-- [Cursor Community Plugins](https://github.com/cursor/community-plugins) - Community-written plugins distributed for the Grok Build editor marketplace, formerly Cursor. (`plugins`, `community`)
-- [Cursor Cookbook](https://github.com/cursor/cookbook) - Official examples for Cursor hooks, self-hosted Cloud Agents, an agent-readiness skill, and the Cursor SDK. (`examples`, `cloud-agents`, `sdk`)
-- [Cursor Plugin Template](https://github.com/cursor/plugin-template) - Official template repository for creating and publishing a plugin to the Grok Build editor marketplace. (`plugins`, `template`)
-- [Cursor Plugins](https://github.com/cursor/plugins) - Official plugin specification and first-party plugins for the Grok Build editor marketplace, formerly Cursor. (`plugins`, `marketplace`)
-- [Grok Build Agents Window](https://docs.grok.com/build) - Documentation home for the Grok Build Agents Window. The former Cursor docs address, cursor.com/docs, redirects here. (`docs`, `agents-window`, `cursor`)
-- [Grok Build Plugins Reference](https://docs.grok.com/build/agents-window/reference/plugins) - Authoring reference for Grok Build plugins, covering Agent Plugins manifests and the .cursor-plugin package format. (`plugins`, `docs`)
-- [xAI Plugin Marketplace](https://github.com/xai-org/plugin-marketplace) - Official plugin marketplace catalog for the Grok Build CLI, including first-party plugins and indexed third-party sources. (`plugins`, `marketplace`, `cli`)
+- [AGENTS.md & Project Rules (Grok Build)](https://docs.grok.com/build/features/project-rules) - Docs on configuring Grok Build with AGENTS.md, .grok/rules/, and .cursor/rules/*.mdc rule files. (`grok-build`, `rules`, `agents-md`)
+- [Awesome Cursor Rules](https://github.com/PatrickJS/awesome-cursorrules) - Community collection of .cursor/rules .mdc rule files for Cursor / Grok Build, organized by language and framework. (`grok-build`, `cursor`, `rules`, `community`)
+- [Cursor is now Grok Build](https://grok.com/news/cursor-is-now-grok-build) - Announcement (November 30, 2026) that Cursor was renamed Grok Build, with the Cursor app becoming the Grok Build desktop app. (`grok-build`, `cursor`, `rebrand`, `announcement`)
+- [Grok Build Directory source (cursor/community-plugins)](https://github.com/cursor/community-plugins) - Source for the Grok Build Directory (grok-build.directory), the directory of plugins submitted by the Grok Build (formerly Cursor) community. (`grok-build`, `cursor`, `plugins`, `community`)
+- [Grok Build Plugin Marketplace (repo)](https://github.com/xai-org/plugin-marketplace) - Official marketplace repository cataloging Grok Build plugins that bundle skills, commands, agents, hooks, MCP servers, and LSP configs. (`grok-build`, `plugins`, `marketplace`)
 
 ## OpenAI
 
@@ -136,49 +136,38 @@ Full page: [`docs/openai.md`](docs/openai.md).
 
 ### SDKs
 
-- [OpenAI .NET SDK](https://github.com/openai/openai-dotnet) - Official .NET library for calling the OpenAI platform APIs from C# and other .NET languages. (`sdk`, `dotnet`, `api`)
-- [OpenAI Go SDK](https://github.com/openai/openai-go) - Official Go library for calling the OpenAI platform APIs from services and command-line tools. (`sdk`, `go`, `api`)
-- [OpenAI Java SDK](https://github.com/openai/openai-java) - Official Java library for calling the OpenAI platform APIs from JVM applications. (`sdk`, `java`, `api`)
-- [OpenAI Node SDK](https://github.com/openai/openai-node) - Official JavaScript and TypeScript library for the OpenAI platform APIs, including the Responses API. (`sdk`, `javascript`, `api`)
-- [OpenAI Python SDK](https://github.com/openai/openai-python) - Official Python library for the OpenAI API. The Responses API is the primary interface the library documents. (`sdk`, `python`, `api`)
+- [OpenAI Agents SDK (Python)](https://github.com/openai/openai-agents-python) - Lightweight framework for multi-agent workflows with agents, handoffs, guardrails, sessions, and tracing. (`openai`, `agents-sdk`, `python`, `multi-agent`)
+- [OpenAI Agents SDK (TypeScript)](https://github.com/openai/openai-agents-js) - TypeScript Agents SDK for multi-agent, sandbox, and realtime voice agents. (`openai`, `agents-sdk`, `typescript`, `voice`)
+- [OpenAI Node SDK](https://github.com/openai/openai-node) - Official JavaScript/TypeScript library for the OpenAI API. (`openai`, `sdk`, `typescript`, `api`)
+- [OpenAI Python SDK](https://github.com/openai/openai-python) - Official Python library for the OpenAI API with sync and async clients. (`openai`, `sdk`, `python`, `api`)
 
 ### APIs
 
-- [OpenAI OpenAPI Specification](https://github.com/openai/openai-openapi) - Machine-readable OpenAPI specification for the OpenAI platform API, maintained in the official openai-openapi repository. (`openapi`, `api`)
-- [OpenAI Realtime API](https://developers.openai.com/api/docs/guides/realtime) - Official guide to the OpenAI Realtime API, used for low-latency speech and text sessions over a persistent connection. (`api`, `realtime`, `docs`)
-- [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses) - Official reference for the OpenAI Responses API, the primary endpoint for model responses and built-in tools. (`api`, `responses`, `docs`)
+- [GPT-Live Realtime API](https://developers.openai.com/api/docs/guides/live) - Guide to GPT-Live full-duplex realtime sessions; GPT-Live-1.2 (December 18, 2026) adds live video input over WebRTC. (`openai`, `realtime`, `voice`, `video`)
+- [OpenAI Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) [beta] - Public-beta managed Codex harness API for durable cloud agent sessions with sandboxed execution, MCP tools, and streamed events. (`openai`, `agents-api`, `agents`, `beta`)
+- [OpenAI Decisions API](https://developers.openai.com/api/docs/guides/decisions) - Generally available API that answers typed predicate, choice, and score questions over text, image, or JSON input, faster than the Responses API. (`openai`, `decisions-api`, `classification`, `evaluation`)
+- [OpenAI Responses API](https://developers.openai.com/api/reference/responses/overview/) - OpenAI's primary API for generating model responses with built-in tools, state, and streaming. (`openai`, `responses-api`, `api`)
 
 ### CLIs
 
-- [Codex](https://github.com/openai/codex) - Official Codex coding agent for the terminal. The repository also contains the Codex Python and TypeScript SDKs. (`codex`, `cli`, `agent`)
-- [Codex Security](https://github.com/openai/codex-security) - Official Codex Security CLI and TypeScript SDK for finding, validating, and fixing security vulnerabilities. (`security`, `cli`, `codex`)
-
-### Frameworks
-
-- [OpenAI Agents SDK for JavaScript](https://github.com/openai/openai-agents-js) - Official JavaScript framework for multi-agent workflows and realtime voice agents on the OpenAI platform. (`agents`, `javascript`, `voice`)
-- [OpenAI Agents SDK for Python](https://github.com/openai/openai-agents-python) - Official Python framework for multi-agent workflows, with tools, handoffs, guardrails, sessions, and tracing. (`agents`, `python`, `framework`)
-- [OpenAI Evals](https://github.com/openai/evals) - OpenAI's framework and open registry for evaluating language models and systems built on them. (`evals`, `framework`)
-- [Swarm](https://github.com/openai/swarm) [deprecated] - Educational multi-agent orchestration framework from OpenAI. The Agents SDK is the maintained successor. (`agents`, `framework`)
-- [Symphony](https://github.com/openai/symphony) - OpenAI project that turns tracked work into isolated, autonomous implementation runs for coding agents. (`agents`, `orchestration`)
+- [OpenAI Codex CLI](https://github.com/openai/codex) - OpenAI's open-source coding agent that runs in the terminal, with skills, plugins, and MCP support. (`openai`, `codex`, `cli`, `coding-agent`)
 
 ### Libraries
 
-- [tiktoken](https://github.com/openai/tiktoken) - Official high-performance byte-pair-encoding tokenizer for OpenAI models, published as the tiktoken library. (`tokenizer`, `library`)
+- [OpenAI Codex GitHub Action](https://github.com/openai/codex-action) - GitHub Action for running Codex in CI workflows. (`openai`, `codex`, `github-actions`, `ci`)
 
 ### Skills
 
-- [Codex Skills](https://github.com/openai/skills) - Official skills catalog for Codex, published by OpenAI for reuse across coding-agent workflows. (`skills`, `codex`)
+- [Awesome Codex Skills](https://github.com/composio-community/awesome-codex-skills) - Community-curated list of practical Codex skills for automating workflows across the Codex CLI and API. (`openai`, `codex`, `skills`, `community`)
 
 ### MCP
 
-- [MCP Filesystem Tools](https://github.com/openai/mcpfs) - OpenAI's MCP filesystem tools for exposing file operations through the Model Context Protocol. (`mcp`, `filesystem`)
+- [OpenAI Apps SDK Examples](https://github.com/openai/openai-apps-sdk-examples) - Example MCP servers and widget UIs for building ChatGPT apps with the Apps SDK. (`openai`, `apps-sdk`, `chatgpt`, `mcp`)
 
 ### Resources
 
-- [gpt-oss](https://github.com/openai/gpt-oss) - Open-weight language models from OpenAI, including gpt-oss-120b and gpt-oss-20b, with reference code. (`models`, `open-weights`)
-- [OpenAI Cookbook](https://github.com/openai/openai-cookbook) - Official collection of examples and guides for common OpenAI API tasks, from prompting through tool use. (`examples`, `cookbook`)
-- [OpenAI Realtime Agents](https://github.com/openai/openai-realtime-agents) - Official sample agents that demonstrate advanced voice and tool patterns on top of the OpenAI Realtime API. (`examples`, `realtime`, `agents`)
-- [OpenAI Realtime Console](https://github.com/openai/openai-realtime-console) - Official React app for inspecting, building, and debugging sessions on the OpenAI Realtime API. (`examples`, `realtime`)
+- [OpenAI Community Plugins](https://github.com/openai/community-plugins) - Public, Git-backed marketplace of Codex plugins packaged with manifests, setup guides, tests, and licenses. (`openai`, `codex`, `plugins`, `community`)
+- [OpenAI Plugins](https://github.com/openai/plugins) - OpenAI's official plugin repository and default Codex plugin marketplace, bundling skills, app integrations, and MCP configs. (`openai`, `codex`, `plugins`, `skills`, `marketplace`)
 
 ## Cross-ecosystem
 
@@ -188,25 +177,28 @@ Full page: [`docs/cross-ecosystem.md`](docs/cross-ecosystem.md).
 
 ### SDKs
 
-- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) - Official Python SDK for implementing Model Context Protocol servers and clients. (`mcp`, `sdk`, `python`)
-- [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) - Official TypeScript SDK for implementing Model Context Protocol servers and clients. (`mcp`, `sdk`, `typescript`)
+- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) - Official Python SDK for building MCP servers and clients over stdio, Streamable HTTP, or SSE. (`mcp`, `sdk`, `python`)
+- [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) - Official TypeScript SDK for building MCP servers and clients. (`mcp`, `sdk`, `typescript`)
 
-### CLIs
+### Frameworks
 
-- [MCP Inspector](https://github.com/modelcontextprotocol/inspector) - Official tools for inspecting and testing Model Context Protocol servers during development. (`mcp`, `inspector`)
+- [Vercel AI SDK](https://github.com/vercel/ai) - Provider-agnostic TypeScript toolkit for building AI apps and agents across OpenAI, Anthropic, and other providers. (`ai-sdk`, `typescript`, `multi-provider`, `framework`)
+
+### Libraries
+
+- [LiteLLM](https://github.com/BerriAI/litellm) - Open-source SDK and proxy exposing 100+ LLM providers, including OpenAI and Anthropic, through one OpenAI-compatible interface. (`litellm`, `gateway`, `proxy`, `multi-provider`)
+
+### Skills
+
+- [Agent Skills Open Standard](https://agentskills.io/home) ([repo](https://github.com/agentskills/agentskills)) - Open standard for portable agent skills (a folder with SKILL.md), originally from Anthropic and adopted by Claude, Codex, and Grok Build/Cursor. (`agent-skills`, `standard`, `skills`)
+- [Awesome Agent Skills](https://github.com/VoltAgent/awesome-agent-skills) - Curated collection of 1,000+ official and community agent skills compatible with Claude Code, Codex, Cursor, and other agents. (`agent-skills`, `awesome-list`, `community`)
 
 ### MCP
 
-- [MCP Reference Servers](https://github.com/modelcontextprotocol/servers) - Reference MCP server implementations maintained by the Model Context Protocol organization. (`mcp`, `servers`)
-- [MCP Registry](https://github.com/modelcontextprotocol/registry) - Community registry service for publishing and discovering Model Context Protocol servers. (`mcp`, `registry`)
-- [Model Context Protocol](https://modelcontextprotocol.io) ([repo](https://github.com/modelcontextprotocol/modelcontextprotocol)) - Documentation and specification for the Model Context Protocol, the open standard for connecting agents to tools and data. (`mcp`, `spec`, `docs`)
-
-### Features
-
-- [Codex Plugin for Claude Code](https://github.com/openai/codex-plugin-cc) - Official OpenAI plugin that lets Claude Code send code review and delegated tasks to Codex. (`claude-code`, `codex`, `plugins`)
-- [Grok Build Plugin for Claude Code](https://github.com/xai-org/grok-build-plugin-cc) - Official xAI plugin that lets Claude Code delegate review, rescue, and session transfer to the Grok Build CLI. (`claude-code`, `grok-build`, `plugins`)
+- [Awesome MCP Servers](https://github.com/punkpeye/awesome-mcp-servers) - Large community-curated list of MCP server implementations across many categories. (`mcp`, `servers`, `awesome-list`, `community`)
+- [MCP Apps Extension](https://github.com/modelcontextprotocol/ext-apps) - MCP extension specification letting servers deliver interactive HTML UI resources to hosts in sandboxed iframes. (`mcp`, `apps`, `ui`, `extension`)
+- [MCP Reference Servers](https://github.com/modelcontextprotocol/servers) - Official reference implementations of Model Context Protocol servers such as Fetch, Filesystem, Git, Memory, and Time. (`mcp`, `servers`, `reference`)
 
 ### Resources
 
-- [Agent Skills Specification](https://agentskills.io) ([repo](https://github.com/agentskills/agentskills)) - Vendor-neutral specification for Agent Skills, the package format used by Claude, Codex, Grok Build, and other agents. (`skills`, `spec`)
-- [Awesome MCP Servers](https://github.com/punkpeye/awesome-mcp-servers) - Large community-curated directory of Model Context Protocol servers across many products and vendors. (`mcp`, `awesome-list`, `community`)
+- [AGENTS.md](https://agents.md/) ([repo](https://github.com/agentsmd/agents.md)) - Open Markdown format for giving coding agents project instructions, supported by Codex, Cursor/Grok Build, Claude Code, and others. (`agents-md`, `standard`, `rules`)

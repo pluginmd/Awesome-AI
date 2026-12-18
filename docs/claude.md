@@ -4,54 +4,45 @@
 
 Claude Code, the Claude Agent SDK, Anthropic API clients, Agent Skills, plugins, and notable community indexes.
 
-29 entries. [Back to the catalog index](../README.md).
+17 entries. [Back to the catalog index](../README.md).
 
 ### SDKs
 
-- [Anthropic SDK for C#](https://github.com/anthropics/anthropic-sdk-csharp) - Official C# client for Anthropic's Claude platform APIs, including the Messages API. (`sdk`, `csharp`, `api`)
-- [Anthropic SDK for Go](https://github.com/anthropics/anthropic-sdk-go) - Official Go client for Anthropic's Claude platform APIs, including the Messages API. (`sdk`, `go`, `api`)
-- [Anthropic SDK for Java](https://github.com/anthropics/anthropic-sdk-java) - Official Java client for Anthropic's Claude platform APIs, including the Messages API. (`sdk`, `java`, `api`)
-- [Anthropic SDK for PHP](https://github.com/anthropics/anthropic-sdk-php) - Official PHP client for Anthropic's Claude platform APIs, including the Messages API. (`sdk`, `php`, `api`)
-- [Anthropic SDK for Python](https://github.com/anthropics/anthropic-sdk-python) - Official Python client for the Claude API, including the Messages API and the rest of the platform surface. (`sdk`, `python`, `api`)
-- [Anthropic SDK for Ruby](https://github.com/anthropics/anthropic-sdk-ruby) - Official Ruby client for Anthropic's Claude platform APIs, including the Messages API. (`sdk`, `ruby`, `api`)
-- [Anthropic SDK for Rust](https://github.com/anthropics/anthropic-sdk-rust) [beta] - Official Rust client for the Claude API. Anthropic publishes this library as a public beta. (`sdk`, `rust`, `api`)
-- [Anthropic SDK for TypeScript](https://github.com/anthropics/anthropic-sdk-typescript) - Official TypeScript client for Anthropic's Claude platform APIs, including the Messages API. (`sdk`, `typescript`, `api`)
-- [Claude Agent SDK for Python](https://github.com/anthropics/claude-agent-sdk-python) - Official Python SDK for the Claude Agent SDK, including tools, hooks, permissions, sessions, and in-process MCP servers. (`sdk`, `python`, `agents`)
-- [Claude Agent SDK for TypeScript](https://github.com/anthropics/claude-agent-sdk-typescript) - Official TypeScript SDK for building programmatic agents with the Claude Agent SDK and Claude Code's tool runtime. (`sdk`, `typescript`, `agents`)
+- [Anthropic Python SDK](https://github.com/anthropics/anthropic-sdk-python) - Official Python client library for the Claude API (pip install anthropic). (`anthropic`, `sdk`, `python`, `api`)
+- [Anthropic Rust SDK](https://github.com/anthropics/anthropic-sdk-rust) [beta] - Official Rust client for the Claude API (cargo add anthropic), launched in public beta on December 16, 2026 with streaming, structured outputs, and OpenTelemetry tracing. (`anthropic`, `sdk`, `rust`, `beta`)
+- [Anthropic TypeScript SDK](https://github.com/anthropics/anthropic-sdk-typescript) - Official TypeScript/JavaScript client library for the Claude API (@anthropic-ai/sdk). (`anthropic`, `sdk`, `typescript`, `api`)
+- [Claude Agent SDK (Python)](https://github.com/anthropics/claude-agent-sdk-python) - Python SDK for building agents on the Claude Code agent loop, with custom tools, hooks, MCP, and sessions. (`anthropic`, `agent-sdk`, `python`)
+- [Claude Agent SDK (TypeScript)](https://github.com/anthropics/claude-agent-sdk-typescript) - TypeScript SDK (@anthropic-ai/claude-agent-sdk) for building agents with the Claude Code harness. (`anthropic`, `agent-sdk`, `typescript`)
 
 ### APIs
 
-- [Claude Agent Skills API](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) - Claude Platform documentation for Agent Skills, including prebuilt skills and custom skills used through the API. (`skills`, `api`, `docs`)
-- [Claude API](https://platform.claude.com/docs/en/api/overview) - Overview of the Claude API, including Messages, batches, files, skills, and the beta agents and sessions APIs. (`api`, `docs`, `messages`)
-- [Claude Messages API](https://platform.claude.com/docs/en/api/messages/create) - API reference for POST /v1/messages, the endpoint that sends a conversation turn to Claude and returns the next message. (`api`, `messages`, `docs`)
+- [Claude API version 2026-10-21](https://claude.com/changelog/api-version-2026-10-21) - New dated Claude API version shipped with new major SDK versions across languages. (`anthropic`, `api`, `versioning`, `changelog`)
+- [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) [beta] - Anthropic-hosted agent harness (beta) with managed sandboxes, sessions, built-in tools, and MCP support for running long-running agents via the API. (`anthropic`, `managed-agents`, `agents`, `beta`)
+- [Claude Message Threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) [beta] - Public-beta API feature that keeps conversation state server-side so each request sends only new messages. (`anthropic`, `api`, `threads`, `beta`)
 
 ### CLIs
 
-- [Anthropic CLI](https://github.com/anthropics/anthropic-cli) - Official command-line client for calling the Claude API from scripts and terminals. (`cli`, `api`)
-- [Claude Code](https://github.com/anthropics/claude-code) - Anthropic's terminal coding agent. It reads a repository, edits files, runs commands, and works through git from natural-language instructions. (`claude-code`, `cli`, `agent`)
+- [Claude Code](https://github.com/anthropics/claude-code) - Anthropic's agentic coding tool for the terminal, IDE, and web, with skills, plugins, hooks, MCP, and subagents. (`anthropic`, `claude-code`, `coding-agent`, `cli`)
 
 ### Libraries
 
-- [Sandbox Runtime](https://github.com/anthropics/sandbox-runtime) - Lightweight sandbox from Anthropic that applies filesystem and network limits to a process without a container. (`sandbox`, `security`)
+- [Claude Code GitHub Action](https://github.com/anthropics/claude-code-action) - GitHub Action that runs Claude Code in CI to respond to @claude mentions, review PRs, and implement changes. (`anthropic`, `claude-code`, `github-actions`, `ci`)
 
 ### Skills
 
-- [Anthropic Agent Skills](https://github.com/anthropics/skills) - Anthropic's public Agent Skills repository, with example skills and the document skills Claude uses for office files. (`skills`, `agents`, `claude-code`)
+- [Anthropic Agent Skills](https://github.com/anthropics/skills) - Anthropic's public repository of Agent Skills, including document skills (docx, pdf, pptx, xlsx), each a folder with a SKILL.md plus instructions and resources. (`anthropic`, `skills`, `claude-code`, `agent-skills`)
+
+### MCP
+
+- [Claude MCP Connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) - Lets the Claude Messages API call tools on remote MCP servers directly, without building an MCP client. (`anthropic`, `mcp`, `api`, `remote-mcp`)
 
 ### Features
 
-- [Claude Code Action](https://github.com/anthropics/claude-code-action) - Official GitHub Action that runs Claude Code on pull requests and other repository workflows. (`github-actions`, `claude-code`)
-- [Claude Code Security Review](https://github.com/anthropics/claude-code-security-review) - Official GitHub Action that asks Claude to review pull request diffs for security vulnerabilities. (`security`, `github-actions`, `claude-code`)
+- [Claude Async Tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) - Messages API support for long-running custom tools, letting Claude keep working while slow tool calls finish and return results later. (`anthropic`, `tool-use`, `async`, `agents`)
+- [Claude Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) - Server-side summarization of older conversation turns, on demand or at a token threshold, so long agent conversations stay within the context window. (`anthropic`, `context`, `compaction`, `api`)
+- [Claude Fast Mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) - Generally available speed tier for Claude Opus 5.5 that delivers up to 2.5x higher output tokens per second at premium pricing. (`anthropic`, `performance`, `fast-mode`, `opus`)
 
 ### Resources
 
-- [Awesome Claude Code](https://github.com/hesreallyhim/awesome-claude-code) - Community-curated list of Claude Code skills, agents, status lines, and developer tools. Independent of Anthropic. (`awesome-list`, `community`, `claude-code`)
-- [Awesome Claude Skills](https://github.com/ComposioHQ/awesome-claude-skills) - Community-curated list of Claude skills and workflow resources for Claude and Claude Code. (`awesome-list`, `community`, `skills`)
-- [Claude Agent SDK Demos](https://github.com/anthropics/claude-agent-sdk-demos) - Official example applications that show how to build end-to-end agents with the Claude Agent SDK. (`agents`, `examples`)
-- [Claude Code Docs](https://code.claude.com/docs/en/overview) - Official Claude Code documentation for installation, daily workflows, MCP, skills, and the rest of the product surface. (`claude-code`, `docs`)
-- [Claude Cookbooks](https://github.com/anthropics/claude-cookbooks) - Official notebooks and recipes that demonstrate practical ways to build with the Claude API. (`examples`, `cookbooks`)
-- [Claude Plugins (Community)](https://github.com/anthropics/claude-plugins-community) - Read-only mirror of community plugins for Claude Cowork and Claude Code. (`plugins`, `community`, `claude-code`)
-- [Claude Plugins (Official)](https://github.com/anthropics/claude-plugins-official) - Anthropic-managed directory of plugins maintained for Claude Code and distributed through the official plugin marketplace. (`plugins`, `claude-code`)
-- [Claude Quickstarts](https://github.com/anthropics/claude-quickstarts) - Official starter projects that help developers build and deploy applications on the Claude API. (`examples`, `quickstart`)
-- [Knowledge Work Plugins](https://github.com/anthropics/knowledge-work-plugins) - Official open-source plugins intended for knowledge workers using Claude Cowork. (`plugins`, `cowork`)
-- [Prompt Engineering Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial) - Anthropic's interactive tutorial for learning prompt engineering patterns and exercises with Claude. (`prompting`, `tutorial`)
+- [Awesome Claude Code](https://github.com/hesreallyhim/awesome-claude-code) - Community-maintained curated list of Claude Code skills, hooks, plugins, orchestrators, and tooling. (`anthropic`, `claude-code`, `awesome-list`, `community`)
+- [Claude Code Official Plugins Marketplace](https://github.com/anthropics/claude-plugins-official) - Anthropic-maintained curated marketplace of Claude Code plugins, installed with /plugin install <name>@claude-plugins-official. (`anthropic`, `claude-code`, `plugins`, `marketplace`)
