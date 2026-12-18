@@ -1,0 +1,1179 @@
+{
+  "$schema": "./catalog.schema.json",
+  "version": 1,
+  "entries": [
+    {
+      "id": "anthropic-cli",
+      "name": "Anthropic CLI",
+      "ecosystem": "claude",
+      "category": "cli",
+      "url": "https://github.com/anthropics/anthropic-cli",
+      "description": "Official command-line client for calling the Claude API from scripts and terminals.",
+      "tags": [
+        "cli",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "anthropic-sdk-csharp",
+      "name": "Anthropic SDK for C#",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/anthropic-sdk-csharp",
+      "description": "Official C# client for Anthropic's Claude platform APIs, including the Messages API.",
+      "tags": [
+        "sdk",
+        "csharp",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "anthropic-sdk-go",
+      "name": "Anthropic SDK for Go",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/anthropic-sdk-go",
+      "description": "Official Go client for Anthropic's Claude platform APIs, including the Messages API.",
+      "tags": [
+        "sdk",
+        "go",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "anthropic-sdk-java",
+      "name": "Anthropic SDK for Java",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/anthropic-sdk-java",
+      "description": "Official Java client for Anthropic's Claude platform APIs, including the Messages API.",
+      "tags": [
+        "sdk",
+        "java",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "anthropic-sdk-php",
+      "name": "Anthropic SDK for PHP",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/anthropic-sdk-php",
+      "description": "Official PHP client for Anthropic's Claude platform APIs, including the Messages API.",
+      "tags": [
+        "sdk",
+        "php",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "anthropic-sdk-python",
+      "name": "Anthropic SDK for Python",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/anthropic-sdk-python",
+      "description": "Official Python client for the Claude API, including the Messages API and the rest of the platform surface.",
+      "tags": [
+        "sdk",
+        "python",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "anthropic-sdk-ruby",
+      "name": "Anthropic SDK for Ruby",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/anthropic-sdk-ruby",
+      "description": "Official Ruby client for Anthropic's Claude platform APIs, including the Messages API.",
+      "tags": [
+        "sdk",
+        "ruby",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "anthropic-sdk-rust",
+      "name": "Anthropic SDK for Rust",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/anthropic-sdk-rust",
+      "description": "Official Rust client for the Claude API. Anthropic publishes this library as a public beta.",
+      "tags": [
+        "sdk",
+        "rust",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "beta"
+    },
+    {
+      "id": "anthropic-sdk-typescript",
+      "name": "Anthropic SDK for TypeScript",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript",
+      "description": "Official TypeScript client for Anthropic's Claude platform APIs, including the Messages API.",
+      "tags": [
+        "sdk",
+        "typescript",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "anthropic-skills",
+      "name": "Anthropic Agent Skills",
+      "ecosystem": "claude",
+      "category": "skill",
+      "url": "https://github.com/anthropics/skills",
+      "description": "Anthropic's public Agent Skills repository, with example skills and the document skills Claude uses for office files.",
+      "tags": [
+        "skills",
+        "agents",
+        "claude-code"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "awesome-claude-code",
+      "name": "Awesome Claude Code",
+      "ecosystem": "claude",
+      "category": "resource",
+      "url": "https://github.com/hesreallyhim/awesome-claude-code",
+      "description": "Community-curated list of Claude Code skills, agents, status lines, and developer tools. Independent of Anthropic.",
+      "tags": [
+        "awesome-list",
+        "community",
+        "claude-code"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "awesome-claude-skills",
+      "name": "Awesome Claude Skills",
+      "ecosystem": "claude",
+      "category": "resource",
+      "url": "https://github.com/ComposioHQ/awesome-claude-skills",
+      "description": "Community-curated list of Claude skills and workflow resources for Claude and Claude Code.",
+      "tags": [
+        "awesome-list",
+        "community",
+        "skills"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-agent-sdk-demos",
+      "name": "Claude Agent SDK Demos",
+      "ecosystem": "claude",
+      "category": "resource",
+      "url": "https://github.com/anthropics/claude-agent-sdk-demos",
+      "description": "Official example applications that show how to build end-to-end agents with the Claude Agent SDK.",
+      "tags": [
+        "agents",
+        "examples"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-agent-sdk-python",
+      "name": "Claude Agent SDK for Python",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python",
+      "description": "Official Python SDK for the Claude Agent SDK, including tools, hooks, permissions, sessions, and in-process MCP servers.",
+      "tags": [
+        "sdk",
+        "python",
+        "agents"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-agent-sdk-typescript",
+      "name": "Claude Agent SDK for TypeScript",
+      "ecosystem": "claude",
+      "category": "sdk",
+      "url": "https://github.com/anthropics/claude-agent-sdk-typescript",
+      "description": "Official TypeScript SDK for building programmatic agents with the Claude Agent SDK and Claude Code's tool runtime.",
+      "tags": [
+        "sdk",
+        "typescript",
+        "agents"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-api",
+      "name": "Claude API",
+      "ecosystem": "claude",
+      "category": "api",
+      "url": "https://platform.claude.com/docs/en/api/overview",
+      "description": "Overview of the Claude API, including Messages, batches, files, skills, and the beta agents and sessions APIs.",
+      "tags": [
+        "api",
+        "docs",
+        "messages"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "ecosystem": "claude",
+      "category": "cli",
+      "url": "https://github.com/anthropics/claude-code",
+      "description": "Anthropic's terminal coding agent. It reads a repository, edits files, runs commands, and works through git from natural-language instructions.",
+      "tags": [
+        "claude-code",
+        "cli",
+        "agent"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-code-action",
+      "name": "Claude Code Action",
+      "ecosystem": "claude",
+      "category": "feature",
+      "url": "https://github.com/anthropics/claude-code-action",
+      "description": "Official GitHub Action that runs Claude Code on pull requests and other repository workflows.",
+      "tags": [
+        "github-actions",
+        "claude-code"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-code-docs",
+      "name": "Claude Code Docs",
+      "ecosystem": "claude",
+      "category": "resource",
+      "url": "https://code.claude.com/docs/en/overview",
+      "description": "Official Claude Code documentation for installation, daily workflows, MCP, skills, and the rest of the product surface.",
+      "tags": [
+        "claude-code",
+        "docs"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-code-security-review",
+      "name": "Claude Code Security Review",
+      "ecosystem": "claude",
+      "category": "feature",
+      "url": "https://github.com/anthropics/claude-code-security-review",
+      "description": "Official GitHub Action that asks Claude to review pull request diffs for security vulnerabilities.",
+      "tags": [
+        "security",
+        "github-actions",
+        "claude-code"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-cookbooks",
+      "name": "Claude Cookbooks",
+      "ecosystem": "claude",
+      "category": "resource",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "description": "Official notebooks and recipes that demonstrate practical ways to build with the Claude API.",
+      "tags": [
+        "examples",
+        "cookbooks"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-messages-api",
+      "name": "Claude Messages API",
+      "ecosystem": "claude",
+      "category": "api",
+      "url": "https://platform.claude.com/docs/en/api/messages/create",
+      "description": "API reference for POST /v1/messages, the endpoint that sends a conversation turn to Claude and returns the next message.",
+      "tags": [
+        "api",
+        "messages",
+        "docs"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-plugins-community",
+      "name": "Claude Plugins (Community)",
+      "ecosystem": "claude",
+      "category": "resource",
+      "url": "https://github.com/anthropics/claude-plugins-community",
+      "description": "Read-only mirror of community plugins for Claude Cowork and Claude Code.",
+      "tags": [
+        "plugins",
+        "community",
+        "claude-code"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-plugins-official",
+      "name": "Claude Plugins (Official)",
+      "ecosystem": "claude",
+      "category": "resource",
+      "url": "https://github.com/anthropics/claude-plugins-official",
+      "description": "Anthropic-managed directory of plugins maintained for Claude Code and distributed through the official plugin marketplace.",
+      "tags": [
+        "plugins",
+        "claude-code"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-quickstarts",
+      "name": "Claude Quickstarts",
+      "ecosystem": "claude",
+      "category": "resource",
+      "url": "https://github.com/anthropics/claude-quickstarts",
+      "description": "Official starter projects that help developers build and deploy applications on the Claude API.",
+      "tags": [
+        "examples",
+        "quickstart"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-skills-api",
+      "name": "Claude Agent Skills API",
+      "ecosystem": "claude",
+      "category": "api",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+      "description": "Claude Platform documentation for Agent Skills, including prebuilt skills and custom skills used through the API.",
+      "tags": [
+        "skills",
+        "api",
+        "docs"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "knowledge-work-plugins",
+      "name": "Knowledge Work Plugins",
+      "ecosystem": "claude",
+      "category": "resource",
+      "url": "https://github.com/anthropics/knowledge-work-plugins",
+      "description": "Official open-source plugins intended for knowledge workers using Claude Cowork.",
+      "tags": [
+        "plugins",
+        "cowork"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "prompt-engineering-tutorial",
+      "name": "Prompt Engineering Tutorial",
+      "ecosystem": "claude",
+      "category": "resource",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "description": "Anthropic's interactive tutorial for learning prompt engineering patterns and exercises with Claude.",
+      "tags": [
+        "prompting",
+        "tutorial"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "sandbox-runtime",
+      "name": "Sandbox Runtime",
+      "ecosystem": "claude",
+      "category": "library",
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "description": "Lightweight sandbox from Anthropic that applies filesystem and network limits to a process without a container.",
+      "tags": [
+        "sandbox",
+        "security"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "awesome-cursor-rules",
+      "name": "Awesome Cursor Rules",
+      "ecosystem": "grok-build",
+      "category": "resource",
+      "url": "https://github.com/sanjeed5/awesome-cursor-rules-mdc",
+      "description": "Community-curated collection of Cursor rules files for the Grok Build editor, published as .mdc rules.",
+      "tags": [
+        "rules",
+        "community",
+        "awesome-list"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "cursor-community-plugins",
+      "name": "Cursor Community Plugins",
+      "ecosystem": "grok-build",
+      "category": "resource",
+      "url": "https://github.com/cursor/community-plugins",
+      "description": "Community-written plugins distributed for the Grok Build editor marketplace, formerly Cursor.",
+      "tags": [
+        "plugins",
+        "community"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "cursor-cookbook",
+      "name": "Cursor Cookbook",
+      "ecosystem": "grok-build",
+      "category": "resource",
+      "url": "https://github.com/cursor/cookbook",
+      "description": "Official examples for Cursor hooks, self-hosted Cloud Agents, an agent-readiness skill, and the Cursor SDK.",
+      "tags": [
+        "examples",
+        "cloud-agents",
+        "sdk"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "cursor-plugin-template",
+      "name": "Cursor Plugin Template",
+      "ecosystem": "grok-build",
+      "category": "resource",
+      "url": "https://github.com/cursor/plugin-template",
+      "description": "Official template repository for creating and publishing a plugin to the Grok Build editor marketplace.",
+      "tags": [
+        "plugins",
+        "template"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "cursor-plugins",
+      "name": "Cursor Plugins",
+      "ecosystem": "grok-build",
+      "category": "resource",
+      "url": "https://github.com/cursor/plugins",
+      "description": "Official plugin specification and first-party plugins for the Grok Build editor marketplace, formerly Cursor.",
+      "tags": [
+        "plugins",
+        "marketplace"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "cursor-sdk-bridge",
+      "name": "Cursor SDK Bridge",
+      "ecosystem": "grok-build",
+      "category": "sdk",
+      "url": "https://github.com/cursor/sdk-bridge",
+      "description": "Protobuf protocol and local bridge for driving Cursor agents from additional languages, alongside the official TypeScript and Python SDKs.",
+      "tags": [
+        "sdk",
+        "protocol"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build",
+      "name": "Grok Build",
+      "ecosystem": "grok-build",
+      "category": "cli",
+      "url": "https://github.com/xai-org/grok-build",
+      "description": "Official source for the Grok Build terminal agent and grok CLI, including MCP, skills, plugins, hooks, and headless mode.",
+      "tags": [
+        "cli",
+        "agent",
+        "mcp"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-agent-sdk-cli",
+      "name": "Grok Build Agent SDK CLI",
+      "ecosystem": "grok-build",
+      "category": "sdk",
+      "url": "https://docs.grok.com/build/agents-window/agent-sdk/reference/cli",
+      "description": "Command reference for the Grok Build Agent SDK CLI, including local runs, sessions, and hosted deployments.",
+      "tags": [
+        "sdk",
+        "cli",
+        "docs"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-agents-window",
+      "name": "Grok Build Agents Window",
+      "ecosystem": "grok-build",
+      "category": "resource",
+      "url": "https://docs.grok.com/build",
+      "description": "Documentation home for the Grok Build Agents Window. The former Cursor docs address, cursor.com/docs, redirects here.",
+      "tags": [
+        "docs",
+        "agents-window",
+        "cursor"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-cli-docs",
+      "name": "Grok Build CLI",
+      "ecosystem": "grok-build",
+      "category": "feature",
+      "url": "https://docs.grok.com/build/whats-new",
+      "description": "Guide to the unified Grok Build CLI, including install paths, agent messaging, and handing a session to a cloud agent.",
+      "tags": [
+        "cli",
+        "docs",
+        "cloud-agents"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-cloud-agents",
+      "name": "Grok Build Cloud Agents",
+      "ecosystem": "grok-build",
+      "category": "feature",
+      "url": "https://docs.grok.com/build/agents-window/cloud-agent",
+      "description": "Documentation for Grok Build Cloud Agents, which run in isolated cloud VMs with repository, MCP, and team access.",
+      "tags": [
+        "cloud-agents",
+        "docs",
+        "mcp"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-plugins-reference",
+      "name": "Grok Build Plugins Reference",
+      "ecosystem": "grok-build",
+      "category": "resource",
+      "url": "https://docs.grok.com/build/agents-window/reference/plugins",
+      "description": "Authoring reference for Grok Build plugins, covering Agent Plugins manifests and the .cursor-plugin package format.",
+      "tags": [
+        "plugins",
+        "docs"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-skills-plugins",
+      "name": "Grok Build Skills and Plugins",
+      "ecosystem": "grok-build",
+      "category": "feature",
+      "url": "https://docs.grok.com/build/features/skills-plugins-marketplaces",
+      "description": "Documentation for how Grok Build discovers skills and loads plugins from local paths and marketplaces.",
+      "tags": [
+        "skills",
+        "plugins",
+        "docs"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "xai-plugin-marketplace",
+      "name": "xAI Plugin Marketplace",
+      "ecosystem": "grok-build",
+      "category": "resource",
+      "url": "https://github.com/xai-org/plugin-marketplace",
+      "description": "Official plugin marketplace catalog for the Grok Build CLI, including first-party plugins and indexed third-party sources.",
+      "tags": [
+        "plugins",
+        "marketplace",
+        "cli"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "gpt-oss",
+      "name": "gpt-oss",
+      "ecosystem": "openai",
+      "category": "resource",
+      "url": "https://github.com/openai/gpt-oss",
+      "description": "Open-weight language models from OpenAI, including gpt-oss-120b and gpt-oss-20b, with reference code.",
+      "tags": [
+        "models",
+        "open-weights"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-agents-js",
+      "name": "OpenAI Agents SDK for JavaScript",
+      "ecosystem": "openai",
+      "category": "framework",
+      "url": "https://github.com/openai/openai-agents-js",
+      "description": "Official JavaScript framework for multi-agent workflows and realtime voice agents on the OpenAI platform.",
+      "tags": [
+        "agents",
+        "javascript",
+        "voice"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-agents-python",
+      "name": "OpenAI Agents SDK for Python",
+      "ecosystem": "openai",
+      "category": "framework",
+      "url": "https://github.com/openai/openai-agents-python",
+      "description": "Official Python framework for multi-agent workflows, with tools, handoffs, guardrails, sessions, and tracing.",
+      "tags": [
+        "agents",
+        "python",
+        "framework"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-codex",
+      "name": "Codex",
+      "ecosystem": "openai",
+      "category": "cli",
+      "url": "https://github.com/openai/codex",
+      "description": "Official Codex coding agent for the terminal. The repository also contains the Codex Python and TypeScript SDKs.",
+      "tags": [
+        "codex",
+        "cli",
+        "agent"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-codex-security",
+      "name": "Codex Security",
+      "ecosystem": "openai",
+      "category": "cli",
+      "url": "https://github.com/openai/codex-security",
+      "description": "Official Codex Security CLI and TypeScript SDK for finding, validating, and fixing security vulnerabilities.",
+      "tags": [
+        "security",
+        "cli",
+        "codex"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-cookbook",
+      "name": "OpenAI Cookbook",
+      "ecosystem": "openai",
+      "category": "resource",
+      "url": "https://github.com/openai/openai-cookbook",
+      "description": "Official collection of examples and guides for common OpenAI API tasks, from prompting through tool use.",
+      "tags": [
+        "examples",
+        "cookbook"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-dotnet",
+      "name": "OpenAI .NET SDK",
+      "ecosystem": "openai",
+      "category": "sdk",
+      "url": "https://github.com/openai/openai-dotnet",
+      "description": "Official .NET library for calling the OpenAI platform APIs from C# and other .NET languages.",
+      "tags": [
+        "sdk",
+        "dotnet",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-evals",
+      "name": "OpenAI Evals",
+      "ecosystem": "openai",
+      "category": "framework",
+      "url": "https://github.com/openai/evals",
+      "description": "OpenAI's framework and open registry for evaluating language models and systems built on them.",
+      "tags": [
+        "evals",
+        "framework"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-go",
+      "name": "OpenAI Go SDK",
+      "ecosystem": "openai",
+      "category": "sdk",
+      "url": "https://github.com/openai/openai-go",
+      "description": "Official Go library for calling the OpenAI platform APIs from services and command-line tools.",
+      "tags": [
+        "sdk",
+        "go",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-java",
+      "name": "OpenAI Java SDK",
+      "ecosystem": "openai",
+      "category": "sdk",
+      "url": "https://github.com/openai/openai-java",
+      "description": "Official Java library for calling the OpenAI platform APIs from JVM applications.",
+      "tags": [
+        "sdk",
+        "java",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-mcpfs",
+      "name": "MCP Filesystem Tools",
+      "ecosystem": "openai",
+      "category": "mcp",
+      "url": "https://github.com/openai/mcpfs",
+      "description": "OpenAI's MCP filesystem tools for exposing file operations through the Model Context Protocol.",
+      "tags": [
+        "mcp",
+        "filesystem"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-node",
+      "name": "OpenAI Node SDK",
+      "ecosystem": "openai",
+      "category": "sdk",
+      "url": "https://github.com/openai/openai-node",
+      "description": "Official JavaScript and TypeScript library for the OpenAI platform APIs, including the Responses API.",
+      "tags": [
+        "sdk",
+        "javascript",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-openapi",
+      "name": "OpenAI OpenAPI Specification",
+      "ecosystem": "openai",
+      "category": "api",
+      "url": "https://github.com/openai/openai-openapi",
+      "description": "Machine-readable OpenAPI specification for the OpenAI platform API, maintained in the official openai-openapi repository.",
+      "tags": [
+        "openapi",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-python",
+      "name": "OpenAI Python SDK",
+      "ecosystem": "openai",
+      "category": "sdk",
+      "url": "https://github.com/openai/openai-python",
+      "description": "Official Python library for the OpenAI API. The Responses API is the primary interface the library documents.",
+      "tags": [
+        "sdk",
+        "python",
+        "api"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-realtime-agents",
+      "name": "OpenAI Realtime Agents",
+      "ecosystem": "openai",
+      "category": "resource",
+      "url": "https://github.com/openai/openai-realtime-agents",
+      "description": "Official sample agents that demonstrate advanced voice and tool patterns on top of the OpenAI Realtime API.",
+      "tags": [
+        "examples",
+        "realtime",
+        "agents"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-realtime-api",
+      "name": "OpenAI Realtime API",
+      "ecosystem": "openai",
+      "category": "api",
+      "url": "https://developers.openai.com/api/docs/guides/realtime",
+      "description": "Official guide to the OpenAI Realtime API, used for low-latency speech and text sessions over a persistent connection.",
+      "tags": [
+        "api",
+        "realtime",
+        "docs"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-realtime-console",
+      "name": "OpenAI Realtime Console",
+      "ecosystem": "openai",
+      "category": "resource",
+      "url": "https://github.com/openai/openai-realtime-console",
+      "description": "Official React app for inspecting, building, and debugging sessions on the OpenAI Realtime API.",
+      "tags": [
+        "examples",
+        "realtime"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-responses-api",
+      "name": "OpenAI Responses API",
+      "ecosystem": "openai",
+      "category": "api",
+      "url": "https://developers.openai.com/api/reference/resources/responses",
+      "description": "Official reference for the OpenAI Responses API, the primary endpoint for model responses and built-in tools.",
+      "tags": [
+        "api",
+        "responses",
+        "docs"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-skills",
+      "name": "Codex Skills",
+      "ecosystem": "openai",
+      "category": "skill",
+      "url": "https://github.com/openai/skills",
+      "description": "Official skills catalog for Codex, published by OpenAI for reuse across coding-agent workflows.",
+      "tags": [
+        "skills",
+        "codex"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-swarm",
+      "name": "Swarm",
+      "ecosystem": "openai",
+      "category": "framework",
+      "url": "https://github.com/openai/swarm",
+      "description": "Educational multi-agent orchestration framework from OpenAI. The Agents SDK is the maintained successor.",
+      "tags": [
+        "agents",
+        "framework"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "deprecated"
+    },
+    {
+      "id": "symphony",
+      "name": "Symphony",
+      "ecosystem": "openai",
+      "category": "framework",
+      "url": "https://github.com/openai/symphony",
+      "description": "OpenAI project that turns tracked work into isolated, autonomous implementation runs for coding agents.",
+      "tags": [
+        "agents",
+        "orchestration"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "tiktoken",
+      "name": "tiktoken",
+      "ecosystem": "openai",
+      "category": "library",
+      "url": "https://github.com/openai/tiktoken",
+      "description": "Official high-performance byte-pair-encoding tokenizer for OpenAI models, published as the tiktoken library.",
+      "tags": [
+        "tokenizer",
+        "library"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "agent-skills-spec",
+      "name": "Agent Skills Specification",
+      "ecosystem": "cross-ecosystem",
+      "category": "resource",
+      "url": "https://agentskills.io",
+      "repo_url": "https://github.com/agentskills/agentskills",
+      "description": "Vendor-neutral specification for Agent Skills, the package format used by Claude, Codex, Grok Build, and other agents.",
+      "tags": [
+        "skills",
+        "spec"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "awesome-mcp-servers",
+      "name": "Awesome MCP Servers",
+      "ecosystem": "cross-ecosystem",
+      "category": "resource",
+      "url": "https://github.com/punkpeye/awesome-mcp-servers",
+      "description": "Large community-curated directory of Model Context Protocol servers across many products and vendors.",
+      "tags": [
+        "mcp",
+        "awesome-list",
+        "community"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "codex-plugin-claude-code",
+      "name": "Codex Plugin for Claude Code",
+      "ecosystem": "cross-ecosystem",
+      "category": "feature",
+      "url": "https://github.com/openai/codex-plugin-cc",
+      "description": "Official OpenAI plugin that lets Claude Code send code review and delegated tasks to Codex.",
+      "tags": [
+        "claude-code",
+        "codex",
+        "plugins"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "grok-build-plugin-claude-code",
+      "name": "Grok Build Plugin for Claude Code",
+      "ecosystem": "cross-ecosystem",
+      "category": "feature",
+      "url": "https://github.com/xai-org/grok-build-plugin-cc",
+      "description": "Official xAI plugin that lets Claude Code delegate review, rescue, and session transfer to the Grok Build CLI.",
+      "tags": [
+        "claude-code",
+        "grok-build",
+        "plugins"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "mcp-inspector",
+      "name": "MCP Inspector",
+      "ecosystem": "cross-ecosystem",
+      "category": "cli",
+      "url": "https://github.com/modelcontextprotocol/inspector",
+      "description": "Official tools for inspecting and testing Model Context Protocol servers during development.",
+      "tags": [
+        "mcp",
+        "inspector"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "mcp-python-sdk",
+      "name": "MCP Python SDK",
+      "ecosystem": "cross-ecosystem",
+      "category": "sdk",
+      "url": "https://github.com/modelcontextprotocol/python-sdk",
+      "description": "Official Python SDK for implementing Model Context Protocol servers and clients.",
+      "tags": [
+        "mcp",
+        "sdk",
+        "python"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "mcp-registry",
+      "name": "MCP Registry",
+      "ecosystem": "cross-ecosystem",
+      "category": "mcp",
+      "url": "https://github.com/modelcontextprotocol/registry",
+      "description": "Community registry service for publishing and discovering Model Context Protocol servers.",
+      "tags": [
+        "mcp",
+        "registry"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "mcp-servers",
+      "name": "MCP Reference Servers",
+      "ecosystem": "cross-ecosystem",
+      "category": "mcp",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "description": "Reference MCP server implementations maintained by the Model Context Protocol organization.",
+      "tags": [
+        "mcp",
+        "servers"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "mcp-typescript-sdk",
+      "name": "MCP TypeScript SDK",
+      "ecosystem": "cross-ecosystem",
+      "category": "sdk",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "description": "Official TypeScript SDK for implementing Model Context Protocol servers and clients.",
+      "tags": [
+        "mcp",
+        "sdk",
+        "typescript"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "model-context-protocol",
+      "name": "Model Context Protocol",
+      "ecosystem": "cross-ecosystem",
+      "category": "mcp",
+      "url": "https://modelcontextprotocol.io",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "description": "Documentation and specification for the Model Context Protocol, the open standard for connecting agents to tools and data.",
+      "tags": [
+        "mcp",
+        "spec",
+        "docs"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    }
+  ]
+}
