@@ -9,6 +9,7 @@
    - `local-models` — Local Models & Inference
    - `mcps` — MCPs & Protocol Tools
    - `coding-agents` — Coding Agents & AI IDEs
+   - `harness-engineering` — Harness Engineering
    - `skills-and-plugins` — Skills, Plugins & Rules
    - `sdks-and-apis` — SDKs, APIs & Routers
    - `agent-frameworks` — Agent Frameworks & Orchestration

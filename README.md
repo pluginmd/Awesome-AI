@@ -7,6 +7,7 @@ A curated directory of AI engineering tools, organized by what they are for. Eac
 - [Local Models & Inference](#local-models) (12)
 - [MCPs & Protocol Tools](#mcps) (17)
 - [Coding Agents & AI IDEs](#coding-agents) (13)
+- [Harness Engineering](#harness-engineering) (18)
 - [Skills, Plugins & Rules](#skills-and-plugins) (15)
 - [SDKs, APIs & Routers](#sdks-and-apis) (16)
 - [Agent Frameworks & Orchestration](#agent-frameworks) (14)
@@ -74,6 +75,31 @@ Terminal and editor products for writing, reviewing, and shipping code with a mo
 - [OpenCode](https://github.com/anomalyco/opencode) - Open-source terminal coding agent that works with many model providers. (`opencode`, `coding-agent`, `terminal`)
 - [Gemini CLI](https://github.com/google-gemini/gemini-cli) - Google's open-source terminal AI agent powered by Gemini. (`gemini`, `cli`, `coding-agent`)
 - [Crush](https://github.com/charmbracelet/crush) - Terminal coding agent from Charm that connects any model to your tools and codebase. (`crush`, `coding-agent`, `terminal`)
+
+<a id="harness-engineering"></a>
+
+## Harness Engineering
+
+Sandboxes, agent loops, computer-use runtimes, and durable execution for agents.
+
+- [E2B](https://github.com/e2b-dev/e2b) - Open-source SDK and platform for spinning up secure, isolated sandboxes where AI agents run code and tools. (`sandbox`, `code-execution`, `firecracker`, `agents`)
+- [Microsandbox](https://github.com/superradcompany/microsandbox) - Local-first microVM runtime for running untrusted agent-generated code in lightweight, isolated sandboxes. (`sandbox`, `microvm`, `local-first`, `code-execution`)
+- [Kubernetes Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) - Kubernetes SIG project for managing isolated, stateful sandbox workloads for AI agent runtimes and reinforcement learning. (`sandbox`, `kubernetes`, `isolation`, `runtime`)
+- [Google AX (Agent Executor)](https://github.com/google/ax) [beta] - Google's declarative orchestrator that sandboxes agentic tasks with workspaces and runs them at cluster scale. (`sandbox`, `orchestration`, `runtime`, `google`)
+- [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) - Radically simple ~100-line agent harness from the SWE-agent team that solves GitHub issues and runs shell tasks, scoring 74%+ on SWE-bench Verified. (`harness`, `agent-loop`, `swe-bench`, `coding-agent`)
+- [Pi](https://github.com/earendil-works/pi) - Minimal, extensible agent harness and coding agent CLI with a unified LLM API, agent loop, TUI, and packages for extensions, skills, and prompts. (`harness`, `agent-loop`, `coding-agent`, `extensions`)
+- [Deep Agents](https://github.com/langchain-ai/deepagents) - LangChain's batteries-included, model-agnostic agent harness with sub-agents, pluggable filesystems and sandboxes, context management, and memory. (`harness`, `sub-agents`, `context-management`, `langgraph`)
+- [Harbor](https://github.com/harbor-framework/harbor) - Evaluation and optimization harness from the Terminal-Bench creators that runs agents like Claude Code, Codex CLI, and OpenHands across thousands of sandboxed environments. (`harness`, `terminal-bench`, `evaluation`, `sandboxes`)
+- [Browser Use](https://github.com/browser-use/browser-use) - Open-source browser harness that lets LLMs perceive and operate real Chrome sessions, with stealth infrastructure for bot-resistant automation. (`browser`, `computer-use`, `automation`, `agents`)
+- [Stagehand](https://github.com/browserbase/stagehand) - Browserbase's SDK for AI-driven browser automation that combines natural-language actions with code for reliable web interaction and extraction. (`browser`, `automation`, `sdk`, `browserbase`)
+- [Cua](https://github.com/trycua/cua) - Open-source computer-use stack with cross-OS desktop drivers, sandboxed VMs, and benchmarks for training and evaluating computer-use agents. (`computer-use`, `sandbox`, `desktop`, `benchmarks`)
+- [Steel Browser](https://github.com/steel-dev/steel-browser) - Self-hostable, batteries-included browser sandbox API for AI agents with session management, proxies, and live view. (`browser`, `sandbox`, `sessions`, `self-hosted`)
+- [Temporal](https://github.com/temporalio/temporal) - Durable execution platform whose workflows make long-running agent loops crash-proof, with official integrations for agent SDKs. (`durable-execution`, `workflows`, `reliability`, `runtime`)
+- [Restate](https://github.com/restatedev/restate) - Durable execution runtime that journals every LLM and tool step so agents resume exactly where they left off after failures. (`durable-execution`, `journaling`, `reliability`, `agents`)
+- [Cloudflare Agents SDK](https://github.com/cloudflare/agents) - SDK for building stateful agents on Cloudflare Durable Objects, with scheduling, state sync, and durable execution fibers. (`durable-execution`, `agents`, `cloudflare`, `stateful`)
+- [Claude Autonomous Coding Harness](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding) - Anthropic's reference two-agent harness (initializer plus coding agent) for long-running autonomous coding across multiple sessions with the Claude Agent SDK. (`harness`, `long-running`, `claude-agent-sdk`, `reference`)
+- [Anthropic: Effective Harnesses for Long-Running Agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) - Anthropic engineering guide on designing harnesses that keep agents making incremental progress across context windows and sessions. (`guide`, `harness-engineering`, `long-running`, `context`)
+- [OpenAI: Harness Engineering](https://openai.com/index/harness-engineering/) - OpenAI's canonical post on harness engineering: building an agent-first repo with AGENTS.md maps, custom linters, and feedback loops so Codex agents ship reliably. (`guide`, `harness-engineering`, `codex`, `agent-first`)
 
 <a id="skills-and-plugins"></a>
 

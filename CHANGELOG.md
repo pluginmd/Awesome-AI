@@ -11,6 +11,7 @@ The validator requires a `## YYYY-MM-DD` heading for every catalog date.
 - Live catalog of 55 entries from a December 18, 2026 discovery sweep across Claude / Anthropic (17), Grok Build (14), OpenAI (14), and cross-ecosystem projects (10). Each URL returned HTTP 200. Six entries are marked beta.
 - Functional-area directory of 100 live-verified projects. Sections: Local Models & Inference (12), MCPs & Protocol Tools (17), Coding Agents & AI IDEs (13), Skills, Plugins & Rules (15), SDKs, APIs & Routers (16), Agent Frameworks & Orchestration (14), and Evals, Observability & Memory (13). Ecosystems: open source (56), OpenAI (14), cross-ecosystem (11), Claude (11), Grok Build (8). Four entries are marked beta.
 - `CONTRIBUTING.md` with the steps for editing the catalog. The directory page itself stays free of those notes.
+- Harness Engineering section (`harness-engineering`) with 18 live-verified entries: sandboxes, agent loops, browser and computer-use runtimes, durable execution, and harness guides. It sits with Coding Agents and Agent Frameworks. The catalog is 118 entries across eight sections.
 
 ### Changed
 

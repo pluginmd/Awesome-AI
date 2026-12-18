@@ -1677,6 +1677,330 @@
       "added_date": "2026-12-18",
       "updated_date": "2026-12-18",
       "status": "active"
+    },
+    {
+      "id": "e2b",
+      "name": "E2B",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "sdk",
+      "url": "https://github.com/e2b-dev/e2b",
+      "description": "Open-source SDK and platform for spinning up secure, isolated sandboxes where AI agents run code and tools.",
+      "tags": [
+        "sandbox",
+        "code-execution",
+        "firecracker",
+        "agents"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "microsandbox",
+      "name": "Microsandbox",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "engine",
+      "url": "https://github.com/superradcompany/microsandbox",
+      "description": "Local-first microVM runtime for running untrusted agent-generated code in lightweight, isolated sandboxes.",
+      "tags": [
+        "sandbox",
+        "microvm",
+        "local-first",
+        "code-execution"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "kubernetes-agent-sandbox",
+      "name": "Kubernetes Agent Sandbox",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "repo",
+      "url": "https://github.com/kubernetes-sigs/agent-sandbox",
+      "description": "Kubernetes SIG project for managing isolated, stateful sandbox workloads for AI agent runtimes and reinforcement learning.",
+      "tags": [
+        "sandbox",
+        "kubernetes",
+        "isolation",
+        "runtime"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "google-ax",
+      "name": "Google AX (Agent Executor)",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "engine",
+      "url": "https://github.com/google/ax",
+      "description": "Google's declarative orchestrator that sandboxes agentic tasks with workspaces and runs them at cluster scale.",
+      "tags": [
+        "sandbox",
+        "orchestration",
+        "runtime",
+        "google"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "beta"
+    },
+    {
+      "id": "mini-swe-agent",
+      "name": "mini-swe-agent",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "cli",
+      "url": "https://github.com/SWE-agent/mini-swe-agent",
+      "description": "Radically simple ~100-line agent harness from the SWE-agent team that solves GitHub issues and runs shell tasks, scoring 74%+ on SWE-bench Verified.",
+      "tags": [
+        "harness",
+        "agent-loop",
+        "swe-bench",
+        "coding-agent"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "pi-agent-harness",
+      "name": "Pi",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "cli",
+      "url": "https://github.com/earendil-works/pi",
+      "description": "Minimal, extensible agent harness and coding agent CLI with a unified LLM API, agent loop, TUI, and packages for extensions, skills, and prompts.",
+      "tags": [
+        "harness",
+        "agent-loop",
+        "coding-agent",
+        "extensions"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "deepagents",
+      "name": "Deep Agents",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "framework",
+      "url": "https://github.com/langchain-ai/deepagents",
+      "description": "LangChain's batteries-included, model-agnostic agent harness with sub-agents, pluggable filesystems and sandboxes, context management, and memory.",
+      "tags": [
+        "harness",
+        "sub-agents",
+        "context-management",
+        "langgraph"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "harbor",
+      "name": "Harbor",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "framework",
+      "url": "https://github.com/harbor-framework/harbor",
+      "description": "Evaluation and optimization harness from the Terminal-Bench creators that runs agents like Claude Code, Codex CLI, and OpenHands across thousands of sandboxed environments.",
+      "tags": [
+        "harness",
+        "terminal-bench",
+        "evaluation",
+        "sandboxes"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "browser-use",
+      "name": "Browser Use",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "framework",
+      "url": "https://github.com/browser-use/browser-use",
+      "description": "Open-source browser harness that lets LLMs perceive and operate real Chrome sessions, with stealth infrastructure for bot-resistant automation.",
+      "tags": [
+        "browser",
+        "computer-use",
+        "automation",
+        "agents"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "stagehand",
+      "name": "Stagehand",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "sdk",
+      "url": "https://github.com/browserbase/stagehand",
+      "description": "Browserbase's SDK for AI-driven browser automation that combines natural-language actions with code for reliable web interaction and extraction.",
+      "tags": [
+        "browser",
+        "automation",
+        "sdk",
+        "browserbase"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "cua",
+      "name": "Cua",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "framework",
+      "url": "https://github.com/trycua/cua",
+      "description": "Open-source computer-use stack with cross-OS desktop drivers, sandboxed VMs, and benchmarks for training and evaluating computer-use agents.",
+      "tags": [
+        "computer-use",
+        "sandbox",
+        "desktop",
+        "benchmarks"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "steel-browser",
+      "name": "Steel Browser",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "repo",
+      "url": "https://github.com/steel-dev/steel-browser",
+      "description": "Self-hostable, batteries-included browser sandbox API for AI agents with session management, proxies, and live view.",
+      "tags": [
+        "browser",
+        "sandbox",
+        "sessions",
+        "self-hosted"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "temporal",
+      "name": "Temporal",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "engine",
+      "url": "https://github.com/temporalio/temporal",
+      "description": "Durable execution platform whose workflows make long-running agent loops crash-proof, with official integrations for agent SDKs.",
+      "tags": [
+        "durable-execution",
+        "workflows",
+        "reliability",
+        "runtime"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "restate",
+      "name": "Restate",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "engine",
+      "url": "https://github.com/restatedev/restate",
+      "description": "Durable execution runtime that journals every LLM and tool step so agents resume exactly where they left off after failures.",
+      "tags": [
+        "durable-execution",
+        "journaling",
+        "reliability",
+        "agents"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "cloudflare-agents-sdk",
+      "name": "Cloudflare Agents SDK",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "sdk",
+      "url": "https://github.com/cloudflare/agents",
+      "description": "SDK for building stateful agents on Cloudflare Durable Objects, with scheduling, state sync, and durable execution fibers.",
+      "tags": [
+        "durable-execution",
+        "agents",
+        "cloudflare",
+        "stateful"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "claude-autonomous-coding-harness",
+      "name": "Claude Autonomous Coding Harness",
+      "section": "harness-engineering",
+      "ecosystem": "claude",
+      "category": "repo",
+      "url": "https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding",
+      "description": "Anthropic's reference two-agent harness (initializer plus coding agent) for long-running autonomous coding across multiple sessions with the Claude Agent SDK.",
+      "tags": [
+        "harness",
+        "long-running",
+        "claude-agent-sdk",
+        "reference"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "anthropic-effective-harnesses",
+      "name": "Anthropic: Effective Harnesses for Long-Running Agents",
+      "section": "harness-engineering",
+      "ecosystem": "claude",
+      "category": "feature",
+      "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "description": "Anthropic engineering guide on designing harnesses that keep agents making incremental progress across context windows and sessions.",
+      "tags": [
+        "guide",
+        "harness-engineering",
+        "long-running",
+        "context"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "openai-harness-engineering",
+      "name": "OpenAI: Harness Engineering",
+      "section": "harness-engineering",
+      "ecosystem": "openai",
+      "category": "feature",
+      "url": "https://openai.com/index/harness-engineering/",
+      "description": "OpenAI's canonical post on harness engineering: building an agent-first repo with AGENTS.md maps, custom linters, and feedback loops so Codex agents ship reliably.",
+      "tags": [
+        "guide",
+        "harness-engineering",
+        "codex",
+        "agent-first"
+      ],
+      "added_date": "2026-12-18",
+      "updated_date": "2026-12-18",
+      "status": "active"
     }
   ]
 }

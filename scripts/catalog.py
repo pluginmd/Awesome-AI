@@ -41,6 +41,11 @@ SECTIONS: list[tuple[str, str, str]] = [
         "Terminal and editor products for writing, reviewing, and shipping code with a model.",
     ),
     (
+        "harness-engineering",
+        "Harness Engineering",
+        "Sandboxes, agent loops, computer-use runtimes, and durable execution for agents.",
+    ),
+    (
         "skills-and-plugins",
         "Skills, Plugins & Rules",
         "Portable skills, plugin marketplaces, and project instruction files.",

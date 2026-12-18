@@ -58,6 +58,14 @@ class SchemaTests(unittest.TestCase):
         )
         self.assertEqual(self.errors_for(sample_catalog(entry)), [])
 
+    def test_accepts_harness_engineering_section(self) -> None:
+        entry = sample_entry(
+            section="harness-engineering",
+            ecosystem="open-source",
+            category="engine",
+        )
+        self.assertEqual(self.errors_for(sample_catalog(entry)), [])
+
     def test_rejects_unknown_property(self) -> None:
         entry = sample_entry(stars=10)
         errors = self.errors_for(sample_catalog(entry))
@@ -176,6 +184,54 @@ class RenderTests(unittest.TestCase):
         self.assertNotIn("scripts/validate.py", first)
         self.assertNotIn("Maintain the index", first)
         self.assertTrue(first.endswith("\n"))
+
+    def test_render_places_harness_engineering_with_agent_sections(self) -> None:
+        data = sample_catalog(
+            sample_entry(
+                id="coder",
+                name="Coder",
+                section="coding-agents",
+                category="cli",
+                url="https://example.com/coder",
+            ),
+            sample_entry(
+                id="skill",
+                name="Skill",
+                section="skills-and-plugins",
+                category="skill",
+                url="https://example.com/skill",
+            ),
+            sample_entry(
+                id="framework",
+                name="Framework",
+                section="agent-frameworks",
+                category="framework",
+                url="https://example.com/framework",
+            ),
+            sample_entry(
+                id="harness",
+                name="Harness",
+                section="harness-engineering",
+                category="engine",
+                ecosystem="open-source",
+                url="https://example.com/harness",
+            ),
+        )
+        rendered = catalog.render_readme(data)
+        coding = rendered.index("## Coding Agents & AI IDEs")
+        harness = rendered.index("## Harness Engineering")
+        skills = rendered.index("## Skills, Plugins & Rules")
+        frameworks = rendered.index("## Agent Frameworks & Orchestration")
+        self.assertLess(coding, harness)
+        self.assertLess(harness, skills)
+        self.assertLess(skills, frameworks)
+        self.assertIn('<a id="harness-engineering"></a>\n\n## Harness Engineering', rendered)
+        self.assertIn("- [Harness Engineering](#harness-engineering) (1)", rendered)
+        self.assertIn(
+            "Sandboxes, agent loops, computer-use runtimes, and durable execution for agents.",
+            rendered,
+        )
+        self.assertNotIn("scripts/generate.py", rendered)
 
     def test_repository_catalog_passes(self) -> None:
         problems = catalog.validate_repository()
