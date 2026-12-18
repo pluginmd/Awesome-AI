@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate README.md and docs/*.md from data/catalog.json."""
+"""Generate README.md from data/catalog.json."""
 
 from __future__ import annotations
 

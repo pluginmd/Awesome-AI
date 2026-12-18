@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/will-garrett/awesome-ai/blob/master/data/catalog.schema.json",
   "title": "awesome-ai catalog",
-  "description": "Source of truth for the awesome-ai index. scripts/validate.py enforces this schema, including format, pattern, enum, and additionalProperties.",
+  "description": "Source of truth for the awesome-ai directory. scripts/validate.py enforces this schema, including format, pattern, enum, and additionalProperties, and rejects meta awesome-* list URLs.",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "entries"],
@@ -13,7 +13,7 @@
     },
     "version": {
       "type": "integer",
-      "const": 1
+      "const": 2
     },
     "entries": {
       "type": "array",
@@ -30,6 +30,7 @@
       "required": [
         "id",
         "name",
+        "section",
         "ecosystem",
         "category",
         "url",
@@ -51,22 +52,35 @@
           "minLength": 2,
           "maxLength": 120
         },
+        "section": {
+          "type": "string",
+          "enum": [
+            "local-models",
+            "mcps",
+            "coding-agents",
+            "skills-and-plugins",
+            "sdks-and-apis",
+            "agent-frameworks",
+            "evals-and-observability"
+          ]
+        },
         "ecosystem": {
           "type": "string",
-          "enum": ["claude", "grok-build", "openai", "cross-ecosystem"]
+          "enum": ["claude", "grok-build", "openai", "open-source", "cross-ecosystem"]
         },
         "category": {
           "type": "string",
           "enum": [
+            "repo",
             "skill",
-            "library",
+            "plugin",
+            "mcp",
             "sdk",
             "api",
             "feature",
-            "mcp",
             "cli",
             "framework",
-            "resource"
+            "engine"
           ]
         },
         "url": {
