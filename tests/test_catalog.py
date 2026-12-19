@@ -66,6 +66,18 @@ class SchemaTests(unittest.TestCase):
         )
         self.assertEqual(self.errors_for(sample_catalog(entry)), [])
 
+    def test_accepts_every_catalog_section(self) -> None:
+        self.assertEqual(len(catalog.SECTIONS), 15)
+        for section, _title, _blurb in catalog.SECTIONS:
+            entry = sample_entry(
+                id=section,
+                section=section,
+                ecosystem="open-source",
+                category="repo",
+                url=f"https://example.com/{section}",
+            )
+            self.assertEqual(self.errors_for(sample_catalog(entry)), [], section)
+
     def test_rejects_unknown_property(self) -> None:
         entry = sample_entry(stars=10)
         errors = self.errors_for(sample_catalog(entry))
@@ -220,11 +232,49 @@ class RenderTests(unittest.TestCase):
         rendered = catalog.render_readme(data)
         coding = rendered.index("## Coding Agents & AI IDEs")
         harness = rendered.index("## Harness Engineering")
-        skills = rendered.index("## Skills, Plugins & Rules")
+        skills = rendered.index("## Skills & Plugins")
         frameworks = rendered.index("## Agent Frameworks & Orchestration")
         self.assertLess(coding, harness)
         self.assertLess(harness, skills)
         self.assertLess(skills, frameworks)
+
+    def test_render_uses_fifteen_section_order_and_titles(self) -> None:
+        expected = [
+            ("local-models", "Local Models & Inference"),
+            ("mcps", "MCPs & Protocol Tools"),
+            ("coding-agents", "Coding Agents & AI IDEs"),
+            ("harness-engineering", "Harness Engineering"),
+            ("agentic-tooling", "Agentic Tooling & Memory"),
+            ("skills-and-plugins", "Skills & Plugins"),
+            ("sdks-and-apis", "SDKs & APIs"),
+            ("agent-frameworks", "Agent Frameworks & Orchestration"),
+            ("rag-and-knowledge", "RAG, Vector DBs & Knowledge"),
+            ("evals-and-observability", "Evals & Observability"),
+            ("system-design-and-architecture", "System Design & AI Architecture"),
+            ("training-and-fine-tuning", "Training, Fine-Tuning & Data"),
+            ("training-data-and-pipelines", "Training Data & Dataset Pipelines"),
+            ("multimodal-and-generative", "Multimodal, Voice & Media"),
+            ("apps-and-workflows", "AI Apps, Chat UIs & Workflows"),
+        ]
+        entries = [
+            sample_entry(
+                id=section,
+                name=title,
+                section=section,
+                category="repo",
+                ecosystem="open-source",
+                url=f"https://example.com/{section}",
+            )
+            for section, title in expected
+        ]
+        rendered = catalog.render_readme(sample_catalog(*entries))
+        positions = [rendered.index(f"## {title}") for _section, title in expected]
+        self.assertEqual(positions, sorted(positions))
+        for section, title in expected:
+            self.assertIn(f"- [{title}](#{section}) (1)", rendered)
+            self.assertIn(f'<a id="{section}"></a>\n\n## {title}', rendered)
+        self.assertNotIn("scripts/generate.py", rendered)
+        self.assertNotIn("CONTRIBUTING.md", rendered)
         self.assertIn('<a id="harness-engineering"></a>\n\n## Harness Engineering', rendered)
         self.assertIn("- [Harness Engineering](#harness-engineering) (1)", rendered)
         self.assertIn(

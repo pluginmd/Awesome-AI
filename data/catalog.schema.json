@@ -59,10 +59,17 @@
             "mcps",
             "coding-agents",
             "harness-engineering",
+            "agentic-tooling",
             "skills-and-plugins",
             "sdks-and-apis",
             "agent-frameworks",
-            "evals-and-observability"
+            "rag-and-knowledge",
+            "evals-and-observability",
+            "system-design-and-architecture",
+            "training-and-fine-tuning",
+            "training-data-and-pipelines",
+            "multimodal-and-generative",
+            "apps-and-workflows"
           ]
         },
         "ecosystem": {

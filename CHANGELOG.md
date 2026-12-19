@@ -12,6 +12,7 @@ The validator requires a `## YYYY-MM-DD` heading for every catalog date.
 - Functional-area directory of 100 live-verified projects. Sections: Local Models & Inference (12), MCPs & Protocol Tools (17), Coding Agents & AI IDEs (13), Skills, Plugins & Rules (15), SDKs, APIs & Routers (16), Agent Frameworks & Orchestration (14), and Evals, Observability & Memory (13). Ecosystems: open source (56), OpenAI (14), cross-ecosystem (11), Claude (11), Grok Build (8). Four entries are marked beta.
 - `CONTRIBUTING.md` with the steps for editing the catalog. The directory page itself stays free of those notes.
 - Harness Engineering section (`harness-engineering`) with 18 live-verified entries: sandboxes, agent loops, browser and computer-use runtimes, durable execution, and harness guides. It sits with Coding Agents and Agent Frameworks. The catalog is 118 entries across eight sections.
+- Expanded the directory to 15 sections and 484 live-verified entries. New sections: Agentic Tooling & Memory, RAG, Vector DBs & Knowledge, System Design & AI Architecture, Training, Fine-Tuning & Data, Training Data & Dataset Pipelines, Multimodal, Voice & Media, and AI Apps, Chat UIs & Workflows. The addition covers `affaan-m/ECC`, widely used open-source AI repositories, system design and AI architecture, agentic tooling and memory, RAG and vector databases, training and fine-tuning, training data and dataset pipelines, multimodal voice and media, and AI apps and workflows.
 
 ### Changed
 

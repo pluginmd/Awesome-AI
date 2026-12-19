@@ -46,13 +46,18 @@ SECTIONS: list[tuple[str, str, str]] = [
         "Sandboxes, agent loops, computer-use runtimes, and durable execution for agents.",
     ),
     (
+        "agentic-tooling",
+        "Agentic Tooling & Memory",
+        "Memory, search, browsers, and tools that agents use while they work.",
+    ),
+    (
         "skills-and-plugins",
-        "Skills, Plugins & Rules",
+        "Skills & Plugins",
         "Portable skills, plugin marketplaces, and project instruction files.",
     ),
     (
         "sdks-and-apis",
-        "SDKs, APIs & Routers",
+        "SDKs & APIs",
         "Client libraries, HTTP APIs, and gateways for calling models.",
     ),
     (
@@ -61,9 +66,39 @@ SECTIONS: list[tuple[str, str, str]] = [
         "Libraries for tools, handoffs, workflows, and multi-step orchestration.",
     ),
     (
+        "rag-and-knowledge",
+        "RAG, Vector DBs & Knowledge",
+        "Vector databases, retrieval pipelines, and document parsing for grounded answers.",
+    ),
+    (
         "evals-and-observability",
-        "Evals, Observability & Memory",
+        "Evals & Observability",
         "Tracing, evaluation, scoring, and memory for systems running in production.",
+    ),
+    (
+        "system-design-and-architecture",
+        "System Design & AI Architecture",
+        "Courses, primers, and infrastructure for designing and serving AI systems.",
+    ),
+    (
+        "training-and-fine-tuning",
+        "Training, Fine-Tuning & Data",
+        "Frameworks and recipes for pre-training, fine-tuning, and post-training models.",
+    ),
+    (
+        "training-data-and-pipelines",
+        "Training Data & Dataset Pipelines",
+        "Curation, labeling, synthetic data, and pipelines that prepare training sets.",
+    ),
+    (
+        "multimodal-and-generative",
+        "Multimodal, Voice & Media",
+        "Speech, vision, image, video, music, and 3D generation models and tools.",
+    ),
+    (
+        "apps-and-workflows",
+        "AI Apps, Chat UIs & Workflows",
+        "Chat interfaces, app builders, and workflow platforms for using models.",
     ),
 ]
 

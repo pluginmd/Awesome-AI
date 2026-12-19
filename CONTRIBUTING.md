@@ -10,10 +10,17 @@
    - `mcps` — MCPs & Protocol Tools
    - `coding-agents` — Coding Agents & AI IDEs
    - `harness-engineering` — Harness Engineering
-   - `skills-and-plugins` — Skills, Plugins & Rules
-   - `sdks-and-apis` — SDKs, APIs & Routers
+   - `agentic-tooling` — Agentic Tooling & Memory
+   - `skills-and-plugins` — Skills & Plugins
+   - `sdks-and-apis` — SDKs & APIs
    - `agent-frameworks` — Agent Frameworks & Orchestration
-   - `evals-and-observability` — Evals, Observability & Memory
+   - `rag-and-knowledge` — RAG, Vector DBs & Knowledge
+   - `evals-and-observability` — Evals & Observability
+   - `system-design-and-architecture` — System Design & AI Architecture
+   - `training-and-fine-tuning` — Training, Fine-Tuning & Data
+   - `training-data-and-pipelines` — Training Data & Dataset Pipelines
+   - `multimodal-and-generative` — Multimodal, Voice & Media
+   - `apps-and-workflows` — AI Apps, Chat UIs & Workflows
 3. Set `ecosystem` to `claude`, `grok-build`, `openai`, `open-source`, or `cross-ecosystem`.
 4. Set `category` to `repo`, `skill`, `plugin`, `mcp`, `sdk`, `api`, `feature`, `cli`, `framework`, or `engine`.
 5. Point `url` at the project's own repository when a public repo exists. Use `repo_url` only when it is a different link from `url`.
