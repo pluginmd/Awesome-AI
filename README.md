@@ -9,10 +9,10 @@
 </picture>
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
-[![Entries](https://img.shields.io/badge/484%20entries-2563EB?style=flat-square)](#explore)
-[![Sections](https://img.shields.io/badge/15%20sections-0F766E?style=flat-square)](#explore)
+[![Entries](https://img.shields.io/badge/508%20entries-2563EB?style=flat-square)](#explore)
+[![Sections](https://img.shields.io/badge/16%20sections-0F766E?style=flat-square)](#explore)
 [![Validate](https://img.shields.io/github/actions/workflow/status/will-garrett/awesome-ai/validate.yml?branch=master&style=flat-square)](https://github.com/will-garrett/awesome-ai/actions/workflows/validate.yml)
-[![Updated](https://img.shields.io/badge/updated-2026--12--18-334155?style=flat-square)](#breakdown)
+[![Updated](https://img.shields.io/badge/updated-2026--12--21-334155?style=flat-square)](#breakdown)
 
 A curated directory of AI engineering tools, organized by what they are for. Each link goes to the project itself.
 
@@ -35,6 +35,7 @@ A curated directory of AI engineering tools, organized by what they are for. Eac
 | 📦 [SDKs & APIs](#sdks-and-apis) | 36 | Client libraries, HTTP APIs, and gateways for calling models. |
 | 🕸️ [Agent Frameworks & Orchestration](#agent-frameworks) | 38 | Libraries for tools, handoffs, workflows, and multi-step orchestration. |
 | 📚 [RAG, Vector DBs & Knowledge](#rag-and-knowledge) | 26 | Vector databases, retrieval pipelines, and document parsing for grounded answers. |
+| 🧮 [Ontologies & Formal Verification](#ontologies-formal-verification) | 24 | Ontology engines, semantic knowledge graphs, and theorem provers that give AI systems structured, checkable knowledge. |
 | 📈 [Evals & Observability](#evals-and-observability) | 33 | Tracing, evaluation, scoring, and memory for systems running in production. |
 | 🏗️ [System Design & AI Architecture](#system-design-and-architecture) | 25 | Courses, primers, and infrastructure for designing and serving AI systems. |
 | 🎯 [Training, Fine-Tuning & Data](#training-and-fine-tuning) | 25 | Frameworks and recipes for pre-training, fine-tuning, and post-training models. |
@@ -51,7 +52,7 @@ A curated directory of AI engineering tools, organized by what they are for. Eac
 The directory follows the stack from models and data up through agents, protocols, and production systems.
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph models["Models & Data"]
     direction LR
     localModels["Local Models"]
@@ -75,6 +76,7 @@ flowchart LR
   subgraph production["Knowledge & Production"]
     direction LR
     rag["RAG"]
+    ontologies-formal-verification["Ontologies & Verification"]
     evals["Evals"]
     systemDesign["System Design"]
     apps["Apps"]
@@ -95,8 +97,8 @@ flowchart LR
 
 | Ecosystem | Share | Count |
 | --- | --- | ---: |
-| Open Source | `█████████░░░` 78% | 378 |
-| Cross-Ecosystem | `█░░░░░░░░░░░` 12% | 58 |
+| Open Source | `█████████░░░` 79% | 402 |
+| Cross-Ecosystem | `█░░░░░░░░░░░` 11% | 58 |
 | Claude | `█░░░░░░░░░░░` 4% | 21 |
 | OpenAI | `█░░░░░░░░░░░` 4% | 18 |
 | Grok Build | `█░░░░░░░░░░░` 2% | 9 |
@@ -501,6 +503,39 @@ flowchart LR
 - **[FlagEmbedding](https://github.com/FlagOpen/FlagEmbedding)** - BAAI's retrieval toolkit behind the BGE embedding, reranker, and sparse retrieval models used across RAG pipelines. (`embeddings`, `reranking`, `bge`, `retrieval`)
 - **[Sentence Transformers](https://github.com/huggingface/sentence-transformers)** - Standard Python library for computing, training, and fine-tuning text and multimodal embeddings, plus retrieval and reranking models. (`embeddings`, `reranking`, `retrieval`, `python`)
 - **[Rerankers](https://github.com/AnswerDotAI/rerankers)** - Lightweight, low-dependency unified API for using common reranking and cross-encoder models in retrieval pipelines. (`reranking`, `cross-encoder`, `retrieval`, `rag`)
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+<a id="ontologies-formal-verification"></a>
+
+## 🧮 Ontologies & Formal Verification
+
+*24 entries · Ontology engines, semantic knowledge graphs, and theorem provers that give AI systems structured, checkable knowledge.*
+
+- **[Open Ontologies](https://github.com/fabio-rovai/open-ontologies)** - Rust ontology engine and MCP server for OWL, RDFS, and SHACL reasoning that plans production ontology changes with blast-radius reports, builds entailment-preserving RAG slices, and emits Lean 4 derivation certificates. (`ontology`, `mcp`, `shacl`, `lean`, `rust`)
+- **[NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology)** - NVIDIA library that drafts a governed business ontology from schemas, metadata, and query history, then serves it to agent harnesses through MCP, CLI, and API for more accurate text-to-SQL analytics. (`ontology`, `semantic-layer`, `text-to-sql`, `mcp`, `nvidia`)
+- **[LinkML](https://github.com/linkml/linkml)** - Linked data modeling language for authoring schemas in YAML and generating JSON Schema, OWL, SHACL, SQL, and Pydantic models, widely used to define structured knowledge for data and AI pipelines. (`ontology`, `schema`, `linked-data`, `modeling`)
+- **[OntoGPT](https://github.com/monarch-initiative/ontogpt)** - LLM-based extraction toolkit, including the SPIRES method, that pulls ontology-grounded structured knowledge from text using LinkML schemas and ontology term grounding. (`ontology`, `extraction`, `llm`, `linkml`)
+- **[Ontology Access Kit (OAK)](https://github.com/INCATools/ontology-access-kit)** - Python library and command-line tool for looking up, searching, mapping, and reasoning over ontologies through a common interface to OLS, BioPortal, SPARQL, OBO, and OWL sources. (`ontology`, `python`, `cli`, `semantic-web`)
+- **[Protégé](https://github.com/protegeproject/protege)** - Stanford's widely used open-source desktop editor for building and maintaining OWL ontologies, with reasoner integration and a plugin architecture. (`ontology`, `owl`, `editor`, `semantic-web`)
+- **[RDFLib](https://github.com/RDFLib/rdflib)** - Python library for working with RDF: parsing and serializing Turtle, JSON-LD, and other formats, building graphs, and querying them with SPARQL. (`rdf`, `sparql`, `python`, `semantic-web`)
+- **[pySHACL](https://github.com/RDFLib/pySHACL)** - Python validator for SHACL Shapes Constraint Language documents, built on RDFLib, for checking RDF graphs and knowledge graphs against declared shapes. (`shacl`, `validation`, `rdf`, `python`)
+- **[Oxigraph](https://github.com/oxigraph/oxigraph)** - Rust graph database implementing the SPARQL query language and storing RDF triples, usable as a server, a command-line tool, or an embedded library with Python and JavaScript bindings. (`rdf`, `sparql`, `graph-database`, `rust`)
+- **[Apache Jena](https://github.com/apache/jena)** - Apache Java framework for Semantic Web and Linked Data applications, with RDF APIs, SPARQL, OWL and RDFS inference, SHACL validation, and the Fuseki SPARQL server. (`rdf`, `sparql`, `java`, `semantic-web`)
+- **[TypeDB](https://github.com/typedb/typedb)** - Strongly typed database with a polymorphic entity-relation-attribute model and type-theoretic reasoning, queried with TypeQL, suited to structured knowledge for applications and agents. (`typed-database`, `knowledge-graph`, `reasoning`, `typeql`)
+- **[TerminusDB](https://github.com/terminusdb/terminusdb)** - Document-oriented knowledge graph database with Git-style version control: branch, merge, diff, and time-travel over schema-constrained JSON documents. (`knowledge-graph`, `version-control`, `database`, `schema`)
+- **[Lean 4](https://github.com/leanprover/lean4)** - Programming language and interactive theorem prover whose small trusted kernel checks proofs, now a leading target for AI theorem proving and formally verified code. (`lean`, `theorem-prover`, `formal-verification`, `proof-assistant`)
+- **[Mathlib](https://github.com/leanprover-community/mathlib4)** - Community-maintained mathematics library for Lean 4, the standard formal library used by AI theorem provers and autoformalization benchmarks. (`lean`, `mathlib`, `formal-mathematics`, `theorem-proving`)
+- **[LeanDojo](https://github.com/lean-dojo/LeanDojo)** - Toolkit for extracting training data from Lean and interacting with Lean programmatically, used to build and evaluate machine-learning theorem provers. (`lean`, `theorem-proving`, `machine-learning`, `datasets`)
+- **[Lean Copilot](https://github.com/lean-dojo/LeanCopilot)** - Framework for running LLMs as copilots inside Lean, suggesting proof steps, selecting premises, and searching for proofs natively in the Lean editor workflow. (`lean`, `llm`, `theorem-proving`, `copilot`)
+- **[Lean LSP MCP](https://github.com/oOo0oOo/lean-lsp-mcp)** - MCP server that exposes Lean 4 language-server features, such as proof goals, diagnostics, hover, and search, so AI agents can read and write Lean proofs interactively. (`lean`, `mcp`, `theorem-proving`, `lsp`)
+- **[PyPantograph](https://github.com/stanford-centaur/PyPantograph)** - Machine-to-machine interface to Lean 4 with Python bindings, giving automated provers fine-grained control over tactic execution, proof states, and metavariables. (`lean`, `theorem-proving`, `python`, `automation`)
+- **[Z3 Theorem Prover](https://github.com/Z3Prover/z3)** - Microsoft Research SMT solver used to check satisfiability of logical formulas, underpinning program verification, constraint solving, and neuro-symbolic LLM reasoning. (`smt`, `solver`, `formal-verification`, `logic`)
+- **[Dafny](https://github.com/dafny-lang/dafny)** - Verification-aware programming language that checks preconditions, postconditions, and invariants with automated SMT proofs and compiles to C#, Java, JavaScript, Go, and Python. (`formal-verification`, `programming-language`, `smt`, `dafny`)
+- **[Verus](https://github.com/verus-lang/verus)** - SMT-based tool for verifying Rust code, letting developers write specifications and proofs alongside systems code and check them statically. (`formal-verification`, `rust`, `smt`, `proofs`)
+- **[Kani Rust Verifier](https://github.com/model-checking/kani)** - Bit-precise model checker for Rust that uses bounded model checking to prove the absence of panics, overflows, and assertion failures, or to find counterexamples. (`formal-verification`, `rust`, `model-checking`, `aws`)
+- **[TLA+](https://github.com/tlaplus/tlaplus)** - Tools for the TLA+ specification language, including the TLC model checker and TLA+ Toolbox, for specifying and checking the design of concurrent and distributed systems. (`tla-plus`, `model-checking`, `specification`, `distributed-systems`)
+- **[Scallop](https://github.com/scallop-lang/scallop)** - Neuro-symbolic programming language and framework that combines declarative Datalog-style logic rules with differentiable, probabilistic reasoning and deep learning. (`neuro-symbolic`, `datalog`, `probabilistic-reasoning`, `deep-learning`)
 
 <p align="right"><a href="#top">↑ Back to top</a></p>
 

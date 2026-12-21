@@ -15,6 +15,7 @@
    - `sdks-and-apis` — SDKs & APIs
    - `agent-frameworks` — Agent Frameworks & Orchestration
    - `rag-and-knowledge` — RAG, Vector DBs & Knowledge
+   - `ontologies-formal-verification` — Ontologies & Formal Verification
    - `evals-and-observability` — Evals & Observability
    - `system-design-and-architecture` — System Design & AI Architecture
    - `training-and-fine-tuning` — Training, Fine-Tuning & Data

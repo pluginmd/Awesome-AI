@@ -67,7 +67,7 @@ class SchemaTests(unittest.TestCase):
         self.assertEqual(self.errors_for(sample_catalog(entry)), [])
 
     def test_accepts_every_catalog_section(self) -> None:
-        self.assertEqual(len(catalog.SECTIONS), 15)
+        self.assertEqual(len(catalog.SECTIONS), 16)
         for section, _title, _blurb, _icon in catalog.SECTIONS:
             entry = sample_entry(
                 id=section,
@@ -257,7 +257,7 @@ class RenderTests(unittest.TestCase):
         self.assertLess(harness, skills)
         self.assertLess(skills, frameworks)
 
-    def test_render_uses_fifteen_section_order_and_titles(self) -> None:
+    def test_render_uses_sixteen_section_order_and_titles(self) -> None:
         expected = [
             ("local-models", "Local Models & Inference"),
             ("mcps", "MCPs & Protocol Tools"),
@@ -268,6 +268,7 @@ class RenderTests(unittest.TestCase):
             ("sdks-and-apis", "SDKs & APIs"),
             ("agent-frameworks", "Agent Frameworks & Orchestration"),
             ("rag-and-knowledge", "RAG, Vector DBs & Knowledge"),
+            ("ontologies-formal-verification", "Ontologies & Formal Verification"),
             ("evals-and-observability", "Evals & Observability"),
             ("system-design-and-architecture", "System Design & AI Architecture"),
             ("training-and-fine-tuning", "Training, Fine-Tuning & Data"),
@@ -424,8 +425,8 @@ class RenderTests(unittest.TestCase):
 
     def test_every_section_has_a_distinct_icon(self) -> None:
         icons = [icon for _key, _title, _blurb, icon in catalog.SECTIONS]
-        self.assertEqual(len(icons), 15)
-        self.assertEqual(len(set(icons)), 15)
+        self.assertEqual(len(icons), 16)
+        self.assertEqual(len(set(icons)), 16)
         self.assertTrue(all(icon.strip() for icon in icons))
 
     def test_banner_svg_assets_exist_and_are_self_contained(self) -> None:

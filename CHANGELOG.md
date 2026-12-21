@@ -5,6 +5,10 @@ The validator requires a `## YYYY-MM-DD` heading for every catalog date.
 
 ## 2026-12-21
 
+### Added
+
+- Ontologies & Formal Verification section (`ontologies-formal-verification`) with 24 curated repositories, starting with Open Ontologies. The section covers ontology engines, semantic knowledge graphs, and theorem provers.
+
 ### Changed
 
 - README.md now opens with theme-aware banners, badges, a category table, a stack map, and an ecosystem breakdown. The page is still generated from `data/catalog.json`.
