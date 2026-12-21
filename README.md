@@ -51,7 +51,7 @@ A curated directory of AI engineering tools, organized by what they are for. Eac
 The directory follows the stack from models and data up through agents, protocols, and production systems.
 
 ```mermaid
-flowchart TB
+flowchart LR
   subgraph models["Models & Data"]
     direction LR
     localModels["Local Models"]
