@@ -5883,6 +5883,24 @@
       "status": "active"
     },
     {
+      "id": "orkas-videostudio",
+      "name": "Orkas VideoStudio",
+      "section": "multimodal-and-generative",
+      "ecosystem": "open-source",
+      "category": "mcp",
+      "url": "https://github.com/Orkas-AI/Orkas-VideoStudio",
+      "description": "Local-first video production toolkit for coding agents. Its CLI and stdio MCP server inspect and edit local media, render editable timelines, and export checked MP4 files.",
+      "tags": [
+        "video-editing",
+        "mcp",
+        "cli",
+        "local-first"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
       "id": "framepack",
       "name": "FramePack",
       "section": "multimodal-and-generative",
