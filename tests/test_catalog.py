@@ -68,7 +68,7 @@ class SchemaTests(unittest.TestCase):
 
     def test_accepts_every_catalog_section(self) -> None:
         self.assertEqual(len(catalog.SECTIONS), 15)
-        for section, _title, _blurb in catalog.SECTIONS:
+        for section, _title, _blurb, _icon in catalog.SECTIONS:
             entry = sample_entry(
                 id=section,
                 section=section,
@@ -157,6 +157,17 @@ class SemanticTests(unittest.TestCase):
         self.assertTrue(any("2026-12-19" in error for error in errors), errors)
 
 
+def section_icon(section: str) -> str:
+    for key, _title, _blurb, icon in catalog.SECTIONS:
+        if key == section:
+            return icon
+    raise AssertionError(f"unknown section {section}")
+
+
+def section_heading(section: str, title: str) -> str:
+    return f"## {section_icon(section)} {title}"
+
+
 class RenderTests(unittest.TestCase):
     def test_render_orders_sections_and_keeps_catalog_order(self) -> None:
         data = sample_catalog(
@@ -187,11 +198,17 @@ class RenderTests(unittest.TestCase):
         first = catalog.render_readme(data)
         second = catalog.render_readme(data)
         self.assertEqual(first, second)
-        self.assertLess(first.index("## Local Models & Inference"), first.index("## MCPs & Protocol Tools"))
+        self.assertLess(
+            first.index(section_heading("local-models", "Local Models & Inference")),
+            first.index(section_heading("mcps", "MCPs & Protocol Tools")),
+        )
         self.assertLess(first.index("Zeta"), first.index("Alpha"))
-        self.assertLess(first.index("(#local-models)"), first.index("## Local Models & Inference"))
-        self.assertIn('<a id="local-models"></a>\n\n## Local Models & Inference', first)
-        self.assertIn("[Zeta](https://example.com/zeta)", first)
+        self.assertLess(first.index("(#local-models)"), first.index("## 🧠 Local Models & Inference"))
+        self.assertIn(
+            '<a id="local-models"></a>\n\n## 🧠 Local Models & Inference',
+            first,
+        )
+        self.assertIn("**[Zeta](https://example.com/zeta)**", first)
         self.assertNotIn("scripts/generate.py", first)
         self.assertNotIn("scripts/validate.py", first)
         self.assertNotIn("Maintain the index", first)
@@ -230,10 +247,12 @@ class RenderTests(unittest.TestCase):
             ),
         )
         rendered = catalog.render_readme(data)
-        coding = rendered.index("## Coding Agents & AI IDEs")
-        harness = rendered.index("## Harness Engineering")
-        skills = rendered.index("## Skills & Plugins")
-        frameworks = rendered.index("## Agent Frameworks & Orchestration")
+        coding = rendered.index(section_heading("coding-agents", "Coding Agents & AI IDEs"))
+        harness = rendered.index(section_heading("harness-engineering", "Harness Engineering"))
+        skills = rendered.index(section_heading("skills-and-plugins", "Skills & Plugins"))
+        frameworks = rendered.index(
+            section_heading("agent-frameworks", "Agent Frameworks & Orchestration")
+        )
         self.assertLess(coding, harness)
         self.assertLess(harness, skills)
         self.assertLess(skills, frameworks)
@@ -268,15 +287,21 @@ class RenderTests(unittest.TestCase):
             for section, title in expected
         ]
         rendered = catalog.render_readme(sample_catalog(*entries))
-        positions = [rendered.index(f"## {title}") for _section, title in expected]
+        positions = [
+            rendered.index(section_heading(section, title)) for section, title in expected
+        ]
         self.assertEqual(positions, sorted(positions))
         for section, title in expected:
-            self.assertIn(f"- [{title}](#{section}) (1)", rendered)
-            self.assertIn(f'<a id="{section}"></a>\n\n## {title}', rendered)
+            icon = section_icon(section)
+            self.assertIn(f"| {icon} [{title}](#{section}) | 1 |", rendered)
+            self.assertIn(f'<a id="{section}"></a>\n\n## {icon} {title}', rendered)
         self.assertNotIn("scripts/generate.py", rendered)
-        self.assertNotIn("CONTRIBUTING.md", rendered)
-        self.assertIn('<a id="harness-engineering"></a>\n\n## Harness Engineering', rendered)
-        self.assertIn("- [Harness Engineering](#harness-engineering) (1)", rendered)
+        self.assertIn("[Contributing](CONTRIBUTING.md)", rendered)
+        self.assertIn(
+            '<a id="harness-engineering"></a>\n\n## 🛠️ Harness Engineering',
+            rendered,
+        )
+        self.assertIn("| 🛠️ [Harness Engineering](#harness-engineering) | 1 |", rendered)
         self.assertIn(
             "Sandboxes, agent loops, computer-use runtimes, and durable execution for agents.",
             rendered,
@@ -307,6 +332,138 @@ class RenderTests(unittest.TestCase):
             stray.unlink()
             if not any(catalog.DOCS_DIR.iterdir()):
                 catalog.DOCS_DIR.rmdir()
+
+    def test_format_entry_bolds_the_project_link(self) -> None:
+        active = catalog.format_entry(sample_entry())
+        self.assertTrue(active.startswith("- **[Example Project](https://github.com/example/project)**"))
+        self.assertIn("(`example`, `tests`)", active)
+        self.assertNotIn("[active]", active)
+
+        beta = catalog.format_entry(
+            sample_entry(
+                name="Beta Tool",
+                url="https://example.com/beta",
+                repo_url="https://github.com/example/beta",
+                status="beta",
+            )
+        )
+        self.assertIn("**[Beta Tool](https://example.com/beta)**", beta)
+        self.assertIn("([repo](https://github.com/example/beta))", beta)
+        self.assertIn("[beta]", beta)
+
+    def test_render_includes_visual_directory_chrome(self) -> None:
+        data = sample_catalog(
+            sample_entry(
+                id="local",
+                name="Local Runtime",
+                section="local-models",
+                category="engine",
+                ecosystem="open-source",
+                url="https://example.com/local",
+                added_date="2026-12-18",
+                updated_date="2026-12-19",
+            ),
+            sample_entry(
+                id="claude-sdk",
+                name="Claude SDK",
+                section="sdks-and-apis",
+                category="sdk",
+                ecosystem="claude",
+                url="https://example.com/claude-sdk",
+            ),
+        )
+        rendered = catalog.render_readme(data)
+        self.assertTrue(rendered.startswith('<a id="top"></a>\n'))
+        self.assertIn('<div align="center">', rendered)
+        self.assertIn('<picture>', rendered)
+        self.assertIn(
+            '<source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">',
+            rendered,
+        )
+        self.assertIn(
+            '<source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">',
+            rendered,
+        )
+        self.assertIn(
+            '<img alt="awesome-ai" src="assets/banner-light.svg" width="100%">',
+            rendered,
+        )
+        self.assertIn("https://awesome.re/badge-flat2.svg", rendered)
+        self.assertIn("https://awesome.re", rendered)
+        self.assertIn("style=flat-square", rendered)
+        self.assertIn("2%20entries", rendered)
+        self.assertIn("2%20sections", rendered)
+        self.assertIn(
+            "https://img.shields.io/github/actions/workflow/status/will-garrett/awesome-ai/validate.yml",
+            rendered,
+        )
+        self.assertIn(
+            "https://github.com/will-garrett/awesome-ai/actions/workflows/validate.yml",
+            rendered,
+        )
+        self.assertIn("2026--12--19", rendered)
+        self.assertIn('<a id="explore"></a>', rendered)
+        self.assertIn("## 🧭 Explore by Category", rendered)
+        self.assertIn('<a id="architecture"></a>', rendered)
+        self.assertIn("## 🗺️ AI Stack Map", rendered)
+        self.assertIn("```mermaid", rendered)
+        self.assertIn("flowchart TB", rendered)
+        self.assertIn("Models & Data", rendered)
+        self.assertIn("Agents & Coding", rendered)
+        self.assertIn("Protocols & Extensions", rendered)
+        self.assertIn("Knowledge & Production", rendered)
+        self.assertIn('<a id="breakdown"></a>', rendered)
+        self.assertIn("## 📊 Catalog Breakdown", rendered)
+        self.assertIn("Open Source", rendered)
+        self.assertIn("Claude", rendered)
+        self.assertIn("█", rendered)
+        self.assertIn('<p align="right"><a href="#top">↑ Back to top</a></p>', rendered)
+        self.assertIn("[Explore](#explore)", rendered)
+        self.assertIn("[Stack map](#architecture)", rendered)
+        self.assertIn("[Breakdown](#breakdown)", rendered)
+
+    def test_every_section_has_a_distinct_icon(self) -> None:
+        icons = [icon for _key, _title, _blurb, icon in catalog.SECTIONS]
+        self.assertEqual(len(icons), 15)
+        self.assertEqual(len(set(icons)), 15)
+        self.assertTrue(all(icon.strip() for icon in icons))
+
+    def test_banner_svg_assets_exist_and_are_self_contained(self) -> None:
+        for name in ("banner-dark.svg", "banner-light.svg"):
+            path = catalog.ROOT / "assets" / name
+            self.assertTrue(path.is_file(), path)
+            text = path.read_text(encoding="utf-8")
+            self.assertIn('viewBox="0 0 1200 260"', text)
+            self.assertIn("awesome-ai", text)
+            self.assertIn(
+                "Curated Directory of AI Engineering Tools, Models &amp; Infrastructure",
+                text,
+            )
+            self.assertNotIn("@import", text)
+            self.assertNotIn("fonts.googleapis", text)
+            self.assertNotIn("<script", text.lower())
+
+    def test_generated_readme_stays_human_facing(self) -> None:
+        readme = catalog.README_PATH.read_text(encoding="utf-8")
+        forbidden = [
+            "scripts/generate.py",
+            "scripts/validate.py",
+            "python3 scripts/",
+            "python scripts/",
+            "data/catalog.json",
+            "Maintain the index",
+            "Do not edit",
+            "agent instruction",
+        ]
+        for phrase in forbidden:
+            self.assertNotIn(phrase, readme)
+        self.assertIn("```mermaid", readme)
+        self.assertIn("flowchart TB", readme)
+        for key, title, _blurb, icon in catalog.SECTIONS:
+            self.assertIn(f'<a id="{key}"></a>', readme)
+            self.assertIn(f"## {icon} {title}", readme)
+        self.assertTrue((catalog.ROOT / "assets" / "banner-dark.svg").is_file())
+        self.assertTrue((catalog.ROOT / "assets" / "banner-light.svg").is_file())
 
 
 class CopySafetyTests(unittest.TestCase):
