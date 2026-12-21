@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate data/catalog.json and confirm generated Markdown is in sync."""
+"""Validate data/catalog.json and confirm generated files are in sync."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def main() -> int:
 
     data = catalog.load_json(catalog.CATALOG_PATH)
     count = len(data["entries"]) if isinstance(data, dict) and isinstance(data.get("entries"), list) else 0
-    print(f"catalog ok: {count} entries, schema valid, generated Markdown in sync")
+    print(f"catalog ok: {count} entries, schema valid, generated files in sync")
     return 0
 
 

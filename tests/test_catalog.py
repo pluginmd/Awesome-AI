@@ -6,6 +6,7 @@ import copy
 import json
 import sys
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -406,12 +407,24 @@ class RenderTests(unittest.TestCase):
         self.assertIn("## 🧭 Explore by Category", rendered)
         self.assertIn('<a id="architecture"></a>', rendered)
         self.assertIn("## 🗺️ AI Stack Map", rendered)
-        self.assertIn("```mermaid", rendered)
-        self.assertIn("flowchart TB", rendered)
-        self.assertIn("Models & Data", rendered)
-        self.assertIn("Agents & Coding", rendered)
-        self.assertIn("Protocols & Extensions", rendered)
-        self.assertIn("Knowledge & Production", rendered)
+        self.assertNotIn("```mermaid", rendered)
+        self.assertNotIn("flowchart TB", rendered)
+        self.assertIn(
+            '<source media="(prefers-color-scheme: dark)" srcset="assets/stack-map-dark.svg">',
+            rendered,
+        )
+        self.assertIn(
+            '<source media="(prefers-color-scheme: light)" srcset="assets/stack-map-light.svg">',
+            rendered,
+        )
+        self.assertIn(
+            '<img alt="AI Stack Map: Models &amp; Data to Protocols &amp; Extensions to Agents &amp; Coding to Knowledge &amp; Production" src="assets/stack-map-light.svg" width="100%">',
+            rendered,
+        )
+        self.assertIn("Models &amp; Data", rendered)
+        self.assertIn("Protocols &amp; Extensions", rendered)
+        self.assertIn("Agents &amp; Coding", rendered)
+        self.assertIn("Knowledge &amp; Production", rendered)
         self.assertIn('<a id="breakdown"></a>', rendered)
         self.assertIn("## 📊 Catalog Breakdown", rendered)
         self.assertIn("Open Source", rendered)
@@ -443,6 +456,105 @@ class RenderTests(unittest.TestCase):
             self.assertNotIn("fonts.googleapis", text)
             self.assertNotIn("<script", text.lower())
 
+    def test_stack_map_svgs_are_generated_left_to_right(self) -> None:
+        data = catalog.load_json(catalog.CATALOG_PATH)
+        self.assertIsInstance(data, dict)
+        dark = catalog.render_stack_map(data, "dark")
+        light = catalog.render_stack_map(data, "light")
+        self.assertEqual(dark, catalog.render_stack_map(data, "dark"))
+        self.assertEqual(light, catalog.render_stack_map(data, "light"))
+        self.assertNotEqual(dark, light)
+
+        dark_root = ET.fromstring(dark)
+        light_root = ET.fromstring(light)
+        self.assertTrue(dark_root.tag.endswith("svg"))
+        self.assertTrue(light_root.tag.endswith("svg"))
+        self.assertEqual(dark_root.attrib.get("viewBox", "").split()[0:3], ["0", "0", "1200"])
+        self.assertEqual(light_root.attrib.get("viewBox", "").split()[0:3], ["0", "0", "1200"])
+
+        for svg in (dark, light):
+            self.assertIn("Models &amp; Data", svg)
+            self.assertIn("Protocols &amp; Extensions", svg)
+            self.assertIn("Agents &amp; Coding", svg)
+            self.assertIn("Knowledge &amp; Production", svg)
+            self.assertLess(svg.index("Models &amp; Data"), svg.index("Protocols &amp; Extensions"))
+            self.assertLess(
+                svg.index("Protocols &amp; Extensions"),
+                svg.index("Agents &amp; Coding"),
+            )
+            self.assertLess(
+                svg.index("Agents &amp; Coding"),
+                svg.index("Knowledge &amp; Production"),
+            )
+            self.assertIn("Local Models", svg)
+            self.assertIn("SDKs &amp; APIs", svg)
+            self.assertNotIn("@import", svg)
+            self.assertNotIn("fonts.googleapis", svg)
+            self.assertNotIn("<script", svg.lower())
+            self.assertIn("#07111F" if svg is dark else "#F8FBFF", svg)
+            self.assertIn(catalog.SVG_FONT, svg)
+
+        grouped = catalog._by_section(data["entries"])
+        self.assertIn(f">{len(grouped['local-models'])}</text>", dark)
+        self.assertIn(f">{len(grouped['mcps'])}</text>", light)
+
+        for path, expected in (
+            (catalog.STACK_MAP_DARK, dark),
+            (catalog.STACK_MAP_LIGHT, light),
+        ):
+            self.assertTrue(path.is_file(), path)
+            self.assertEqual(path.read_text(encoding="utf-8"), expected)
+
+    def test_stack_map_grows_when_a_section_is_added(self) -> None:
+        data = sample_catalog(sample_entry())
+        original_layers = list(catalog.STACK_LAYERS)
+        original_sections = list(catalog.SECTIONS)
+        baseline = ET.fromstring(catalog.render_stack_map(data, "light"))
+        baseline_height = int(baseline.attrib["viewBox"].split()[3])
+
+        catalog.SECTIONS = original_sections + [
+            (
+                "ontologies-formal-verification",
+                "Ontologies & Formal Verification",
+                "Ontology engines and theorem provers.",
+                "🧮",
+            )
+        ]
+        try:
+            svg = catalog.render_stack_map(data, "dark")
+            root = ET.fromstring(svg)
+            self.assertIn("Ontologies &amp; Formal Verification", svg)
+            self.assertGreater(int(root.attrib["viewBox"].split()[3]), baseline_height)
+        finally:
+            catalog.SECTIONS = original_sections
+
+        catalog.STACK_LAYERS = original_layers[:-1] + [
+            (
+                "production",
+                "Knowledge & Production",
+                original_layers[-1][2] + [("ontologies-formal-verification", "Ontologies")],
+            )
+        ]
+        try:
+            taller = catalog.render_stack_map(data, "light")
+            taller_root = ET.fromstring(taller)
+            self.assertIn("Ontologies", taller)
+            self.assertGreater(int(taller_root.attrib["viewBox"].split()[3]), baseline_height)
+        finally:
+            catalog.STACK_LAYERS = original_layers
+
+    def test_sync_detects_stack_map_drift(self) -> None:
+        original = catalog.STACK_MAP_DARK.read_text(encoding="utf-8")
+        try:
+            catalog.STACK_MAP_DARK.write_text(original + "\n", encoding="utf-8")
+            problems = catalog.sync_errors(catalog.load_json(catalog.CATALOG_PATH))
+            self.assertTrue(
+                any("stack-map-dark.svg" in problem for problem in problems),
+                problems,
+            )
+        finally:
+            catalog.STACK_MAP_DARK.write_text(original, encoding="utf-8")
+
     def test_generated_readme_stays_human_facing(self) -> None:
         readme = catalog.README_PATH.read_text(encoding="utf-8")
         forbidden = [
@@ -457,13 +569,18 @@ class RenderTests(unittest.TestCase):
         ]
         for phrase in forbidden:
             self.assertNotIn(phrase, readme)
-        self.assertIn("```mermaid", readme)
-        self.assertIn("flowchart TB", readme)
+        self.assertNotIn("```mermaid", readme)
+        self.assertNotIn("flowchart TB", readme)
+        self.assertIn('srcset="assets/stack-map-dark.svg"', readme)
+        self.assertIn('srcset="assets/stack-map-light.svg"', readme)
+        self.assertIn('src="assets/stack-map-light.svg"', readme)
         for key, title, _blurb, icon in catalog.SECTIONS:
             self.assertIn(f'<a id="{key}"></a>', readme)
             self.assertIn(f"## {icon} {title}", readme)
         self.assertTrue((catalog.ROOT / "assets" / "banner-dark.svg").is_file())
         self.assertTrue((catalog.ROOT / "assets" / "banner-light.svg").is_file())
+        self.assertTrue(catalog.STACK_MAP_DARK.is_file())
+        self.assertTrue(catalog.STACK_MAP_LIGHT.is_file())
 
 
 class CopySafetyTests(unittest.TestCase):
