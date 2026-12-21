@@ -14,6 +14,7 @@ The validator requires a `## YYYY-MM-DD` heading for every catalog date.
 ### Changed
 
 - README.md now opens with theme-aware banners, badges, a category table, a stack map, and an ecosystem breakdown. The page is still generated from `data/catalog.json`.
+- Replaced the Mermaid AI stack map with compact left-to-right light and dark SVGs generated from the catalog.
 
 ## 2026-12-18
 

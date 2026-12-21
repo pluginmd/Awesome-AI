@@ -49,42 +49,13 @@ A curated directory of AI engineering tools, organized by what they are for. Eac
 
 ## 🗺️ AI Stack Map
 
-The directory follows the stack from models and data up through agents, protocols, and production systems.
+The directory follows the stack from models and data through protocols, agents, and production systems.
 
-```mermaid
-flowchart TB
-  subgraph models["Models & Data"]
-    direction LR
-    localModels["Local Models"]
-    training["Training"]
-    datasets["Datasets"]
-    multimodal["Multimodal"]
-  end
-  subgraph agents["Agents & Coding"]
-    direction LR
-    codingAgents["Coding Agents"]
-    harness["Harness"]
-    agenticTools["Agentic Tooling"]
-    frameworks["Frameworks"]
-  end
-  subgraph protocols["Protocols & Extensions"]
-    direction LR
-    mcps["MCPs"]
-    skills["Skills"]
-    sdks["SDKs & APIs"]
-  end
-  subgraph production["Knowledge & Production"]
-    direction LR
-    rag["RAG"]
-    ontologies-formal-verification["Ontologies & Verification"]
-    evals["Evals"]
-    systemDesign["System Design"]
-    apps["Apps"]
-  end
-  models --> agents
-  agents --> protocols
-  protocols --> production
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-map-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack-map-light.svg">
+  <img alt="AI Stack Map: Models &amp; Data to Protocols &amp; Extensions to Agents &amp; Coding to Knowledge &amp; Production" src="assets/stack-map-light.svg" width="100%">
+</picture>
 
 <p align="right"><a href="#top">↑ Back to top</a></p>
 

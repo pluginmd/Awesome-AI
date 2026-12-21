@@ -1,9 +1,10 @@
 """Load, validate, and render the awesome-ai catalog.
 
-The catalog file is the source of truth. README.md is generated from it.
-Validation uses a JSON Schema subset implemented in the standard library:
-type, enum, const, required, properties, additionalProperties, items, min/max
-length, min/max items, uniqueItems, pattern, format (date, uri), and local $ref.
+The catalog file is the source of truth. README.md and the stack-map SVGs
+are generated from it. Validation uses a JSON Schema subset implemented in
+the standard library: type, enum, const, required, properties,
+additionalProperties, items, min/max length, min/max items, uniqueItems,
+pattern, format (date, uri), and local $ref.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlparse
+from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "data" / "catalog.json"
@@ -126,6 +128,11 @@ REPO_SLUG = "will-garrett/awesome-ai"
 WORKFLOW_FILE = "validate.yml"
 BANNER_DARK = ROOT / "assets" / "banner-dark.svg"
 BANNER_LIGHT = ROOT / "assets" / "banner-light.svg"
+STACK_MAP_DARK = ROOT / "assets" / "stack-map-dark.svg"
+STACK_MAP_LIGHT = ROOT / "assets" / "stack-map-light.svg"
+SVG_FONT = (
+    "ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif"
+)
 
 ECOSYSTEM_LABELS: list[tuple[str, str]] = [
     ("open-source", "Open Source"),
@@ -135,6 +142,8 @@ ECOSYSTEM_LABELS: list[tuple[str, str]] = [
     ("grok-build", "Grok Build"),
 ]
 
+# Left-to-right stack order used by the generated stack-map SVGs.
+# Node ids may be catalog section ids, or the short keys in STACK_NODE_SECTIONS.
 STACK_LAYERS: list[tuple[str, str, list[tuple[str, str]]]] = [
     (
         "models",
@@ -147,6 +156,15 @@ STACK_LAYERS: list[tuple[str, str, list[tuple[str, str]]]] = [
         ],
     ),
     (
+        "protocols",
+        "Protocols & Extensions",
+        [
+            ("mcps", "MCPs"),
+            ("skills", "Skills"),
+            ("sdks", "SDKs & APIs"),
+        ],
+    ),
+    (
         "agents",
         "Agents & Coding",
         [
@@ -154,15 +172,6 @@ STACK_LAYERS: list[tuple[str, str, list[tuple[str, str]]]] = [
             ("harness", "Harness"),
             ("agenticTools", "Agentic Tooling"),
             ("frameworks", "Frameworks"),
-        ],
-    ),
-    (
-        "protocols",
-        "Protocols & Extensions",
-        [
-            ("mcps", "MCPs"),
-            ("skills", "Skills"),
-            ("sdks", "SDKs & APIs"),
         ],
     ),
     (
@@ -177,6 +186,59 @@ STACK_LAYERS: list[tuple[str, str, list[tuple[str, str]]]] = [
         ],
     ),
 ]
+
+STACK_NODE_SECTIONS: dict[str, str] = {
+    "localModels": "local-models",
+    "training": "training-and-fine-tuning",
+    "datasets": "training-data-and-pipelines",
+    "multimodal": "multimodal-and-generative",
+    "codingAgents": "coding-agents",
+    "harness": "harness-engineering",
+    "agenticTools": "agentic-tooling",
+    "frameworks": "agent-frameworks",
+    "mcps": "mcps",
+    "skills": "skills-and-plugins",
+    "sdks": "sdks-and-apis",
+    "rag": "rag-and-knowledge",
+    "evals": "evals-and-observability",
+    "systemDesign": "system-design-and-architecture",
+    "apps": "apps-and-workflows",
+}
+
+STACK_MAP_THEMES: dict[str, dict[str, object]] = {
+    "dark": {
+        "bg": ("#07111F", "#0C1A2E", "#10243A"),
+        "grid": "#1E3A5F",
+        "grid_opacity": "0.45",
+        "card": "#0E1C30",
+        "card_stroke": "#1E3A5F",
+        "row": "#13283F",
+        "row_stroke": "#234066",
+        "title": "#F8FAFC",
+        "label": "#E2E8F0",
+        "badge_bg": "#1E3A5F",
+        "badge_fg": "#7DD3FC",
+        "chevron": "#60A5FA",
+        "accents": ("#5EEAD4", "#60A5FA", "#A78BFA", "#7DD3FC"),
+        "bar": ("#5EEAD4", "#60A5FA", "#A78BFA"),
+    },
+    "light": {
+        "bg": ("#F8FBFF", "#EEF4FB", "#E6EEF8"),
+        "grid": "#C5D4E8",
+        "grid_opacity": "0.7",
+        "card": "#FFFFFF",
+        "card_stroke": "#C5D4E8",
+        "row": "#EEF4FB",
+        "row_stroke": "#D5E2F0",
+        "title": "#0F172A",
+        "label": "#1E293B",
+        "badge_bg": "#DBEAFE",
+        "badge_fg": "#1D4ED8",
+        "chevron": "#2563EB",
+        "accents": ("#0F766E", "#2563EB", "#7C3AED", "#1D4ED8"),
+        "bar": ("#0F766E", "#2563EB", "#7C3AED"),
+    },
+}
 
 ANNOTATIONS = {"$schema", "$id", "title", "description", "$comment"}
 SCHEMA_KEYWORDS = ANNOTATIONS | {
@@ -570,35 +632,215 @@ def _explore_lines(present: list[tuple[str, str, str, str]], grouped: dict[str, 
     return lines
 
 
-def _architecture_lines() -> list[str]:
+def _xml_text(value: str) -> str:
+    return xml_escape(value, {'"': "&quot;", "'": "&apos;"})
+
+
+def _stack_section_id(node_id: str) -> str:
+    known = {key for key, _title, _blurb, _icon in SECTIONS}
+    if node_id in known:
+        return node_id
+    return STACK_NODE_SECTIONS.get(node_id, node_id)
+
+
+def _stack_map_layers(grouped: dict[str, list[dict]]) -> list[tuple[str, str, list[tuple[str, int]]]]:
+    """Resolve STACK_LAYERS into labeled rows with live catalog counts."""
+    known = {key for key, _title, _blurb, _icon in SECTIONS}
+    mapped: set[str] = set()
+    layers: list[tuple[str, str, list[tuple[str, int]]]] = []
+    for layer_id, layer_title, nodes in STACK_LAYERS:
+        rows: list[tuple[str, int]] = []
+        for node_id, label in nodes:
+            section = _stack_section_id(node_id)
+            mapped.add(section)
+            rows.append((label, len(grouped.get(section, []))))
+        layers.append((layer_id, layer_title, rows))
+
+    extras: list[tuple[str, int]] = []
+    for key, title, _blurb, _icon in SECTIONS:
+        if key not in mapped:
+            extras.append((title, len(grouped.get(key, []))))
+            mapped.add(key)
+    for key in grouped:
+        if key not in known and key not in mapped:
+            extras.append((key, len(grouped[key])))
+            mapped.add(key)
+    if extras:
+        if layers:
+            layer_id, layer_title, rows = layers[-1]
+            layers[-1] = (layer_id, layer_title, rows + extras)
+        else:
+            layers.append(("catalog", "Catalog", extras))
+    return layers
+
+
+def _stack_map_alt(layers: list[tuple[str, str, list[tuple[str, int]]]]) -> str:
+    titles = [title for _layer_id, title, _rows in layers]
+    if not titles:
+        return "AI Stack Map"
+    return "AI Stack Map: " + " to ".join(titles)
+
+
+def _stack_map_layout(layers: list[tuple[str, str, list[tuple[str, int]]]]) -> dict[str, int]:
+    width = 1200
+    pad_x = 20
+    pad_y = 18
+    arrow = 28
+    inner = 14
+    header_h = 46
+    row_h = 38
+    row_gap = 8
+    columns = max(len(layers), 1)
+    card_w = (width - (2 * pad_x) - ((columns - 1) * arrow)) // columns
+    max_rows = max((len(rows) for _layer_id, _title, rows in layers), default=1)
+    max_rows = max(max_rows, 1)
+    card_h = inner + header_h + (max_rows * row_h) + (max(0, max_rows - 1) * row_gap) + inner
+    height = (2 * pad_y) + card_h
+    return {
+        "width": width,
+        "height": height,
+        "pad_x": pad_x,
+        "pad_y": pad_y,
+        "arrow": arrow,
+        "inner": inner,
+        "header_h": header_h,
+        "row_h": row_h,
+        "row_gap": row_gap,
+        "columns": columns,
+        "card_w": card_w,
+        "card_h": card_h,
+        "max_rows": max_rows,
+    }
+
+
+def render_stack_map(data: dict, theme: str) -> str:
+    if theme not in STACK_MAP_THEMES:
+        raise ValueError(f"unknown stack map theme {theme!r}")
+    palette = STACK_MAP_THEMES[theme]
+    entries: list[dict] = data["entries"]
+    grouped = _by_section(entries)
+    layers = _stack_map_layers(grouped)
+    layout = _stack_map_layout(layers)
+    width = layout["width"]
+    height = layout["height"]
+    bg0, bg1, bg2 = palette["bg"]  # type: ignore[misc]
+    bar0, bar1, bar2 = palette["bar"]  # type: ignore[misc]
+    accents: tuple[str, ...] = palette["accents"]  # type: ignore[assignment]
+    alt = _stack_map_alt(layers)
+
     lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+        '  <title id="title">AI Stack Map</title>',
+        f'  <desc id="desc">{_xml_text(alt)}</desc>',
+        "  <defs>",
+        '    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">',
+        f'      <stop offset="0%" stop-color="{bg0}"/>',
+        f'      <stop offset="55%" stop-color="{bg1}"/>',
+        f'      <stop offset="100%" stop-color="{bg2}"/>',
+        "    </linearGradient>",
+        '    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">',
+        f'      <stop offset="0%" stop-color="{bar0}"/>',
+        f'      <stop offset="50%" stop-color="{bar1}"/>',
+        f'      <stop offset="100%" stop-color="{bar2}"/>',
+        "    </linearGradient>",
+        '    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">',
+        f'      <path d="M40 0H0V40" fill="none" stroke="{palette["grid"]}" stroke-width="1"/>',
+        "    </pattern>",
+        "  </defs>",
+        f'  <rect width="{width}" height="{height}" fill="url(#bg)"/>',
+        f'  <rect width="{width}" height="{height}" fill="url(#grid)" opacity="{palette["grid_opacity"]}"/>',
+        f'  <rect x="20" y="{height - 10}" width="{width - 40}" height="3" rx="1.5" fill="url(#accent)"/>',
+    ]
+
+    card_w = layout["card_w"]
+    card_h = layout["card_h"]
+    pad_x = layout["pad_x"]
+    pad_y = layout["pad_y"]
+    arrow = layout["arrow"]
+    inner = layout["inner"]
+    header_h = layout["header_h"]
+    row_h = layout["row_h"]
+    row_gap = layout["row_gap"]
+
+    for index, (_layer_id, layer_title, rows) in enumerate(layers):
+        x = pad_x + index * (card_w + arrow)
+        y = pad_y
+        accent = accents[index % len(accents)]
+        lines.extend(
+            [
+                f'  <rect x="{x}" y="{y}" width="{card_w}" height="{card_h}" rx="14" fill="{palette["card"]}" stroke="{palette["card_stroke"]}" stroke-width="1.2"/>',
+                f'  <rect x="{x}" y="{y}" width="{card_w}" height="4" rx="2" fill="{accent}"/>',
+                f'  <circle cx="{x + inner + 6}" cy="{y + 26}" r="4.5" fill="{accent}"/>',
+                (
+                    f'  <text x="{x + inner + 18}" y="{y + 31}" fill="{palette["title"]}" '
+                    f'font-family="{SVG_FONT}" font-size="15" font-weight="700">'
+                    f"{_xml_text(layer_title)}</text>"
+                ),
+            ]
+        )
+        row_top = y + inner + header_h
+        for row_index, (label, count) in enumerate(rows):
+            row_y = row_top + row_index * (row_h + row_gap)
+            badge = str(count)
+            badge_w = max(28, 12 + (len(badge) * 8))
+            badge_x = x + card_w - inner - badge_w
+            badge_y = row_y + 8
+            lines.extend(
+                [
+                    (
+                        f'  <rect x="{x + inner}" y="{row_y}" width="{card_w - (2 * inner)}" '
+                        f'height="{row_h}" rx="10" fill="{palette["row"]}" '
+                        f'stroke="{palette["row_stroke"]}" stroke-width="1"/>'
+                    ),
+                    (
+                        f'  <text x="{x + inner + 12}" y="{row_y + 25}" fill="{palette["label"]}" '
+                        f'font-family="{SVG_FONT}" font-size="13" font-weight="600">'
+                        f"{_xml_text(label)}</text>"
+                    ),
+                    (
+                        f'  <rect x="{badge_x}" y="{badge_y}" width="{badge_w}" height="22" rx="11" '
+                        f'fill="{palette["badge_bg"]}"/>'
+                    ),
+                    (
+                        f'  <text x="{badge_x + (badge_w / 2):.1f}" y="{badge_y + 16}" '
+                        f'text-anchor="middle" fill="{palette["badge_fg"]}" '
+                        f'font-family="{SVG_FONT}" font-size="12" font-weight="700">{badge}</text>'
+                    ),
+                ]
+            )
+        if index < len(layers) - 1:
+            cx = x + card_w + (arrow / 2)
+            cy = y + (card_h / 2)
+            lines.append(
+                f'  <path d="M{cx - 6:.1f} {cy - 8:.1f} L{cx + 5:.1f} {cy:.1f} L{cx - 6:.1f} {cy + 8:.1f}" '
+                f'fill="none" stroke="{palette["chevron"]}" stroke-width="2.2" '
+                f'stroke-linecap="round" stroke-linejoin="round"/>'
+            )
+
+    lines.append("</svg>")
+    return "\n".join(lines) + "\n"
+
+
+def _architecture_lines(data: dict) -> list[str]:
+    grouped = _by_section(data["entries"])
+    layers = _stack_map_layers(grouped)
+    alt = _xml_text(_stack_map_alt(layers))
+    return [
         '<a id="architecture"></a>',
         "",
         "## 🗺️ AI Stack Map",
         "",
-        "The directory follows the stack from models and data up through agents, protocols, and production systems.",
+        "The directory follows the stack from models and data through protocols, agents, and production systems.",
         "",
-        "```mermaid",
-        "flowchart TB",
+        "<picture>",
+        '  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-map-dark.svg">',
+        '  <source media="(prefers-color-scheme: light)" srcset="assets/stack-map-light.svg">',
+        f'  <img alt="{alt}" src="assets/stack-map-light.svg" width="100%">',
+        "</picture>",
+        "",
+        '<p align="right"><a href="#top">↑ Back to top</a></p>',
+        "",
     ]
-    for layer_id, layer_title, nodes in STACK_LAYERS:
-        lines.append(f'  subgraph {layer_id}["{layer_title}"]')
-        lines.append("    direction LR")
-        for node_id, label in nodes:
-            lines.append(f'    {node_id}["{label}"]')
-        lines.append("  end")
-    lines.extend(
-        [
-            "  models --> agents",
-            "  agents --> protocols",
-            "  protocols --> production",
-            "```",
-            "",
-            '<p align="right"><a href="#top">↑ Back to top</a></p>',
-            "",
-        ]
-    )
-    return lines
 
 
 def _breakdown_lines(entries: list[dict]) -> list[str]:
@@ -650,7 +892,7 @@ def render_readme(data: dict) -> str:
 
     lines = _hero_lines(entries, len(present))
     lines.extend(_explore_lines(present, grouped))
-    lines.extend(_architecture_lines())
+    lines.extend(_architecture_lines(data))
     lines.extend(_breakdown_lines(entries))
     for key, title, blurb, icon in present:
         count = len(grouped[key])
@@ -672,7 +914,11 @@ def render_readme(data: dict) -> str:
 
 
 def generated_documents(data: dict) -> dict[Path, str]:
-    return {README_PATH: render_readme(data)}
+    return {
+        README_PATH: render_readme(data),
+        STACK_MAP_DARK: render_stack_map(data, "dark"),
+        STACK_MAP_LIGHT: render_stack_map(data, "light"),
+    }
 
 
 def file_text_errors(path: Path, expected: str) -> list[str]:
@@ -680,7 +926,7 @@ def file_text_errors(path: Path, expected: str) -> list[str]:
         return [f"{path.relative_to(ROOT)}: missing generated file; run python scripts/generate.py"]
     actual = path.read_text(encoding="utf-8")
     if "\r" in actual:
-        return [f"{path.relative_to(ROOT)}: carriage return found; generated Markdown uses LF"]
+        return [f"{path.relative_to(ROOT)}: carriage return found; generated files use LF"]
     if actual != expected:
         return [
             f"{path.relative_to(ROOT)}: out of date; run python scripts/generate.py"

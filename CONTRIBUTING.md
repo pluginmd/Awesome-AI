@@ -1,6 +1,6 @@
 # Contributing
 
-`data/catalog.json` is the source of truth. [`README.md`](README.md) is generated from it. Edit the catalog, then regenerate the directory. Do not edit `README.md` by hand.
+`data/catalog.json` is the source of truth. [`README.md`](README.md) and the stack-map SVGs in [`assets/`](assets/) are generated from it. Edit the catalog, then regenerate the directory. Do not edit `README.md` or the stack-map SVGs by hand.
 
 ## Add or update an entry
 
@@ -41,6 +41,6 @@ python scripts/validate.py
 python -m unittest discover -s tests -v
 ```
 
-`python scripts/generate.py --check` exits with an error when `README.md` does not match the catalog. `python scripts/validate.py` checks the JSON Schema, duplicate ids and URLs, date order, changelog coverage, the ban on `awesome-*` list URLs, and that the generated directory matches the catalog. Both scripts use the Python standard library only.
+`python scripts/generate.py --check` exits with an error when `README.md` or the stack-map SVGs do not match the catalog. `python scripts/validate.py` checks the JSON Schema, duplicate ids and URLs, date order, changelog coverage, the ban on `awesome-*` list URLs, and that the generated directory and stack maps match the catalog. Both scripts use the Python standard library only.
 
 Pages under `docs/` are not part of the directory. Validation fails if any `docs/*.md` file is present, so removed ecosystem pages cannot drift back in.

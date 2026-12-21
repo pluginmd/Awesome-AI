@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate README.md from data/catalog.json."""
+"""Generate README.md and stack-map SVGs from data/catalog.json."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="exit 1 when generated Markdown does not match data/catalog.json",
+        help="exit 1 when generated files do not match data/catalog.json",
     )
     args = parser.parse_args(argv)
 
@@ -35,11 +35,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.check:
         problems = catalog.sync_errors(data)
         if problems:
-            print("generated Markdown is out of sync:", file=sys.stderr)
+            print("generated files are out of sync:", file=sys.stderr)
             for problem in problems:
                 print(f"  {problem}", file=sys.stderr)
             return 1
-        print("generated Markdown matches data/catalog.json")
+        print("generated files match data/catalog.json")
         return 0
 
     written = catalog.write_generated(data)
