@@ -3,6 +3,12 @@
 Dates in this file match `added_date` and `updated_date` values in `data/catalog.json`.
 The validator requires a `## YYYY-MM-DD` heading for every catalog date.
 
+## 2026-12-21
+
+### Changed
+
+- README.md now opens with theme-aware banners, badges, a category table, a stack map, and an ecosystem breakdown. The page is still generated from `data/catalog.json`.
+
 ## 2026-12-18
 
 ### Added

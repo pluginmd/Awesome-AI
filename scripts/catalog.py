@@ -22,83 +22,152 @@ README_PATH = ROOT / "README.md"
 CHANGELOG_PATH = ROOT / "CHANGELOG.md"
 DOCS_DIR = ROOT / "docs"
 
-# Section id, heading, and the one-line blurb shown under that heading.
-# Order here is the order of the directory.
-SECTIONS: list[tuple[str, str, str]] = [
+# Section id, heading, one-line blurb, and icon. Order here is the directory order.
+SECTIONS: list[tuple[str, str, str, str]] = [
     (
         "local-models",
         "Local Models & Inference",
         "Runtimes and engines for running, serving, and fine-tuning models on your own hardware.",
+        "🧠",
     ),
     (
         "mcps",
         "MCPs & Protocol Tools",
         "The Model Context Protocol specification, official SDKs, and servers that expose tools to hosts.",
+        "🔌",
     ),
     (
         "coding-agents",
         "Coding Agents & AI IDEs",
         "Terminal and editor products for writing, reviewing, and shipping code with a model.",
+        "💻",
     ),
     (
         "harness-engineering",
         "Harness Engineering",
         "Sandboxes, agent loops, computer-use runtimes, and durable execution for agents.",
+        "🛠️",
     ),
     (
         "agentic-tooling",
         "Agentic Tooling & Memory",
         "Memory, search, browsers, and tools that agents use while they work.",
+        "🧰",
     ),
     (
         "skills-and-plugins",
         "Skills & Plugins",
         "Portable skills, plugin marketplaces, and project instruction files.",
+        "🧩",
     ),
     (
         "sdks-and-apis",
         "SDKs & APIs",
         "Client libraries, HTTP APIs, and gateways for calling models.",
+        "📦",
     ),
     (
         "agent-frameworks",
         "Agent Frameworks & Orchestration",
         "Libraries for tools, handoffs, workflows, and multi-step orchestration.",
+        "🕸️",
     ),
     (
         "rag-and-knowledge",
         "RAG, Vector DBs & Knowledge",
         "Vector databases, retrieval pipelines, and document parsing for grounded answers.",
+        "📚",
     ),
     (
         "evals-and-observability",
         "Evals & Observability",
         "Tracing, evaluation, scoring, and memory for systems running in production.",
+        "📈",
     ),
     (
         "system-design-and-architecture",
         "System Design & AI Architecture",
         "Courses, primers, and infrastructure for designing and serving AI systems.",
+        "🏗️",
     ),
     (
         "training-and-fine-tuning",
         "Training, Fine-Tuning & Data",
         "Frameworks and recipes for pre-training, fine-tuning, and post-training models.",
+        "🎯",
     ),
     (
         "training-data-and-pipelines",
         "Training Data & Dataset Pipelines",
         "Curation, labeling, synthetic data, and pipelines that prepare training sets.",
+        "🗂️",
     ),
     (
         "multimodal-and-generative",
         "Multimodal, Voice & Media",
         "Speech, vision, image, video, music, and 3D generation models and tools.",
+        "🎨",
     ),
     (
         "apps-and-workflows",
         "AI Apps, Chat UIs & Workflows",
         "Chat interfaces, app builders, and workflow platforms for using models.",
+        "💬",
+    ),
+]
+
+REPO_SLUG = "will-garrett/awesome-ai"
+WORKFLOW_FILE = "validate.yml"
+BANNER_DARK = ROOT / "assets" / "banner-dark.svg"
+BANNER_LIGHT = ROOT / "assets" / "banner-light.svg"
+
+ECOSYSTEM_LABELS: list[tuple[str, str]] = [
+    ("open-source", "Open Source"),
+    ("cross-ecosystem", "Cross-Ecosystem"),
+    ("claude", "Claude"),
+    ("openai", "OpenAI"),
+    ("grok-build", "Grok Build"),
+]
+
+STACK_LAYERS: list[tuple[str, str, list[tuple[str, str]]]] = [
+    (
+        "models",
+        "Models & Data",
+        [
+            ("localModels", "Local Models"),
+            ("training", "Training"),
+            ("datasets", "Datasets"),
+            ("multimodal", "Multimodal"),
+        ],
+    ),
+    (
+        "agents",
+        "Agents & Coding",
+        [
+            ("codingAgents", "Coding Agents"),
+            ("harness", "Harness"),
+            ("agenticTools", "Agentic Tooling"),
+            ("frameworks", "Frameworks"),
+        ],
+    ),
+    (
+        "protocols",
+        "Protocols & Extensions",
+        [
+            ("mcps", "MCPs"),
+            ("skills", "Skills"),
+            ("sdks", "SDKs & APIs"),
+        ],
+    ),
+    (
+        "production",
+        "Knowledge & Production",
+        [
+            ("rag", "RAG"),
+            ("evals", "Evals"),
+            ("systemDesign", "System Design"),
+            ("apps", "Apps"),
+        ],
     ),
 ]
 
@@ -383,7 +452,7 @@ def format_entry(entry: dict) -> str:
         repo = f" ([repo]({entry['repo_url']}))"
     tags = ", ".join(f"`{tag}`" for tag in entry["tags"])
     badge = _status_badge(entry["status"])
-    return f"- [{entry['name']}]({entry['url']}){repo}{badge} - {entry['description']} ({tags})"
+    return f"- **[{entry['name']}]({entry['url']})**{repo}{badge} - {entry['description']} ({tags})"
 
 
 def _by_section(entries: list[dict]) -> dict[str, list[dict]]:
@@ -394,37 +463,203 @@ def _by_section(entries: list[dict]) -> dict[str, list[dict]]:
     return grouped
 
 
-def render_readme(data: dict) -> str:
-    entries: list[dict] = data["entries"]
-    grouped = _by_section(entries)
-    known = {key for key, _title, _blurb in SECTIONS}
-    present = [(key, title, blurb) for key, title, blurb in SECTIONS if grouped.get(key)]
+def _shields_escape(value: str) -> str:
+    return value.replace("-", "--").replace("_", "__").replace(" ", "%20")
+
+
+def _latest_catalog_date(entries: list[dict]) -> str:
+    dates = [
+        value
+        for entry in entries
+        for value in (entry.get("added_date"), entry.get("updated_date"))
+        if isinstance(value, str) and DATE_RE.fullmatch(value)
+    ]
+    return max(dates) if dates else ""
+
+
+def _progress_bar(count: int, total: int, width: int = 12) -> str:
+    if total <= 0 or width <= 0:
+        return "░" * max(width, 0)
+    filled = round((count / total) * width)
+    if count > 0 and filled == 0:
+        filled = 1
+    filled = min(width, max(0, filled))
+    return ("█" * filled) + ("░" * (width - filled))
+
+
+def _present_sections(grouped: dict[str, list[dict]]) -> list[tuple[str, str, str, str]]:
+    known = {key for key, _title, _blurb, _icon in SECTIONS}
+    present = [
+        (key, title, blurb, icon) for key, title, blurb, icon in SECTIONS if grouped.get(key)
+    ]
     # A section value outside the known set still renders, after the known ones,
     # so a catalog edit cannot disappear from the page.
     for key in grouped:
         if key not in known:
-            present.append((key, key, ""))
+            present.append((key, key, "", "•"))
+    return present
 
-    lines = [
-        "# awesome-ai",
+
+def _hero_lines(entries: list[dict], section_count: int) -> list[str]:
+    latest = _latest_catalog_date(entries)
+    workflow_badge = (
+        "https://img.shields.io/github/actions/workflow/status/"
+        f"{REPO_SLUG}/{WORKFLOW_FILE}?branch=master&style=flat-square"
+    )
+    workflow_page = f"https://github.com/{REPO_SLUG}/actions/workflows/{WORKFLOW_FILE}"
+    entries_badge = (
+        "https://img.shields.io/badge/"
+        f"{_shields_escape(f'{len(entries)} entries')}-2563EB?style=flat-square"
+    )
+    sections_badge = (
+        "https://img.shields.io/badge/"
+        f"{_shields_escape(f'{section_count} sections')}-0F766E?style=flat-square"
+    )
+    updated_badge = (
+        "https://img.shields.io/badge/"
+        f"updated-{_shields_escape(latest)}-334155?style=flat-square"
+        if latest
+        else "https://img.shields.io/badge/updated-unknown-334155?style=flat-square"
+    )
+    return [
+        '<a id="top"></a>',
+        "",
+        '<div align="center">',
+        "",
+        "<picture>",
+        '  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">',
+        '  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">',
+        '  <img alt="awesome-ai" src="assets/banner-light.svg" width="100%">',
+        "</picture>",
+        "",
+        "[![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)",
+        f"[![Entries]({entries_badge})](#explore)",
+        f"[![Sections]({sections_badge})](#explore)",
+        f"[![Validate]({workflow_badge})]({workflow_page})",
+        f"[![Updated]({updated_badge})](#breakdown)",
         "",
         "A curated directory of AI engineering tools, organized by what they are for. Each link goes to the project itself.",
         "",
-        "## Contents",
+        "[Explore](#explore) · [Stack map](#architecture) · [Breakdown](#breakdown) · [Contributing](CONTRIBUTING.md)",
+        "",
+        "</div>",
         "",
     ]
-    for key, title, _blurb in present:
-        lines.append(f"- [{title}](#{key}) ({len(grouped[key])})")
-    lines.append("")
-    for key, title, blurb in present:
+
+
+def _explore_lines(present: list[tuple[str, str, str, str]], grouped: dict[str, list[dict]]) -> list[str]:
+    lines = [
+        '<a id="explore"></a>',
+        "",
+        "## 🧭 Explore by Category",
+        "",
+        "| Category | Entries | Focus |",
+        "| --- | ---: | --- |",
+    ]
+    for key, title, blurb, icon in present:
+        focus = blurb or title
+        lines.append(f"| {icon} [{title}](#{key}) | {len(grouped[key])} | {focus} |")
+    lines.extend(["", '<p align="right"><a href="#top">↑ Back to top</a></p>', ""])
+    return lines
+
+
+def _architecture_lines() -> list[str]:
+    lines = [
+        '<a id="architecture"></a>',
+        "",
+        "## 🗺️ AI Stack Map",
+        "",
+        "The directory follows the stack from models and data up through agents, protocols, and production systems.",
+        "",
+        "```mermaid",
+        "flowchart TB",
+    ]
+    for layer_id, layer_title, nodes in STACK_LAYERS:
+        lines.append(f'  subgraph {layer_id}["{layer_title}"]')
+        lines.append("    direction LR")
+        for node_id, label in nodes:
+            lines.append(f'    {node_id}["{label}"]')
+        lines.append("  end")
+    lines.extend(
+        [
+            "  models --> agents",
+            "  agents --> protocols",
+            "  protocols --> production",
+            "```",
+            "",
+            '<p align="right"><a href="#top">↑ Back to top</a></p>',
+            "",
+        ]
+    )
+    return lines
+
+
+def _breakdown_lines(entries: list[dict]) -> list[str]:
+    total = len(entries)
+    counts = {key: 0 for key, _label in ECOSYSTEM_LABELS}
+    for entry in entries:
+        ecosystem = entry.get("ecosystem")
+        if ecosystem in counts:
+            counts[ecosystem] += 1
+        elif isinstance(ecosystem, str):
+            counts[ecosystem] = counts.get(ecosystem, 0) + 1
+    lines = [
+        '<a id="breakdown"></a>',
+        "",
+        "## 📊 Catalog Breakdown",
+        "",
+        "<details open>",
+        "<summary>Entries by ecosystem</summary>",
+        "",
+        "| Ecosystem | Share | Count |",
+        "| --- | --- | ---: |",
+    ]
+    labels = dict(ECOSYSTEM_LABELS)
+    ordered = list(ECOSYSTEM_LABELS) + [
+        (key, key) for key in counts if key not in labels
+    ]
+    for key, label in ordered:
+        count = counts.get(key, 0)
+        percent = (count / total * 100) if total else 0.0
+        lines.append(
+            f"| {label} | `{_progress_bar(count, total)}` {percent:.0f}% | {count} |"
+        )
+    lines.extend(
+        [
+            "",
+            "</details>",
+            "",
+            '<p align="right"><a href="#top">↑ Back to top</a></p>',
+            "",
+        ]
+    )
+    return lines
+
+
+def render_readme(data: dict) -> str:
+    entries: list[dict] = data["entries"]
+    grouped = _by_section(entries)
+    present = _present_sections(grouped)
+
+    lines = _hero_lines(entries, len(present))
+    lines.extend(_explore_lines(present, grouped))
+    lines.extend(_architecture_lines())
+    lines.extend(_breakdown_lines(entries))
+    for key, title, blurb, icon in present:
+        count = len(grouped[key])
+        noun = "entry" if count == 1 else "entries"
         lines.append(f'<a id="{key}"></a>')
         lines.append("")
-        lines.append(f"## {title}")
+        lines.append(f"## {icon} {title}")
         lines.append("")
         if blurb:
-            lines.append(blurb)
-            lines.append("")
+            lines.append(f"*{count} {noun} · {blurb}*")
+        else:
+            lines.append(f"*{count} {noun}*")
+        lines.append("")
         lines.extend(format_entry(entry) for entry in grouped[key])
+        lines.append("")
+        lines.append('<p align="right"><a href="#top">↑ Back to top</a></p>')
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
@@ -489,6 +724,9 @@ def validate_repository(root: Path | None = None) -> list[str]:
     else:
         errors.append("CHANGELOG.md: missing")
     errors.extend(sync_errors(data))
+    for banner in (BANNER_DARK, BANNER_LIGHT):
+        if not banner.is_file():
+            errors.append(f"{banner.relative_to(ROOT)}: missing banner asset")
     return errors
 
 
