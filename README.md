@@ -9,10 +9,10 @@
 </picture>
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
-[![Entries](https://img.shields.io/badge/484%20entries-2563EB?style=flat-square)](#explore)
+[![Entries](https://img.shields.io/badge/485%20entries-2563EB?style=flat-square)](#explore)
 [![Sections](https://img.shields.io/badge/15%20sections-0F766E?style=flat-square)](#explore)
 [![Validate](https://img.shields.io/github/actions/workflow/status/will-garrett/awesome-ai/validate.yml?branch=master&style=flat-square)](https://github.com/will-garrett/awesome-ai/actions/workflows/validate.yml)
-[![Updated](https://img.shields.io/badge/updated-2026--12--18-334155?style=flat-square)](#breakdown)
+[![Updated](https://img.shields.io/badge/updated-2026--12--21-334155?style=flat-square)](#breakdown)
 
 A curated directory of AI engineering tools, organized by what they are for. Each link goes to the project itself.
 
@@ -39,7 +39,7 @@ A curated directory of AI engineering tools, organized by what they are for. Eac
 | 🏗️ [System Design & AI Architecture](#system-design-and-architecture) | 25 | Courses, primers, and infrastructure for designing and serving AI systems. |
 | 🎯 [Training, Fine-Tuning & Data](#training-and-fine-tuning) | 25 | Frameworks and recipes for pre-training, fine-tuning, and post-training models. |
 | 🗂️ [Training Data & Dataset Pipelines](#training-data-and-pipelines) | 25 | Curation, labeling, synthetic data, and pipelines that prepare training sets. |
-| 🎨 [Multimodal, Voice & Media](#multimodal-and-generative) | 28 | Speech, vision, image, video, music, and 3D generation models and tools. |
+| 🎨 [Multimodal, Voice & Media](#multimodal-and-generative) | 29 | Speech, vision, image, video, music, and 3D generation models and tools. |
 | 💬 [AI Apps, Chat UIs & Workflows](#apps-and-workflows) | 30 | Chat interfaces, app builders, and workflow platforms for using models. |
 
 <p align="right"><a href="#top">↑ Back to top</a></p>
@@ -51,7 +51,7 @@ A curated directory of AI engineering tools, organized by what they are for. Eac
 The directory follows the stack from models and data up through agents, protocols, and production systems.
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph models["Models & Data"]
     direction LR
     localModels["Local Models"]
@@ -95,7 +95,7 @@ flowchart LR
 
 | Ecosystem | Share | Count |
 | --- | --- | ---: |
-| Open Source | `█████████░░░` 78% | 378 |
+| Open Source | `█████████░░░` 78% | 379 |
 | Cross-Ecosystem | `█░░░░░░░░░░░` 12% | 58 |
 | Claude | `█░░░░░░░░░░░` 4% | 21 |
 | OpenAI | `█░░░░░░░░░░░` 4% | 18 |
@@ -652,7 +652,7 @@ flowchart LR
 
 ## 🎨 Multimodal, Voice & Media
 
-*28 entries · Speech, vision, image, video, music, and 3D generation models and tools.*
+*29 entries · Speech, vision, image, video, music, and 3D generation models and tools.*
 
 - **[Whisper](https://github.com/openai/whisper)** - OpenAI's open-source general-purpose speech recognition model for multilingual transcription, translation, and language identification. (`speech-to-text`, `asr`, `audio`)
 - **[ComfyUI](https://github.com/Comfy-Org/ComfyUI)** - Modular node-graph engine and GUI for diffusion models, generating images, video, 3D, and audio with fine control over every parameter. (`diffusion`, `node-graph`, `image-generation`)
@@ -665,6 +665,7 @@ flowchart LR
 - **[HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo)** - Tencent open-source systematic framework for large-scale text-to-video generation. (`video-generation`, `text-to-video`, `open-weights`)
 - **[CogVideoX](https://github.com/zai-org/CogVideo)** - Zhipu text-to-video and image-to-video diffusion transformer models (CogVideoX) with inference and fine-tuning code. (`video-generation`, `text-to-video`, `diffusion-transformer`)
 - **[LTX-Video](https://github.com/Lightricks/LTX-Video)** - Lightricks real-time capable diffusion transformer for fast video generation. (`video-generation`, `real-time`, `diffusion-transformer`)
+- **[Orkas VideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio)** - Local-first video production toolkit for coding agents. Its CLI and stdio MCP server inspect and edit local media, render editable timelines, and export checked MP4 files. (`video-editing`, `mcp`, `cli`, `local-first`)
 - **[FramePack](https://github.com/lllyasviel/FramePack)** - Next-frame prediction packing that makes long video diffusion practical on consumer GPUs. (`video-generation`, `low-vram`, `diffusion`)
 - **[faster-whisper](https://github.com/SYSTRAN/faster-whisper)** - Reimplementation of Whisper using CTranslate2 for up to 4x faster transcription with lower memory use. (`speech-to-text`, `whisper`, `transcription`)
 - **[Chatterbox](https://github.com/resemble-ai/chatterbox)** - Resemble AI open-source text-to-speech family with zero-shot voice cloning and emotion control. (`text-to-speech`, `voice-cloning`, `voice`)
