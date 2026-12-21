@@ -5,6 +5,10 @@ The validator requires a `## YYYY-MM-DD` heading for every catalog date.
 
 ## 2026-12-21
 
+### Added
+
+- 18 live-verified entries: Harness², Freefall, ARTEMIS, and Headroom in Harness Engineering; Ruflo and SoduWork in Agent Frameworks & Orchestration; OpenBot in Coding Agents & AI IDEs; Magpie, OmniRoute, and Claude Code Router in SDKs & APIs; Code Review Graph in MCPs & Protocol Tools; Unslop, Elephant Goldfish Model, and FFmpeg Skill in Skills & Plugins; Vercel Labs UI in Agentic Tooling & Memory; VoiceStudio, HyperFrames, and Sculta in Multimodal, Voice & Media.
+
 ### Changed
 
 - README.md now opens with theme-aware banners, badges, a category table, a stack map, and an ecosystem breakdown. The page is still generated from `data/catalog.json`.

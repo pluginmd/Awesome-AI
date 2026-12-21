@@ -2999,6 +2999,42 @@
       "status": "active"
     },
     {
+      "id": "ruflo",
+      "name": "Ruflo",
+      "section": "agent-frameworks",
+      "ecosystem": "open-source",
+      "category": "framework",
+      "url": "https://github.com/ruvnet/ruflo",
+      "description": "Multi-agent harness and orchestration runtime for deploying collaborative agent swarms and coordinating autonomous workflows.",
+      "tags": [
+        "multi-agent",
+        "swarms",
+        "orchestration",
+        "harness"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "soduwork",
+      "name": "SoduWork",
+      "section": "agent-frameworks",
+      "ecosystem": "open-source",
+      "category": "framework",
+      "url": "https://github.com/mdiri-ai/SoduWork",
+      "description": "Self-hosted, multi-harness, multi-agent engine built for engineering teams running collaborative AI agents.",
+      "tags": [
+        "multi-agent",
+        "self-hosted",
+        "teams",
+        "orchestration"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
       "id": "supermemory",
       "name": "Supermemory",
       "section": "agentic-tooling",
@@ -3431,6 +3467,24 @@
       ],
       "added_date": "2026-12-18",
       "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "vercel-labs-ui",
+      "name": "Vercel Labs UI",
+      "section": "agentic-tooling",
+      "ecosystem": "open-source",
+      "category": "sdk",
+      "url": "https://github.com/vercel-labs/ui",
+      "description": "Library of composable behaviors enabling AI agents to build, inspect, and drive next-generation interactive user interfaces.",
+      "tags": [
+        "vercel",
+        "ui",
+        "agentic-ui",
+        "sdk"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
       "status": "active"
     },
     {
@@ -4234,6 +4288,24 @@
       "status": "active"
     },
     {
+      "id": "openbot",
+      "name": "OpenBot",
+      "section": "coding-agents",
+      "ecosystem": "cross-ecosystem",
+      "category": "cli",
+      "url": "https://github.com/openbot-hub/openbot",
+      "description": "Local-first multi-agent workspace that runs Codex, Claude Code, Gemini, and Grok together as a coordinated team on your computer.",
+      "tags": [
+        "coding-agents",
+        "multi-agent",
+        "local-first",
+        "cli"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
       "id": "lm-evaluation-harness",
       "name": "EleutherAI LM Evaluation Harness",
       "section": "evals-and-observability",
@@ -4862,6 +4934,78 @@
       ],
       "added_date": "2026-12-18",
       "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "harness2",
+      "name": "Harness²",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "framework",
+      "url": "https://github.com/google-research/harness2",
+      "description": "Google Research framework for recursive agent harnessing in open-world environments, with benchmark guides and harness primitives.",
+      "tags": [
+        "harness",
+        "google-research",
+        "agents",
+        "benchmarks"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "freefall",
+      "name": "Freefall",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "cli",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "description": "Open-source voice and screen computer-use agent for macOS that works with any model as a local alternative to OpenAI Skydive.",
+      "tags": [
+        "computer-use",
+        "macos",
+        "voice",
+        "screen-agent"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "google-artemis",
+      "name": "ARTEMIS",
+      "section": "harness-engineering",
+      "ecosystem": "open-source",
+      "category": "framework",
+      "url": "https://github.com/google/artemis",
+      "description": "Google harness that turns natural-language instructions into reliable end-to-end Android automation workflows and captures.",
+      "tags": [
+        "android",
+        "automation",
+        "google",
+        "harness"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "headroom",
+      "name": "Headroom",
+      "section": "harness-engineering",
+      "ecosystem": "cross-ecosystem",
+      "category": "sdk",
+      "url": "https://github.com/headroomlabs-ai/headroom",
+      "description": "Context compression layer that shrinks tool outputs, logs, files, and RAG chunks before they reach the LLM to cut agent token usage.",
+      "tags": [
+        "context-compression",
+        "tokens",
+        "coding-agents",
+        "rag"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
       "status": "active"
     },
     {
@@ -5585,6 +5729,24 @@
       "status": "active"
     },
     {
+      "id": "code-review-graph",
+      "name": "Code Review Graph",
+      "section": "mcps",
+      "ecosystem": "cross-ecosystem",
+      "category": "mcp",
+      "url": "https://github.com/tirth8205/code-review-graph",
+      "description": "Local-first code intelligence graph exposed via MCP and CLI that builds a persistent codebase map for targeted AI code reading.",
+      "tags": [
+        "mcp",
+        "code-intelligence",
+        "code-review",
+        "local-first"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
       "id": "diffusers",
       "name": "Diffusers",
       "section": "multimodal-and-generative",
@@ -6007,6 +6169,63 @@
       ],
       "added_date": "2026-12-18",
       "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "voicestudio",
+      "name": "VoiceStudio",
+      "section": "multimodal-and-generative",
+      "ecosystem": "open-source",
+      "category": "engine",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "description": "Open-source, fully local voice synthesis studio supporting voice cloning, voice design, video dubbing, and dictation.",
+      "tags": [
+        "voice",
+        "tts",
+        "local",
+        "audio",
+        "dubbing"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames",
+      "section": "multimodal-and-generative",
+      "ecosystem": "cross-ecosystem",
+      "category": "framework",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "description": "Open-source AI video editor for editing, creating, and remaking footage directly with Claude Code, Codex, or HyperFrames Studio.",
+      "tags": [
+        "video",
+        "editor",
+        "claude-code",
+        "codex",
+        "multimodal"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "sculta",
+      "name": "Sculta",
+      "section": "multimodal-and-generative",
+      "ecosystem": "open-source",
+      "category": "engine",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "description": "Lightweight 1.2 MB pure-Rust B-rep 3D modeling engine and CLI built for AI agents as an alternative to headless Blender.",
+      "tags": [
+        "3d",
+        "rust",
+        "cad",
+        "agents",
+        "cli"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
       "status": "active"
     },
     {
@@ -6811,6 +7030,60 @@
       "status": "active"
     },
     {
+      "id": "magpie",
+      "name": "Magpie",
+      "section": "sdks-and-apis",
+      "ecosystem": "cross-ecosystem",
+      "category": "cli",
+      "url": "https://github.com/yetone/magpie",
+      "description": "Local router that pools existing Claude, ChatGPT, Copilot, GLM, and Kimi coding plans so any agent can draw from them.",
+      "tags": [
+        "router",
+        "proxy",
+        "coding-agents",
+        "multi-provider"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "omniroute",
+      "name": "OmniRoute",
+      "section": "sdks-and-apis",
+      "ecosystem": "cross-ecosystem",
+      "category": "api",
+      "url": "https://github.com/cheaper-inference/OmniRoute",
+      "description": "Unified OpenAI-compatible inference router spanning hundreds of providers and free-tier models with smart routing and fallback.",
+      "tags": [
+        "router",
+        "openai-compatible",
+        "inference",
+        "multi-provider"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "claude-code-router",
+      "name": "Claude Code Router",
+      "section": "sdks-and-apis",
+      "ecosystem": "claude",
+      "category": "cli",
+      "url": "https://github.com/musistudio/claude-code-router",
+      "description": "Local control plane for Claude Code and AI agents to route across models, fuse capabilities, and orchestrate tools locally.",
+      "tags": [
+        "claude-code",
+        "router",
+        "local",
+        "control-plane"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
       "id": "fabric",
       "name": "Fabric",
       "section": "skills-and-plugins",
@@ -7132,6 +7405,61 @@
       ],
       "added_date": "2026-12-18",
       "updated_date": "2026-12-18",
+      "status": "active"
+    },
+    {
+      "id": "unslop",
+      "name": "Unslop",
+      "section": "skills-and-plugins",
+      "ecosystem": "claude",
+      "category": "skill",
+      "url": "https://github.com/heydamir/unslop",
+      "description": "Claude skill that refactors generic, vibecoded AI-generated interfaces into intentional, well-crafted UI designs.",
+      "tags": [
+        "claude",
+        "skill",
+        "ui",
+        "design"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "elephant-goldfish-model",
+      "name": "Elephant Goldfish Model",
+      "section": "skills-and-plugins",
+      "ecosystem": "cross-ecosystem",
+      "category": "plugin",
+      "url": "https://github.com/google/elephant-goldfish-model",
+      "description": "Google open-source plugin for designing and reviewing software collaboratively with AI coding agents.",
+      "tags": [
+        "google",
+        "plugin",
+        "design",
+        "code-review"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "ffmpeg-skill",
+      "name": "FFmpeg Skill",
+      "section": "skills-and-plugins",
+      "ecosystem": "claude",
+      "category": "skill",
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "description": "Local video editor skill and MCP server exposing 41 FFmpeg tools with a machine-readable contract for Claude Code and coding agents.",
+      "tags": [
+        "claude-code",
+        "skill",
+        "mcp",
+        "ffmpeg",
+        "video"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
       "status": "active"
     },
     {
