@@ -7,6 +7,7 @@ The validator requires a `## YYYY-MM-DD` heading for every catalog date.
 
 ### Added
 
+- Orkas VideoStudio in Multimodal, Voice & Media.
 - Ontologies & Formal Verification section (`ontologies-formal-verification`) with 24 curated repositories, starting with Open Ontologies. The section covers ontology engines, semantic knowledge graphs, and theorem provers.
 
 ### Changed
