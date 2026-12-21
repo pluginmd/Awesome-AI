@@ -81,6 +81,12 @@ SECTIONS: list[tuple[str, str, str, str]] = [
         "📚",
     ),
     (
+        "ontologies-formal-verification",
+        "Ontologies & Formal Verification",
+        "Ontology engines, semantic knowledge graphs, and theorem provers that give AI systems structured, checkable knowledge.",
+        "🧮",
+    ),
+    (
         "evals-and-observability",
         "Evals & Observability",
         "Tracing, evaluation, scoring, and memory for systems running in production.",
@@ -173,6 +179,7 @@ STACK_LAYERS: list[tuple[str, str, list[tuple[str, str]]]] = [
         "Knowledge & Production",
         [
             ("rag", "RAG"),
+            ("ontologies-formal-verification", "Ontologies & Verification"),
             ("evals", "Evals"),
             ("systemDesign", "System Design"),
             ("apps", "Apps"),
