@@ -8829,6 +8829,440 @@
       "added_date": "2026-12-18",
       "updated_date": "2026-12-18",
       "status": "active"
+    },
+    {
+      "id": "open-ontologies",
+      "name": "Open Ontologies",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "mcp",
+      "url": "https://github.com/fabio-rovai/open-ontologies",
+      "description": "Rust ontology engine and MCP server for OWL, RDFS, and SHACL reasoning that plans production ontology changes with blast-radius reports, builds entailment-preserving RAG slices, and emits Lean 4 derivation certificates.",
+      "tags": [
+        "ontology",
+        "mcp",
+        "shacl",
+        "lean",
+        "rust"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "nvidia-auto-ontology",
+      "name": "NVIDIA Auto Ontology",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "framework",
+      "url": "https://github.com/NVIDIA/auto-ontology",
+      "description": "NVIDIA library that drafts a governed business ontology from schemas, metadata, and query history, then serves it to agent harnesses through MCP, CLI, and API for more accurate text-to-SQL analytics.",
+      "tags": [
+        "ontology",
+        "semantic-layer",
+        "text-to-sql",
+        "mcp",
+        "nvidia"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "linkml",
+      "name": "LinkML",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "framework",
+      "url": "https://github.com/linkml/linkml",
+      "description": "Linked data modeling language for authoring schemas in YAML and generating JSON Schema, OWL, SHACL, SQL, and Pydantic models, widely used to define structured knowledge for data and AI pipelines.",
+      "tags": [
+        "ontology",
+        "schema",
+        "linked-data",
+        "modeling"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "ontogpt",
+      "name": "OntoGPT",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "cli",
+      "url": "https://github.com/monarch-initiative/ontogpt",
+      "description": "LLM-based extraction toolkit, including the SPIRES method, that pulls ontology-grounded structured knowledge from text using LinkML schemas and ontology term grounding.",
+      "tags": [
+        "ontology",
+        "extraction",
+        "llm",
+        "linkml"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "ontology-access-kit",
+      "name": "Ontology Access Kit (OAK)",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "cli",
+      "url": "https://github.com/INCATools/ontology-access-kit",
+      "description": "Python library and command-line tool for looking up, searching, mapping, and reasoning over ontologies through a common interface to OLS, BioPortal, SPARQL, OBO, and OWL sources.",
+      "tags": [
+        "ontology",
+        "python",
+        "cli",
+        "semantic-web"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "protege",
+      "name": "Protégé",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "repo",
+      "url": "https://github.com/protegeproject/protege",
+      "description": "Stanford's widely used open-source desktop editor for building and maintaining OWL ontologies, with reasoner integration and a plugin architecture.",
+      "tags": [
+        "ontology",
+        "owl",
+        "editor",
+        "semantic-web"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "rdflib",
+      "name": "RDFLib",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "sdk",
+      "url": "https://github.com/RDFLib/rdflib",
+      "description": "Python library for working with RDF: parsing and serializing Turtle, JSON-LD, and other formats, building graphs, and querying them with SPARQL.",
+      "tags": [
+        "rdf",
+        "sparql",
+        "python",
+        "semantic-web"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "pyshacl",
+      "name": "pySHACL",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "cli",
+      "url": "https://github.com/RDFLib/pySHACL",
+      "description": "Python validator for SHACL Shapes Constraint Language documents, built on RDFLib, for checking RDF graphs and knowledge graphs against declared shapes.",
+      "tags": [
+        "shacl",
+        "validation",
+        "rdf",
+        "python"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "oxigraph",
+      "name": "Oxigraph",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "engine",
+      "url": "https://github.com/oxigraph/oxigraph",
+      "description": "Rust graph database implementing the SPARQL query language and storing RDF triples, usable as a server, a command-line tool, or an embedded library with Python and JavaScript bindings.",
+      "tags": [
+        "rdf",
+        "sparql",
+        "graph-database",
+        "rust"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "apache-jena",
+      "name": "Apache Jena",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "framework",
+      "url": "https://github.com/apache/jena",
+      "description": "Apache Java framework for Semantic Web and Linked Data applications, with RDF APIs, SPARQL, OWL and RDFS inference, SHACL validation, and the Fuseki SPARQL server.",
+      "tags": [
+        "rdf",
+        "sparql",
+        "java",
+        "semantic-web"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "typedb",
+      "name": "TypeDB",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "engine",
+      "url": "https://github.com/typedb/typedb",
+      "description": "Strongly typed database with a polymorphic entity-relation-attribute model and type-theoretic reasoning, queried with TypeQL, suited to structured knowledge for applications and agents.",
+      "tags": [
+        "typed-database",
+        "knowledge-graph",
+        "reasoning",
+        "typeql"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "terminusdb",
+      "name": "TerminusDB",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "engine",
+      "url": "https://github.com/terminusdb/terminusdb",
+      "description": "Document-oriented knowledge graph database with Git-style version control: branch, merge, diff, and time-travel over schema-constrained JSON documents.",
+      "tags": [
+        "knowledge-graph",
+        "version-control",
+        "database",
+        "schema"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "lean4",
+      "name": "Lean 4",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "engine",
+      "url": "https://github.com/leanprover/lean4",
+      "description": "Programming language and interactive theorem prover whose small trusted kernel checks proofs, now a leading target for AI theorem proving and formally verified code.",
+      "tags": [
+        "lean",
+        "theorem-prover",
+        "formal-verification",
+        "proof-assistant"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "mathlib4",
+      "name": "Mathlib",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "repo",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "description": "Community-maintained mathematics library for Lean 4, the standard formal library used by AI theorem provers and autoformalization benchmarks.",
+      "tags": [
+        "lean",
+        "mathlib",
+        "formal-mathematics",
+        "theorem-proving"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "leandojo",
+      "name": "LeanDojo",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "framework",
+      "url": "https://github.com/lean-dojo/LeanDojo",
+      "description": "Toolkit for extracting training data from Lean and interacting with Lean programmatically, used to build and evaluate machine-learning theorem provers.",
+      "tags": [
+        "lean",
+        "theorem-proving",
+        "machine-learning",
+        "datasets"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "leancopilot",
+      "name": "Lean Copilot",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "plugin",
+      "url": "https://github.com/lean-dojo/LeanCopilot",
+      "description": "Framework for running LLMs as copilots inside Lean, suggesting proof steps, selecting premises, and searching for proofs natively in the Lean editor workflow.",
+      "tags": [
+        "lean",
+        "llm",
+        "theorem-proving",
+        "copilot"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "lean-lsp-mcp",
+      "name": "Lean LSP MCP",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "mcp",
+      "url": "https://github.com/oOo0oOo/lean-lsp-mcp",
+      "description": "MCP server that exposes Lean 4 language-server features, such as proof goals, diagnostics, hover, and search, so AI agents can read and write Lean proofs interactively.",
+      "tags": [
+        "lean",
+        "mcp",
+        "theorem-proving",
+        "lsp"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "pypantograph",
+      "name": "PyPantograph",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "sdk",
+      "url": "https://github.com/stanford-centaur/PyPantograph",
+      "description": "Machine-to-machine interface to Lean 4 with Python bindings, giving automated provers fine-grained control over tactic execution, proof states, and metavariables.",
+      "tags": [
+        "lean",
+        "theorem-proving",
+        "python",
+        "automation"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "z3-prover",
+      "name": "Z3 Theorem Prover",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "engine",
+      "url": "https://github.com/Z3Prover/z3",
+      "description": "Microsoft Research SMT solver used to check satisfiability of logical formulas, underpinning program verification, constraint solving, and neuro-symbolic LLM reasoning.",
+      "tags": [
+        "smt",
+        "solver",
+        "formal-verification",
+        "logic"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "dafny",
+      "name": "Dafny",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "engine",
+      "url": "https://github.com/dafny-lang/dafny",
+      "description": "Verification-aware programming language that checks preconditions, postconditions, and invariants with automated SMT proofs and compiles to C#, Java, JavaScript, Go, and Python.",
+      "tags": [
+        "formal-verification",
+        "programming-language",
+        "smt",
+        "dafny"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "verus",
+      "name": "Verus",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "engine",
+      "url": "https://github.com/verus-lang/verus",
+      "description": "SMT-based tool for verifying Rust code, letting developers write specifications and proofs alongside systems code and check them statically.",
+      "tags": [
+        "formal-verification",
+        "rust",
+        "smt",
+        "proofs"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "kani",
+      "name": "Kani Rust Verifier",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "cli",
+      "url": "https://github.com/model-checking/kani",
+      "description": "Bit-precise model checker for Rust that uses bounded model checking to prove the absence of panics, overflows, and assertion failures, or to find counterexamples.",
+      "tags": [
+        "formal-verification",
+        "rust",
+        "model-checking",
+        "aws"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "tlaplus",
+      "name": "TLA+",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "engine",
+      "url": "https://github.com/tlaplus/tlaplus",
+      "description": "Tools for the TLA+ specification language, including the TLC model checker and TLA+ Toolbox, for specifying and checking the design of concurrent and distributed systems.",
+      "tags": [
+        "tla-plus",
+        "model-checking",
+        "specification",
+        "distributed-systems"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
+    },
+    {
+      "id": "scallop",
+      "name": "Scallop",
+      "section": "ontologies-formal-verification",
+      "ecosystem": "open-source",
+      "category": "framework",
+      "url": "https://github.com/scallop-lang/scallop",
+      "description": "Neuro-symbolic programming language and framework that combines declarative Datalog-style logic rules with differentiable, probabilistic reasoning and deep learning.",
+      "tags": [
+        "neuro-symbolic",
+        "datalog",
+        "probabilistic-reasoning",
+        "deep-learning"
+      ],
+      "added_date": "2026-12-21",
+      "updated_date": "2026-12-21",
+      "status": "active"
     }
   ]
 }

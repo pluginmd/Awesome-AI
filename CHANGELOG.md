@@ -9,6 +9,7 @@ The validator requires a `## YYYY-MM-DD` heading for every catalog date.
 
 - Orkas VideoStudio in Multimodal, Voice & Media.
 - 18 live-verified entries: Harness², Freefall, ARTEMIS, and Headroom in Harness Engineering; Ruflo and SoduWork in Agent Frameworks & Orchestration; OpenBot in Coding Agents & AI IDEs; Magpie, OmniRoute, and Claude Code Router in SDKs & APIs; Code Review Graph in MCPs & Protocol Tools; Unslop, Elephant Goldfish Model, and FFmpeg Skill in Skills & Plugins; Vercel Labs UI in Agentic Tooling & Memory; VoiceStudio, HyperFrames, and Sculta in Multimodal, Voice & Media.
+- Ontologies & Formal Verification section (`ontologies-formal-verification`) with 24 curated repositories, starting with Open Ontologies. The section covers ontology engines, semantic knowledge graphs, and theorem provers.
 
 ### Changed
 
