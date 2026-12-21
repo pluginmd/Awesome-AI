@@ -5,6 +5,10 @@ The validator requires a `## YYYY-MM-DD` heading for every catalog date.
 
 ## 2026-12-21
 
+### Added
+
+- Orkas VideoStudio in Multimodal, Voice & Media.
+
 ### Changed
 
 - README.md now opens with theme-aware banners, badges, a category table, a stack map, and an ecosystem breakdown. The page is still generated from `data/catalog.json`.
