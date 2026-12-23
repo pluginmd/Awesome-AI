@@ -5,10 +5,10 @@
 <img alt="Awesome AI" src="assets/banner.jpg" width="100%">
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
-[![Entries](https://img.shields.io/badge/545%20entries-2563EB?style=flat-square)](#explore)
+[![Entries](https://img.shields.io/badge/546%20entries-2563EB?style=flat-square)](#explore)
 [![Sections](https://img.shields.io/badge/16%20sections-0F766E?style=flat-square)](#explore)
 [![Validate](https://img.shields.io/github/actions/workflow/status/will-garrett/awesome-ai/validate.yml?branch=master&style=flat-square)](https://github.com/will-garrett/awesome-ai/actions/workflows/validate.yml)
-[![Updated](https://img.shields.io/badge/updated-2026--12--22-334155?style=flat-square)](#breakdown)
+[![Updated](https://img.shields.io/badge/updated-2026--12--23-334155?style=flat-square)](#breakdown)
 
 A curated directory of AI engineering tools, organized by what they are for. Each link goes to the project itself.
 
@@ -23,7 +23,7 @@ A curated directory of AI engineering tools, organized by what they are for. Eac
 | Category | Entries | Focus |
 | --- | ---: | --- |
 | 🧠 [Local Models & Inference](#local-models) | 36 | Runtimes and engines for running, serving, and fine-tuning models on your own hardware. |
-| 🔌 [MCPs & Protocol Tools](#mcps) | 43 | The Model Context Protocol specification, official SDKs, and servers that expose tools to hosts. |
+| 🔌 [MCPs & Protocol Tools](#mcps) | 44 | The Model Context Protocol specification, official SDKs, and servers that expose tools to hosts. |
 | 💻 [Coding Agents & AI IDEs](#coding-agents) | 37 | Terminal and editor products for writing, reviewing, and shipping code with a model. |
 | 🛠️ [Harness Engineering](#harness-engineering) | 46 | Sandboxes, agent loops, computer-use runtimes, and durable execution for agents. |
 | 🧰 [Agentic Tooling & Memory](#agentic-tooling) | 30 | Memory, search, browsers, and tools that agents use while they work. |
@@ -65,7 +65,7 @@ The directory follows the stack from models and data through protocols, agents, 
 | Ecosystem | Share | Count |
 | --- | --- | ---: |
 | Open Source | `█████████░░░` 76% | 416 |
-| Cross-Ecosystem | `██░░░░░░░░░░` 13% | 72 |
+| Cross-Ecosystem | `██░░░░░░░░░░` 13% | 73 |
 | Claude | `█░░░░░░░░░░░` 5% | 27 |
 | OpenAI | `█░░░░░░░░░░░` 4% | 21 |
 | Grok Build | `█░░░░░░░░░░░` 2% | 9 |
@@ -123,7 +123,7 @@ The directory follows the stack from models and data through protocols, agents, 
 
 ## 🔌 MCPs & Protocol Tools
 
-*43 entries · The Model Context Protocol specification, official SDKs, and servers that expose tools to hosts.*
+*44 entries · The Model Context Protocol specification, official SDKs, and servers that expose tools to hosts.*
 
 - **[Model Context Protocol Specification](https://github.com/modelcontextprotocol/modelcontextprotocol)** - Specification, schema, and docs for the Model Context Protocol. (`mcp`, `specification`, `protocol`)
 - **[MCP Reference Servers](https://github.com/modelcontextprotocol/servers)** - Official reference MCP servers such as Fetch, Filesystem, Git, Memory, and Time. (`mcp`, `servers`, `reference`)
@@ -168,6 +168,7 @@ The directory follows the stack from models and data through protocols, agents, 
 - **[MCP Desktop Extensions (mcpb)](https://github.com/modelcontextprotocol/mcpb)** - MCP Bundles (MCPB, formerly DXT/Desktop Extensions): zip archives of a local MCP server plus manifest.json for one-click install. Holds the manifest spec, the `mcpb` CLI (@anthropic-ai/mcpb), loader code used by Claude desktop, and example bundles. (`mcp`, `mcpb`, `extensions`, `packaging`)
 - **[xerj](https://github.com/xerj-org/xerj)** - Single-binary Rust search engine with an Elasticsearch-compatible API: `xerj autoindex` indexes code, docs, logs, JSONL/CSV, PDFs and SQLite for BM25, vector and hybrid search, with agent memory (/_memory), MCP access, and the built-in XERJ Query-1.5 facts model. (`rust`, `search`, `bm25`, `vector-search`, `elasticsearch`)
 - **[Apify MCP Server](https://github.com/apify/apify-mcp-server)** - Apify's MCP server (hosted at mcp.apify.com with OAuth, or local stdio via npm @apify/actors-mcp-server) that lets agents search Apify Store, inspect and run its Actors for scraping, web search, maps, e-commerce and social data, and read structured results. (`mcp`, `web-scraping`, `data-extraction`, `apify`)
+- **[Health Vietnam MCP](https://github.com/healthvietnam/healthvietnam.com)** - Zero-auth Streamable HTTP remote MCP server at healthvietnam.com/mcp exposing 12 read-only tools across 60 clinical calculators, 52 health quizzes, and 134,700+ Vietnam medical facilities (educational reference, Zero-PHI). (`mcp`, `healthcare`, `clinical-tools`, `remote-mcp`, `read-only`)
 
 <p align="right"><a href="#top">↑ Back to top</a></p>
 

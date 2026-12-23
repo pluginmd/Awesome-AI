@@ -9580,6 +9580,25 @@
       "status": "active"
     },
     {
+      "id": "health-vietnam-mcp",
+      "name": "Health Vietnam MCP",
+      "section": "mcps",
+      "ecosystem": "cross-ecosystem",
+      "category": "mcp",
+      "url": "https://github.com/healthvietnam/healthvietnam.com",
+      "description": "Zero-auth Streamable HTTP remote MCP server at healthvietnam.com/mcp exposing 12 read-only tools across 60 clinical calculators, 52 health quizzes, and 134,700+ Vietnam medical facilities (educational reference, Zero-PHI).",
+      "tags": [
+        "mcp",
+        "healthcare",
+        "clinical-tools",
+        "remote-mcp",
+        "read-only"
+      ],
+      "added_date": "2026-12-23",
+      "updated_date": "2026-12-23",
+      "status": "active"
+    },
+    {
       "id": "learn-claude-code",
       "name": "learn-claude-code",
       "section": "harness-engineering",
